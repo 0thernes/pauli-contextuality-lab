@@ -392,9 +392,9 @@ class RepoIntegrityTests(unittest.TestCase):
                 f"Stale 110-declaration abstract phrasing found in {rel}",
             )
             self.assertIn(
-                "2,798 exhaustively audited",
+                "3,019 exhaustively audited",
                 txt,
-                f"Missing synchronized 2,798-theorem count in {rel}",
+                f"Missing synchronized 3,019-theorem count in {rel}",
             )
 
     def test_track_scripts_resolve_shared_monorepo_roots(self) -> None:
@@ -449,13 +449,13 @@ class RepoIntegrityTests(unittest.TestCase):
             text=True,
             check=True,
         )
-        self.assertIn("PASS: Blueprint validated 32 nodes (251 Lean decls", res.stdout)
+        self.assertIn("PASS: Blueprint validated 33 nodes (269 Lean decls", res.stdout)
         bp = json.loads((ROOT / "build" / "site" / "blueprint" / "blueprint.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(bp), 32)
+        self.assertEqual(len(bp), 33)
         bp_html = (ROOT / "build" / "site" / "blueprint" / "index.html").read_text(encoding="utf-8")
         self.assertIn('integrity="sha384-', bp_html)
         self.assertIn('crossorigin="anonymous"', bp_html)
-        self.assertIn("30-target 6-kernel Comparator Bridge", bp_html)
+        self.assertIn("32-target 6-kernel Comparator Bridge", bp_html)
         total = 0
         for node in bp:
             self.assertEqual(len(node["lean"]), len(node["lean_links"]))
@@ -463,7 +463,7 @@ class RepoIntegrityTests(unittest.TestCase):
                 self.assertRegex(link["url"], r"^https://github\.com/0thernes/pauli-contextuality-lab/blob/main/lean/.+\.lean#L\d+$")
                 self.assertTrue((ROOT / link["file"]).is_file(), f"Missing file {link['file']}")
                 total += 1
-        self.assertEqual(total, 251)
+        self.assertEqual(total, 269)
 
     def test_phase_seven_and_c3_audit_paths_live(self) -> None:
         import subprocess

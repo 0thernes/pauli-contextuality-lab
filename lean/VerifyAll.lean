@@ -3,14 +3,14 @@ Pauli Contextuality Lab — Unified Exhaustive Axiom Audit across ALL THREE Trac
   Track 1 (`HoggarBound`): spectral floor, Kramers floor, saturation theory, infinite CCZ family,
     exact C3 optima (368/344), Jonah's Conjecture E (all 9 cases + spectra), N=4..5 ladders,
     TwoQubit & Hoggar witnesses (`d(W(5,2))=63`, `d(Q⁻(5,2))=9`), quantitative third-moment stability,
-    Theorems 23–25 (`TrialityResiduals`, `PGRigidity`, `DesarguesQuasiQuadric`), and all 13
-    NonVacuity witnesses + 11 perturbed-bound refutations.
+    Theorems 23–26 (`TrialityResiduals`, `PGRigidity`, `DesarguesQuasiQuadric`, `OctadOvoidQuadrics`),
+    and all 14 NonVacuity witnesses + 13 perturbed-bound refutations.
   Track 2 (`ContextualityTensor`): exact degrees `(7^k-5^k)/2` and `(6^k-4^k)/2`, Pauli bridge,
     actual union model, asymptotics, heterogeneous/general-seed theory, arbitrary-k Pauli
     realizations, and k-independent readout-noise thresholds (43 explicit declarations).
   Track 3 (`Evidence`): Peres-Mermin sharp setting-bias bound, finite adaptive-tree supermartingale
     hitting bound, concrete classical miscalibration counterexample (14 explicit declarations).
-  Comparator Bridge (`Solution.lean`): all 30 cross-track `ComparatorTarget` theorems.
+  Comparator Bridge (`Solution.lean`): all 32 cross-track `ComparatorTarget` theorems.
   PLUS an exhaustive `Lean.collectAxioms` metaprogram auditing EVERY single `theorem` in
   `HoggarBound`, `ContextualityTensor`, `Evidence`, and `PauliContextualityLab`.
 
@@ -40,6 +40,7 @@ import HoggarBound.ExactDegreesN4N5
 import HoggarBound.TrialityResiduals
 import HoggarBound.PGRigidity
 import HoggarBound.DesarguesQuasiQuadric
+import HoggarBound.OctadOvoidQuadrics
 import HoggarBound.Stability
 import HoggarBound.NonVacuity
 import ContextualityTensor
@@ -218,7 +219,22 @@ import Solution
 #print axioms HoggarBound.DesarguesQuasiQuadric.sb4flip_bounds_112_123
 #print axioms HoggarBound.DesarguesQuasiQuadric.sb_aug_bounds_121_127
 
--- NonVacuity: Explicit existential non-vacuity witnesses & perturbed-bound refutations (24 decls)
+-- Theorem 26: Octad of 8 Quadratic W(5,2) Troilies & Union of 9 Ovoid Quadrics (13 decls)
+#print axioms HoggarBound.OctadOvoidQuadrics.single_point_deletion_ge_303
+#print axioms HoggarBound.OctadOvoidQuadrics.OffQuadricOctad.octad_troilies_flags_eq_erase
+#print axioms HoggarBound.OctadOvoidQuadrics.OffQuadricOctad.octad_troilies_ge_303
+#print axioms HoggarBound.OctadOvoidQuadrics.octad_troilies_bounds_303_308
+#print axioms HoggarBound.OctadOvoidQuadrics.metodOctad_multiplicity_counts
+#print axioms HoggarBound.OctadOvoidQuadrics.clifford_twoform_norm_le_12
+#print axioms HoggarBound.OctadOvoidQuadrics.bipartite_cubic_bound_1123
+#print axioms HoggarBound.OctadOvoidQuadrics.Ovoid4.flags_setD_eq_empty
+#print axioms HoggarBound.OctadOvoidQuadrics.Ovoid4.mem_unionFlags_iff
+#print axioms HoggarBound.OctadOvoidQuadrics.Ovoid4.q0_subset_unionFlags
+#print axioms HoggarBound.OctadOvoidQuadrics.Ovoid4.card_unionFlags
+#print axioms HoggarBound.OctadOvoidQuadrics.Ovoid4.nine_ovoid_quadrics_ge_1123
+#print axioms HoggarBound.OctadOvoidQuadrics.nine_ovoid_quadrics_bounds_1123_1358
+
+-- NonVacuity: Explicit existential non-vacuity witnesses & perturbed-bound refutations (27 decls)
 #print axioms HoggarBound.NonVacuity.spectral_floor_nonvacuous
 #print axioms HoggarBound.NonVacuity.kramers_nonvacuous
 #print axioms HoggarBound.NonVacuity.saturation_tfae_nonvacuous
@@ -232,6 +248,7 @@ import Solution
 #print axioms HoggarBound.NonVacuity.triality_residuals_nonvacuous
 #print axioms HoggarBound.NonVacuity.pg_rigidity_nonvacuous
 #print axioms HoggarBound.NonVacuity.desargues_quasi_quadric_nonvacuous
+#print axioms HoggarBound.NonVacuity.octad_ovoid_quadrics_nonvacuous
 #print axioms HoggarBound.NonVacuity.refute_w52_bound_64
 #print axioms HoggarBound.NonVacuity.refute_q5minus_bound_10
 #print axioms HoggarBound.NonVacuity.refute_w72_bound_1576
@@ -243,6 +260,8 @@ import Solution
 #print axioms HoggarBound.NonVacuity.refute_m1_spread_bound_211
 #print axioms HoggarBound.NonVacuity.refute_q62_residual_bound_253
 #print axioms HoggarBound.NonVacuity.refute_ovoid_residual_bound_253
+#print axioms HoggarBound.NonVacuity.refute_octad_troilies_bound_309
+#print axioms HoggarBound.NonVacuity.refute_nine_ovoid_quadrics_bound_1359
 
 -- ============================================================================
 -- Track 2: Exact Contextuality Degrees for Disjoint Mermin Configurations (16 decls)
@@ -310,7 +329,7 @@ import Solution
 #print axioms Evidence.classical_square_node_valid
 
 -- ============================================================================
--- Unified 30-Target Comparator Solution Bridge (30 decls)
+-- Unified 32-Target Comparator Solution Bridge (32 decls)
 -- ============================================================================
 #print axioms PauliContextualityLab.ComparatorTarget.target_spectral_floor
 #print axioms PauliContextualityLab.ComparatorTarget.target_kramers_floor
@@ -342,6 +361,8 @@ import Solution
 #print axioms PauliContextualityLab.ComparatorTarget.target_pg_rigidity_n8
 #print axioms PauliContextualityLab.ComparatorTarget.target_fiberFlip_hyperplane_card
 #print axioms PauliContextualityLab.ComparatorTarget.target_sb_aug_bounds_121_127
+#print axioms PauliContextualityLab.ComparatorTarget.target_octad_troilies_bounds_303_308
+#print axioms PauliContextualityLab.ComparatorTarget.target_nine_ovoid_quadrics_bounds_1123_1358
 
 -- All-qubit C3 explicit carrier-family construction (Theorem 17, CarrierFamily.lean)
 #print axioms HoggarBound.C3AllQubits.c3_strict_law_fails_general

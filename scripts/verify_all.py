@@ -74,6 +74,7 @@ def main() -> int:
         "q7plus_triality_residuals.py",
         "desargues_augmented_sb.py",
         "pg_rigidity_and_w15.py",
+        "octad_ovoid_quadrics.py",
     ):
         p = t1_scripts / name
         if p.is_file():

@@ -20,6 +20,7 @@ headline theorem family in the `v1.5.0–v3.3.0` formalization stack:
 11. `triality_residuals_nonvacuous`     : Theorem 23 (`TrialityResiduals`: exact degrees 0, 210, 252, 252).
 12. `pg_rigidity_nonvacuous`            : Theorem 24 (`PGRigidity`: `W(15,2)` bound `166,115,415`).
 13. `desargues_quasi_quadric_nonvacuous`: Theorem 25 (`DesarguesQuasiQuadric`: `S_ε` & `S_B^+` bracket).
+14. `octad_ovoid_quadrics_nonvacuous`   : Theorem 26 (`OctadOvoidQuadrics`: Octad `[303, 308]` & 9-quadric `[1123, 1358]`).
 
 Zero `sorry`, zero `admit`, zero `native_decide`, zero `set_option`, strictly within
 `[propext, Classical.choice, Quot.sound]`.
@@ -37,6 +38,7 @@ import HoggarBound.ExactDegreesN4N5
 import HoggarBound.TrialityResiduals
 import HoggarBound.PGRigidity
 import HoggarBound.DesarguesQuasiQuadric
+import HoggarBound.OctadOvoidQuadrics
 import ContextualityTensor.ActualModel
 
 open Finset Matrix
@@ -376,6 +378,43 @@ theorem refute_ovoid_residual_bound_253 :
         253 ≤ (violatedLines (HoggarBound.cfg 4 HoggarBound.TrialityResiduals.ovoidRemovedMask) f).card) := by
   intro h
   obtain ⟨_, f, hf, h252⟩ := HoggarBound.TrialityResiduals.ovoid_residual_exact_252
+  have hge := h f (fun u _ => hf u)
+  omega
+
+/-- 14. Non-vacuity witness for Theorem 26 (`OctadOvoidQuadrics`):
+exhibits Metod Saniga's octad of 8 quadratic `W(5,2)` troilies (`Q⁺(7,2) \ {YZYZ}`, `134` points,
+`1,540` contexts, attaining `308`) and his 9-ovoid-quadric union `ℒ_{9Q}(O*)` (`255` points,
+`4,725` contexts, attaining `1,358`). -/
+theorem octad_ovoid_quadrics_nonvacuous :
+    (∃ (O : HoggarBound.OctadOvoidQuadrics.OffQuadricOctad) (f : Pt 4 → ℝ),
+      (∀ u, f u = 1 ∨ f u = -1) ∧
+      303 ≤ (violatedLines ((realPoints 4).erase O.center) f).card ∧
+      (violatedLines ((realPoints 4).erase O.center) f).card = 308) ∧
+    (∃ (O : HoggarBound.OctadOvoidQuadrics.Ovoid4) (f : Pt 4 → ℝ),
+      (∀ u, f u = 1 ∨ f u = -1) ∧
+      1123 ≤ (O.unionViolatedLines f).card ∧
+      (O.unionViolatedLines f).card = 1358) := by
+  obtain ⟨hlo1, f1, hf1, h308⟩ := HoggarBound.OctadOvoidQuadrics.octad_troilies_bounds_303_308
+  obtain ⟨hlo2, f2, hf2, h1358⟩ := HoggarBound.OctadOvoidQuadrics.nine_ovoid_quadrics_bounds_1123_1358
+  exact ⟨⟨HoggarBound.OctadOvoidQuadrics.metodOctad, f1, hf1, hlo1 f1 (fun u _ => hf1 u), h308⟩,
+    ⟨HoggarBound.OctadOvoidQuadrics.metodOvoid, f2, hf2, hlo2 f2 (fun u _ => hf2 u), h1358⟩⟩
+
+/-- Perturbed headline refutation 12: `d(Q⁺(7,2) \ {YZYZ}) ≥ 309` is false (`octadOptNeg` attains `308`). -/
+theorem refute_octad_troilies_bound_309 :
+    ¬ (∀ f : Pt 4 → ℝ,
+      (∀ u ∈ (realPoints 4).erase HoggarBound.OctadOvoidQuadrics.metodOctad.center, f u = 1 ∨ f u = -1) →
+        309 ≤ (violatedLines ((realPoints 4).erase HoggarBound.OctadOvoidQuadrics.metodOctad.center) f).card) := by
+  intro h
+  obtain ⟨_, f, hf, h308⟩ := HoggarBound.OctadOvoidQuadrics.octad_troilies_bounds_303_308
+  have hge := h f (fun u _ => hf u)
+  omega
+
+/-- Perturbed headline refutation 13: `d(ℒ_{9Q}(O*)) ≥ 1359` is false (`nineQuadricsOptNeg` attains `1358`). -/
+theorem refute_nine_ovoid_quadrics_bound_1359 :
+    ¬ (∀ f : Pt 4 → ℝ, (∀ u ∈ allPoints 4, f u = 1 ∨ f u = -1) →
+        1359 ≤ (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines f).card) := by
+  intro h
+  obtain ⟨_, f, hf, h1358⟩ := HoggarBound.OctadOvoidQuadrics.nine_ovoid_quadrics_bounds_1123_1358
   have hge := h f (fun u _ => hf u)
   omega
 

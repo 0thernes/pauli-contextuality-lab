@@ -1,13 +1,14 @@
 /-
 Pauli Contextuality Lab — Unified Isolated Challenge Specification (`lake comparator`).
 
-Contains ONLY the target statements of 30 headline theorems spanning ALL THREE research tracks:
+Contains ONLY the target statements of 32 headline theorems spanning ALL THREE research tracks:
   - Track 1 (`HoggarBound`): spectral floor, Kramers floor, saturation squareness, infinite
     pure-CCZ family `|Psi_{3m}>`, exact C3 binary optima (368 vs 344), Jonah's Conjecture E
-    (all 9 vertex cases, all N ≥ 4), unconditional N=4..5 bounds (1455, 6444), Theorems 23–25
+    (all 9 vertex cases, all N ≥ 4), unconditional N=4..5 bounds (1455, 6444), Theorems 23–26
     (triality residuals of `Q⁺(7,2)`, `W(15,2)` `PG(7,2)`-rigidity no-go `166,115,415`, universal
-    `[DHOP]` fiber-flip two-character law, and augmented quasi-quadric `S_B^+` bracket `[121, 127]`),
-    and perturbed-bound refutations.
+    `[DHOP]` fiber-flip two-character law, augmented quasi-quadric `S_B^+` bracket `[121, 127]`,
+    octad of 8 quadratic `W(5,2)` troilies `[303, 308]`, and union of 9 ovoid-indexed quadrics
+    `ℒ_{9Q}(O)` `[1123, 1358]`), and perturbed-bound refutations.
   - Track 2 (`ContextualityTensor`): exact degrees `(7^k - 5^k)/2` and `(6^k - 4^k)/2`
     for k disjoint Peres-Mermin squares and Mermin pentagrams (Muller & Saniga Sec. 6),
     actual vertex-union model, general heterogeneous/seed theory, arbitrary-k Pauli realizations,
@@ -28,6 +29,7 @@ import HoggarBound.ConjectureEExtras
 import HoggarBound.TrialityResiduals
 import HoggarBound.PGRigidity
 import HoggarBound.DesarguesQuasiQuadric
+import HoggarBound.OctadOvoidQuadrics
 import ContextualityTensor
 import ContextualityTensor.ActualModel
 import ContextualityTensor.GeneralTheory
@@ -348,6 +350,29 @@ theorem target_sb_aug_bounds_121_127 :
       121 ≤ (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sbAugMask) f).card) ∧
     (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
       (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sbAugMask) f).card = 127) := by
+  sorry
+
+/-- Target 31 (Track 1, Thm 26(a)): Sharp contextuality bracket `303 ≤ d(Q⁺(7,2) \ {YZYZ}) ≤ 308`
+on Metod Saniga's octad of 8 quadratic `W(5,2)` troilies (`134` observables, `1,540` contexts). -/
+theorem target_octad_troilies_bounds_303_308 :
+    (∀ f : HoggarBound.Pt 4 → ℝ,
+      (∀ u ∈ (HoggarBound.realPoints 4).erase HoggarBound.OctadOvoidQuadrics.metodOctad.center,
+        f u = 1 ∨ f u = -1) →
+      303 ≤ (HoggarBound.violatedLines
+        ((HoggarBound.realPoints 4).erase HoggarBound.OctadOvoidQuadrics.metodOctad.center) f).card) ∧
+    (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      (HoggarBound.violatedLines
+        ((HoggarBound.realPoints 4).erase HoggarBound.OctadOvoidQuadrics.metodOctad.center) f).card = 308) := by
+  sorry
+
+/-- Target 32 (Track 1, Thm 26(b)): Sharp contextuality bracket `1,123 ≤ d(ℒ_{9Q}(O*)) ≤ 1,358`
+on Metod Saniga's union of 9 ovoid-indexed hyperbolic quadrics `Q⁺(7,2)` in `W(7,2)`
+(`255` observables, `4,725` contexts, automatically containing the 10th quadric `Q₀⁺(7,2)`). -/
+theorem target_nine_ovoid_quadrics_bounds_1123_1358 :
+    (∀ f : HoggarBound.Pt 4 → ℝ, (∀ u ∈ HoggarBound.allPoints 4, f u = 1 ∨ f u = -1) →
+      1123 ≤ (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines f).card) ∧
+    (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines f).card = 1358) := by
   sorry
 
 end PauliContextualityLab.ComparatorTarget

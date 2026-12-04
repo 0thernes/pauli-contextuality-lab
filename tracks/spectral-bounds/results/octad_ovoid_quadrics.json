@@ -1,0 +1,109 @@
+{
+  "theorem": "Theorem 26",
+  "status": "pass",
+  "part_a_octad_of_8_troilies": {
+    "poles": [
+      "IIIY",
+      "ZZYZ",
+      "XZYZ",
+      "IYZX",
+      "IYXX",
+      "IXYZ",
+      "IYIZ",
+      "IIYX"
+    ],
+    "pole_codes": [
+      17,
+      242,
+      122,
+      101,
+      71,
+      54,
+      84,
+      35
+    ],
+    "center": "YZYZ",
+    "center_code": 250,
+    "observables": 134,
+    "contexts": 1540,
+    "missed_lines_through_center": 35,
+    "multiplicity_histogram": {
+      "1": 840,
+      "2": 420,
+      "3": 280
+    },
+    "universal_lower_bound": 303,
+    "witness_violations": 308,
+    "witness_full_q7plus_violations_center_neg": 315,
+    "witness_full_q7plus_violations_center_pos": 336,
+    "witness_hex": "120100c000a0000000880000000000000000808080800808808020204040fe00",
+    "lean_theorem": "HoggarBound.OctadOvoidQuadrics.octad_troilies_bounds_303_308"
+  },
+  "part_b_nine_ovoid_quadrics": {
+    "ovoid": [
+      "IIIZ",
+      "IIIX",
+      "IIYY",
+      "IYZY",
+      "ZYXY",
+      "YZZY",
+      "YIXY",
+      "YXZY",
+      "XYXY"
+    ],
+    "ovoid_codes": [
+      16,
+      1,
+      51,
+      117,
+      215,
+      249,
+      155,
+      189,
+      95
+    ],
+    "observables": 255,
+    "contexts": 4725,
+    "complement_contexts": 630,
+    "bipartite_partition": {
+      "U_size": 210,
+      "D_size": 45,
+      "D_line_free": true
+    },
+    "line_partition": {
+      "L_3_0": 3150,
+      "L_2_1": 1575,
+      "L_1_2_complement": 630
+    },
+    "automatic_10th_quadric_Q0_contained": true,
+    "multiplicity_histogram": {
+      "1": 315,
+      "2": 1260,
+      "3": 1260,
+      "4": 1890
+    },
+    "clifford_norm_universal_bound": 15,
+    "witness_op_norm_A_D": 13.349416,
+    "bipartite_cubic_trace_witness": 192864,
+    "universal_lower_bound": 1123,
+    "witness_violations": 1358,
+    "witness_full_w72_violations": 1596,
+    "witness_complement_violations": 238,
+    "witness_hex": "b1c12fa0fa5d02f0c30db6d27d0df778e8577fe0e415bfe4e825a7c01e0bfb10",
+    "sos_certificate": {
+      "identities_verified": [
+        "case1_interior_deg4_exact",
+        "case1_boundary_d15_deg3_exact",
+        "case2_rest_interior_deg4_exact",
+        "case2_rest_boundary_d15_deg3_exact",
+        "case2_top_tangent_deg3_exact"
+      ],
+      "case1_sum_ceiling": 217344,
+      "case2_sum_ceiling": 238108,
+      "threshold_v_1122": 238176,
+      "proved_lower_bound": 1123
+    },
+    "lean_theorem": "HoggarBound.OctadOvoidQuadrics.nine_ovoid_quadrics_bounds_1123_1358"
+  },
+  "kronecker_matrix_contexts_checked": 6265
+}

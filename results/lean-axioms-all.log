@@ -164,6 +164,29 @@
 'HoggarBound.DesarguesQuasiQuadric.k103_bounds_87_107' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.DesarguesQuasiQuadric.sb4flip_bounds_112_123' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.DesarguesQuasiQuadric.sb_aug_bounds_121_127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.single_point_deletion_ge_303' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.OffQuadricOctad.octad_troilies_flags_eq_erase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.OffQuadricOctad.octad_troilies_ge_303' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.octad_troilies_bounds_303_308' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.metodOctad_multiplicity_counts' depends on axioms: [propext, Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.clifford_twoform_norm_le_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.bipartite_cubic_bound_1123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.Ovoid4.flags_setD_eq_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.Ovoid4.mem_unionFlags_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.Ovoid4.q0_subset_unionFlags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.Ovoid4.card_unionFlags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.Ovoid4.nine_ovoid_quadrics_ge_1123' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HoggarBound.OctadOvoidQuadrics.nine_ovoid_quadrics_bounds_1123_1358' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'HoggarBound.NonVacuity.spectral_floor_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.kramers_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.saturation_tfae_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -177,6 +200,7 @@
 'HoggarBound.NonVacuity.triality_residuals_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.pg_rigidity_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.desargues_quasi_quadric_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.NonVacuity.octad_ovoid_quadrics_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.refute_w52_bound_64' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.refute_q5minus_bound_10' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.refute_w72_bound_1576' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -188,6 +212,10 @@
 'HoggarBound.NonVacuity.refute_m1_spread_bound_211' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.refute_q62_residual_bound_253' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.refute_ovoid_residual_bound_253' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.NonVacuity.refute_octad_troilies_bound_309' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.NonVacuity.refute_nine_ovoid_quadrics_bound_1359' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'ContextualityTensor.score_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContextualityTensor.score_violations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ContextualityTensor.square_minimum_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -335,6 +363,12 @@
 'PauliContextualityLab.ComparatorTarget.target_sb_aug_bounds_121_127' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'PauliContextualityLab.ComparatorTarget.target_octad_troilies_bounds_303_308' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PauliContextualityLab.ComparatorTarget.target_nine_ovoid_quadrics_bounds_1123_1358' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'HoggarBound.C3AllQubits.c3_strict_law_fails_general' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.C3AllQubits.c3_all_qubits_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.moment_entry_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -343,4 +377,4 @@
 'HoggarBound.cubic_deficit_controls_top' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.spectrum_distance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.exists_near_extremal_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
-ALL_THEOREMS_AXIOM_AUDIT_PASS: checked 2798 theorems (kernel theorem constants across HoggarBound, ContextualityTensor, Evidence, PauliContextualityLab; authored source declarations counted separately in lean/README.md) — 0 disallowed axioms.
+ALL_THEOREMS_AXIOM_AUDIT_PASS: checked 3019 theorems (kernel theorem constants across HoggarBound, ContextualityTensor, Evidence, PauliContextualityLab; authored source declarations counted separately in lean/README.md) — 0 disallowed axioms.

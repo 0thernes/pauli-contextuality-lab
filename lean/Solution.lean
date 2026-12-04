@@ -21,6 +21,7 @@ import HoggarBound.ExactDegreesN4N5
 import HoggarBound.TrialityResiduals
 import HoggarBound.PGRigidity
 import HoggarBound.DesarguesQuasiQuadric
+import HoggarBound.OctadOvoidQuadrics
 import HoggarBound.NonVacuity
 import ContextualityTensor
 import ContextualityTensor.ActualModel
@@ -291,5 +292,23 @@ theorem target_sb_aug_bounds_121_127 :
     (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
       (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sbAugMask) f).card = 127) :=
   HoggarBound.DesarguesQuasiQuadric.sb_aug_bounds_121_127
+
+theorem target_octad_troilies_bounds_303_308 :
+    (∀ f : HoggarBound.Pt 4 → ℝ,
+      (∀ u ∈ (HoggarBound.realPoints 4).erase HoggarBound.OctadOvoidQuadrics.metodOctad.center,
+        f u = 1 ∨ f u = -1) →
+      303 ≤ (HoggarBound.violatedLines
+        ((HoggarBound.realPoints 4).erase HoggarBound.OctadOvoidQuadrics.metodOctad.center) f).card) ∧
+    (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      (HoggarBound.violatedLines
+        ((HoggarBound.realPoints 4).erase HoggarBound.OctadOvoidQuadrics.metodOctad.center) f).card = 308) :=
+  HoggarBound.OctadOvoidQuadrics.octad_troilies_bounds_303_308
+
+theorem target_nine_ovoid_quadrics_bounds_1123_1358 :
+    (∀ f : HoggarBound.Pt 4 → ℝ, (∀ u ∈ HoggarBound.allPoints 4, f u = 1 ∨ f u = -1) →
+      1123 ≤ (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines f).card) ∧
+    (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines f).card = 1358) :=
+  HoggarBound.OctadOvoidQuadrics.nine_ovoid_quadrics_bounds_1123_1358
 
 end PauliContextualityLab.ComparatorTarget

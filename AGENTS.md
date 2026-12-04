@@ -59,5 +59,5 @@ Run via `just <recipe>` or `bash scripts/dev.sh <recipe>`:
 
 - **`lean/Challenge.lean` intentional `sorry` stubs:** `Challenge.lean` contains `sorry` ONLY as the isolated statement-only specification checked against sorry-free `Solution.lean` by `lake comparator --config comparator.json --paranoid`. Never put `sorry`, `admit`, `native_decide`, or custom `axiom` in any proof module or `Solution.lean`.
 - **Single GitHub Pages site:** `.github/workflows/pages.yml` deploys `build/site/` assembled by `scripts/build_site.py`, mounting `/blueprint/` alongside all three interactive browser labs and papers. Never add a second Pages workflow.
-- **PowerShell bracket safety on Windows:** On the author's ReFS Dev Drive (`Z:\[Vibe Coded (AI)]\...`), always use `-LiteralPath` in PowerShell file cmdlets.
+- **PowerShell bracket safety on Windows:** On directories whose paths contain literal brackets (`[...]`), always use `-LiteralPath` in PowerShell file cmdlets.
 - **Honest affiliation & scope:** Always use `Alexander S. Donahue (independent researcher)` (never assert an unformed LLC). Never claim external peer review, journal acceptance, arXiv submission, or Palomar registration unless genuinely completed.

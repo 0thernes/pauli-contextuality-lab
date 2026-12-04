@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
 import test from 'node:test';
+import vm from 'node:vm';
 
 import {
   contexts,
@@ -16,6 +20,10 @@ import {
   wins as squareWins,
   exactReplay,
 } from '../tracks/sequential-evidence/web/model.mjs';
+
+const require = createRequire(import.meta.url);
+const { ContextModel } = require('../tracks/spectral-bounds/web/independent-review/model.js');
+const SANIGA_LAYOUTS = require('../tracks/spectral-bounds/web/independent-review/layouts.js');
 
 test('Track 2 web model: 4-qubit disjoint Mermin square exact enumeration & mutation rejection', () => {
   assert.equal(observables.length, 18);
@@ -66,4 +74,106 @@ test('Track 3 web model: Peres-Mermin parity histogram & exact BigInt stopping r
   assert.equal(exactReplay(Array(36).fill(true), 57n, 50n, 3n, 10n), 36);
   assert.equal(exactReplay(Array(36).fill(true), 57n, 55n, 3n, 5n), null);
   assert.equal(exactReplay(Array(600).fill(true), 57n, 55n, 3n, 5n), 129);
+});
+
+test('Track 1 web models: 7 profiles, Theorem 26 witnesses, and Metod Saniga geometric layouts', () => {
+  const dataPath = path.resolve('tracks/spectral-bounds/web/independent-review/data.js');
+  const sandbox = { globalThis: {} };
+  vm.runInNewContext(fs.readFileSync(dataPath, 'utf8'), sandbox);
+  const profiles = sandbox.globalThis.HOGGAR_DATA;
+  assert.equal(profiles.length, 7);
+
+  const byId = new Map(profiles.map((p) => [p.id, p]));
+  for (const [id, pts, lines, lb, wit] of [
+    ['3f', 63, 315, 63, 63],
+    ['4h', 135, 1575, 315, 315],
+    ['4oct', 134, 1540, 303, 308],
+    ['4q9', 255, 4725, 1123, 1358],
+    ['4f', 255, 5355, 1451, 1575],
+    ['5h', 527, 23715, 6426, 6975],
+    ['5f', 1023, 86955, 28786, 31479],
+  ]) {
+    const p = byId.get(id);
+    assert.ok(p, `Missing profile ${id}`);
+    assert.equal(p.points.length, pts);
+    assert.equal(p.lines.length, lines);
+    assert.equal(p.lowerBound, lb);
+    assert.equal(p.witnessViolations, wit);
+    const m = new ContextModel(p);
+    assert.equal(m.violations, wit);
+  }
+
+  // Helper verifying 100% bijectivity + zero pixel collisions
+  function assertZeroCollisions(layout, expectedCount, minPx) {
+    assert.equal(layout.positions.length, expectedCount);
+    const seen = new Set();
+    let bestMin = Infinity;
+    for (let i = 0; i < layout.positions.length; i++) {
+      const a = layout.positions[i];
+      assert.ok(a && Number.isFinite(a.x) && Number.isFinite(a.y));
+      assert.ok(!seen.has(a.v), `Duplicate code ${a.v}`);
+      seen.add(a.v);
+      for (let j = i + 1; j < layout.positions.length; j++) {
+        const b = layout.positions[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < bestMin) bestMin = d;
+      }
+    }
+    assert.ok(bestMin >= minPx, `Collision in ${layout.kind}: min separation ${bestMin.toFixed(2)} < ${minPx}`);
+  }
+
+  // 1. 3-qubit Conwell Heptad layout (W(5,2), 63 pts)
+  const h3 = SANIGA_LAYOUTS.computeLayout(byId.get('3f'), 'saniga', 520, 520);
+  assert.equal(h3.kind, 'saniga-heptad');
+  assert.equal(h3.heptVerts.length, 7);
+  assert.equal(h3.spokes.length, 21);
+  assertZeroCollisions(h3, 63, 20);
+  // All 7 heptad generators pairwise anticommute
+  for (let i = 0; i < 7; i++) {
+    for (let j = i + 1; j < 7; j++) {
+      assert.equal(SANIGA_LAYOUTS.symp(3, SANIGA_LAYOUTS.HEPTAD_3Q_CODES[i], SANIGA_LAYOUTS.HEPTAD_3Q_CODES[j]), 1);
+    }
+  }
+
+  // 2. 4-qubit Singer-cycle PPIG layout (Q+(7,2) = 135 pts, Octad = 134 pts)
+  const p4h = byId.get('4h');
+  const ppig = SANIGA_LAYOUTS.computeLayout(p4h, 'saniga', 540, 540);
+  assert.equal(ppig.kind, 'saniga-ppig');
+  assert.equal(ppig.outerRing.length, 30);
+  assert.equal(ppig.chords.length, 105);
+  assert.equal(ppig.missingCenter, null);
+  assertZeroCollisions(ppig, 135, 16);
+
+  const p4oct = byId.get('4oct');
+  const ppigOct = SANIGA_LAYOUTS.computeLayout(p4oct, 'saniga', 540, 540);
+  assert.equal(ppigOct.kind, 'saniga-ppig');
+  assert.ok(ppigOct.missingCenter && ppigOct.missingCenter.v === SANIGA_LAYOUTS.OCTAD_CENTER.code);
+  assertZeroCollisions(ppigOct, 134, 16);
+
+  // Octad overlays on 4h: Union = 134 pts / 1,540 lines; Center = 35 lines; each troily = 63 pts / 315 lines
+  const ovUnion = SANIGA_LAYOUTS.getOctadOverlaySet(p4h, 'octad');
+  assert.equal(ovUnion.points.size, 134);
+  assert.equal(p4h.lines.filter(ovUnion.lineFilter).length, 1540);
+  const ovCenter = SANIGA_LAYOUTS.getOctadOverlaySet(p4h, 'center');
+  assert.equal(p4h.lines.filter(ovCenter.lineFilter).length, 35);
+  for (const pole of SANIGA_LAYOUTS.OCTAD_POLES) {
+    const ov = SANIGA_LAYOUTS.getOctadOverlaySet(p4h, pole.label);
+    assert.equal(ov.points.size, 63);
+    assert.equal(p4h.lines.filter(ov.lineFilter).length, 315);
+  }
+
+  // 3. 4-qubit Bipartite U(210)+D(45) layout & overlays on 4q9
+  const p4q9 = byId.get('4q9');
+  const bip = SANIGA_LAYOUTS.computeLayout(p4q9, 'saniga', 560, 560);
+  assert.equal(bip.kind, 'saniga-bipartite');
+  assert.equal(bip.dSet.size, 45);
+  assertZeroCollisions(bip, 255, 8);
+  assert.equal(p4q9.lines.filter(SANIGA_LAYOUTS.getQ9OverlaySet(p4q9, 'L30').lineFilter).length, 3150);
+  assert.equal(p4q9.lines.filter(SANIGA_LAYOUTS.getQ9OverlaySet(p4q9, 'L21').lineFilter).length, 1575);
+  assert.equal(p4q9.lines.filter(SANIGA_LAYOUTS.getQ9OverlaySet(p4q9, 'Q0').lineFilter).length, 1575);
+  for (const lbl of SANIGA_LAYOUTS.OVOID_4Q_LABELS) {
+    const ov = SANIGA_LAYOUTS.getQ9OverlaySet(p4q9, lbl);
+    assert.equal(ov.points.size, 135);
+    assert.equal(p4q9.lines.filter(ov.lineFilter).length, 1575);
+  }
 });
