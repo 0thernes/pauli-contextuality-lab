@@ -101,9 +101,10 @@ def render_portal() -> str:
           <a href="papers/spectral-bounds/unified-contextuality.pdf">Unified PDF</a>
           <a href="papers/spectral-bounds/unified-contextuality.html">Unified HTML</a>
           <a href="papers/spectral-bounds/c3-spectral-counterexample.pdf">C3 Note PDF</a>
-          <a href="c3-lab/">C3 Exact Lab</a>
-          <a href="independent-review/">Independent Explorer</a>
+          <a href="c3-lab/">C3 Exact Lab (with Saniga PPIG)</a>
+          <a href="independent-review/">Independent Explorer (Saniga Plates 1&ndash;3)</a>
           <a href="exports/hyperbolic-quasi-quadric-135/">Quasi-Quadric 135 (Qontextium Export)</a>
+          <a href="https://0thernes.github.io/pauli-doily-bridge/">Pauli&ndash;Doily&ndash;Moonlab Observatory &#x2197;</a>
         </div>
       </article>
 

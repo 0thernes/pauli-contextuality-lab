@@ -122,27 +122,73 @@ test('Track 1 web models: 7 profiles, Theorem 26 witnesses, and Metod Saniga geo
     assert.ok(bestMin >= minPx, `Collision in ${layout.kind}: min separation ${bestMin.toFixed(2)} < ${minPx}`);
   }
 
-  // 1. 3-qubit Conwell Heptad layout (W(5,2), 63 pts)
+  // 1. Plate 2: 3-qubit Conwell Heptad layout (W(5,2), 63 pts) + exact 5 colored triangles & 4Q Plate-2 isomorphism
   const h3 = SANIGA_LAYOUTS.computeLayout(byId.get('3f'), 'saniga', 520, 520);
   assert.equal(h3.kind, 'saniga-heptad');
   assert.equal(h3.heptVerts.length, 7);
   assert.equal(h3.spokes.length, 21);
-  assertZeroCollisions(h3, 63, 20);
-  // All 7 heptad generators pairwise anticommute
+  assert.equal(h3.canonicalTriangles.length, 5);
+  assert.equal(h3.centerHex.label, 'III');
+  assertZeroCollisions(h3, 63, 18);
+  // All 7 heptad generators pairwise anticommute (both 3Q and 4Q Plate-2)
   for (let i = 0; i < 7; i++) {
     for (let j = i + 1; j < 7; j++) {
       assert.equal(SANIGA_LAYOUTS.symp(3, SANIGA_LAYOUTS.HEPTAD_3Q_CODES[i], SANIGA_LAYOUTS.HEPTAD_3Q_CODES[j]), 1);
+      assert.equal(SANIGA_LAYOUTS.symp(4, SANIGA_LAYOUTS.HEPTAD_4Q_CODES[i], SANIGA_LAYOUTS.HEPTAD_4Q_CODES[j]), 1);
     }
   }
+  // Exact Plate-2 triangle product rule: H_a * H_b * H_c === dotted node of same color
+  for (const tri of h3.canonicalTriangles) {
+    const [a, b, c] = tri.verts;
+    assert.equal(
+      SANIGA_LAYOUTS.HEPTAD_3Q_CODES[a] ^ SANIGA_LAYOUTS.HEPTAD_3Q_CODES[b] ^ SANIGA_LAYOUTS.HEPTAD_3Q_CODES[c],
+      tri.dotCode,
+      `Triangle product mismatch on orbit ${tri.orbit}`,
+    );
+  }
+  // Exact 4Q Plate-2 isomorphism: 63 unique codes, 35 interior triples on Q+(7,2) (Klein quadric Q+(5,2)), 28 off-quadric
+  assert.equal(SANIGA_LAYOUTS.ISO_3Q_TO_4Q_CODE.size, 63);
+  const ovKlein = SANIGA_LAYOUTS.getHeptadOverlaySet(byId.get('3f'), 'klein35');
+  assert.equal(ovKlein.points.size, 35);
+  assert.equal(byId.get('3f').lines.filter(ovKlein.lineFilter).length, 105);
+  for (const c3 of ovKlein.points) {
+    assert.equal(SANIGA_LAYOUTS.qform(4, SANIGA_LAYOUTS.ISO_3Q_TO_4Q_CODE.get(c3)), 0);
+  }
 
-  // 2. 4-qubit Singer-cycle PPIG layout (Q+(7,2) = 135 pts, Octad = 134 pts)
+  // 2. Plate 1: 4-qubit 15-fold Singer-cycle PPIG layout (Q+(7,2) = 135 pts, Octad = 134 pts)
   const p4h = byId.get('4h');
   const ppig = SANIGA_LAYOUTS.computeLayout(p4h, 'saniga', 540, 540);
   assert.equal(ppig.kind, 'saniga-ppig');
   assert.equal(ppig.outerRing.length, 30);
+  assert.equal(ppig.outerRimNodes.length, 30);
+  assert.equal(ppig.interiorChords.length, 75);
   assert.equal(ppig.chords.length, 105);
   assert.equal(ppig.missingCenter, null);
   assertZeroCollisions(ppig, 135, 16);
+  // Strict geometric fidelity: all 30 outer-rim nodes strictly OUTSIDE 30-gon; all 75 interior nodes ON exact chord Z[i]--X[j]
+  for (const rNode of ppig.outerRimNodes) {
+    const r = Math.hypot(rNode.x - ppig.cx, rNode.y - ppig.cy);
+    assert.ok(r > ppig.R30 * 1.05, `Outer rim node ${rNode.v} not outside 30-gon`);
+  }
+  for (const ch of ppig.interiorChords) {
+    const pt = ppig.byCode.get(ch.v);
+    const vx = ch.x2 - ch.x1, vy = ch.y2 - ch.y1;
+    const len = Math.hypot(vx, vy);
+    const perpDist = Math.abs((pt.x - ch.x1) * vy - (pt.y - ch.y1) * vx) / len;
+    assert.ok(perpDist < 1e-9, `Interior PPIG node ${ch.v} deviates from straight chord by ${perpDist}`);
+  }
+
+  // 3. Plate 3: 8-around-1 Octagon of 9 synchronized PPIG diagrams (octad-of-troilies2.pdf)
+  const octPlate = SANIGA_LAYOUTS.computeLayout(byId.get('4oct'), 'octad-plate', 560, 560);
+  assert.equal(octPlate.kind, 'saniga-octad-plate');
+  assert.equal(octPlate.panels.length, 9);
+  assert.equal(octPlate.octagonVerts.length, 8);
+  assert.equal(octPlate.panels[0].label, 'YZYZ');
+  assert.equal(octPlate.panels[0].blackSet.size, 71);
+  for (let k = 1; k <= 8; k++) {
+    assert.equal(octPlate.panels[k].blackSet.size, 63);
+    assert.ok(!octPlate.panels[k].blackSet.has(SANIGA_LAYOUTS.OCTAD_CENTER.code));
+  }
 
   const p4oct = byId.get('4oct');
   const ppigOct = SANIGA_LAYOUTS.computeLayout(p4oct, 'saniga', 540, 540);
@@ -150,10 +196,13 @@ test('Track 1 web models: 7 profiles, Theorem 26 witnesses, and Metod Saniga geo
   assert.ok(ppigOct.missingCenter && ppigOct.missingCenter.v === SANIGA_LAYOUTS.OCTAD_CENTER.code);
   assertZeroCollisions(ppigOct, 134, 16);
 
-  // Octad overlays on 4h: Union = 134 pts / 1,540 lines; Center = 35 lines; each troily = 63 pts / 315 lines
+  // Octad overlays on 4h: Union = 134 pts / 1,540 lines; Mult {1:840, 2:420, 3:280}; Center = 35 lines; each troily = 63 pts / 315 lines
   const ovUnion = SANIGA_LAYOUTS.getOctadOverlaySet(p4h, 'octad');
   assert.equal(ovUnion.points.size, 134);
   assert.equal(p4h.lines.filter(ovUnion.lineFilter).length, 1540);
+  assert.equal(p4h.lines.filter(SANIGA_LAYOUTS.getOctadOverlaySet(p4h, 'mult1').lineFilter).length, 840);
+  assert.equal(p4h.lines.filter(SANIGA_LAYOUTS.getOctadOverlaySet(p4h, 'mult2').lineFilter).length, 420);
+  assert.equal(p4h.lines.filter(SANIGA_LAYOUTS.getOctadOverlaySet(p4h, 'mult3').lineFilter).length, 280);
   const ovCenter = SANIGA_LAYOUTS.getOctadOverlaySet(p4h, 'center');
   assert.equal(p4h.lines.filter(ovCenter.lineFilter).length, 35);
   for (const pole of SANIGA_LAYOUTS.OCTAD_POLES) {

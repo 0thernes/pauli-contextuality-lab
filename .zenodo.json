@@ -18,7 +18,7 @@
     "Palomar Registry",
     "open research"
   ],
-  "notes": "Code and Lean 4.35.0 proofs are licensed under Apache-2.0; manuscripts and figures are licensed under CC-BY-4.0. Independent research preprint (v3.5.0); not externally peer-reviewed. AI tools (Antigravity / Google DeepMind) assisted under human direction and audit. Software Heritage snapshot: swh:1:snp:cf9ae7bd108e9556e79d4c0c81c8de92632b91c1.",
+  "notes": "Code and Lean 4.35.0 proofs are licensed under Apache-2.0; manuscripts and figures are licensed under CC-BY-4.0. Independent research preprint (v3.5.1); not externally peer-reviewed. AI tools (Antigravity / Google DeepMind) assisted under human direction and audit. Software Heritage snapshot: swh:1:snp:a1780795e1098958ca7c7a216e877e89fe9bfd79.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/0thernes/pauli-contextuality-lab",
@@ -36,6 +36,6 @@
       "scheme": "url"
     }
   ],
-  "version": "3.5.0",
+  "version": "3.5.1",
   "publication_date": "2026-12-04"
 }

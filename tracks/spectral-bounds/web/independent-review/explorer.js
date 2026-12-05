@@ -17,10 +17,12 @@
     nine_ovoid_quadrics_bounds_1123_1358: 'HoggarBound.OctadOvoidQuadrics.'
   };
 
-  let model, layoutState = null, positions = [], selected = null, hovered = null, running = false;
+  let model, layoutState = null, positions = [], selected = null, hovered = null, hoveredPanel = null, running = false;
   let layoutMode = 'saniga';
   let overlayMode = 'all';
   let showGuides = true;
+  let showLabels = true;
+  let usePlate2Labels4Q = false;
 
   profiles.forEach(p => {
     const o = document.createElement('option');
@@ -30,9 +32,17 @@
   });
   const fmt = n => n.toLocaleString('en-US');
 
+  function displayLabel(profile, code) {
+    if (profile.id === '3f' && usePlate2Labels4Q && layouts && layouts.ISO_3Q_TO_4Q_LABEL.has(code)) {
+      return layouts.ISO_3Q_TO_4Q_LABEL.get(code);
+    }
+    return profile.labels[code] || (layouts ? layouts.codeToPauli(profile.qubits, code) : String(code));
+  }
+
   function activeOverlay() {
     if (!layouts || !model) return null;
     const pid = model.profile.id;
+    if (pid === '3f') return layouts.getHeptadOverlaySet(model.profile, overlayMode);
     if (pid === '4h' || pid === '4oct') return layouts.getOctadOverlaySet(model.profile, overlayMode);
     if (pid === '4q9') return layouts.getQ9OverlaySet(model.profile, overlayMode);
     return null;
@@ -64,44 +74,48 @@
       pills.append(b);
     };
 
-    const addGuideToggle = (label) => {
+    const addToggle = (state, label, onToggle) => {
       const b = document.createElement('button');
       b.type = 'button';
-      b.className = 'pill toggle' + (showGuides ? ' on' : '');
-      b.textContent = (showGuides ? '● ' : '○ ') + label;
+      b.className = 'pill toggle' + (state ? ' on' : '');
+      b.textContent = (state ? '● ' : '○ ') + label;
       b.addEventListener('click', () => {
-        showGuides = !showGuides;
+        onToggle();
         buildOverlayBar();
-        draw();
+        update();
       });
       pills.append(b);
     };
 
     if (pid === '3f' && layoutMode === 'saniga') {
       bar.hidden = false;
-      title.textContent = 'CONWELL HEPTAD ORBITS (M. SANIGA)';
-      for (const orb of layouts.HEPTAD_ORBITS) {
-        const s = document.createElement('span');
-        s.className = 'pill';
-        s.style.cursor = 'default';
-        const sw = document.createElement('span');
-        sw.className = 'swatch';
-        sw.style.background = orb.color;
-        s.append(sw, document.createTextNode(orb.name));
-        pills.append(s);
-      }
-      addGuideToggle('Heptad spokes');
+      title.textContent = 'CONWELL HEPTAD PLATE 2 (M. SANIGA · 7 + 21 + 35)';
+      addPill('all', 'All W(5,2) (315)');
+      addPill('klein35', '35 Triples / Q⁺(5,2) (105)');
+      addPill('heptad28', '7 Heptad + 21 Pairs');
+      for (const orb of layouts.HEPTAD_ORBITS) addPill(orb.id, orb.name, orb.color);
+      addToggle(showGuides, '5 Triangles & spokes', () => { showGuides = !showGuides; });
+      addToggle(showLabels, 'Labels', () => { showLabels = !showLabels; });
+      addToggle(usePlate2Labels4Q, '4Q Plate-2 labels (YZIX…)', () => { usePlate2Labels4Q = !usePlate2Labels4Q; });
       return;
     }
 
     if (pid === '4h' || pid === '4oct') {
       bar.hidden = false;
-      title.textContent = 'OCTAD OF 8 QUADRATIC W(5,2) TROILIES (M. SANIGA)';
+      title.textContent = layoutMode === 'octad-plate'
+        ? 'OCTAD OF 8 TROILIES 9-PPIG PLATE 3 (M. SANIGA · CLICK ANY MINI-PPIG TO FOCUS)'
+        : 'PPIG PLATE 1 & OCTAD OF 8 QUADRATIC W(5,2) TROILIES (M. SANIGA)';
       addPill('all', pid === '4h' ? 'All Q⁺(7,2) (135)' : 'All Octad Union (134)');
       if (pid === '4h') addPill('octad', 'Octad Union (134)');
+      addPill('mult1', 'Mult ×1 (840)');
+      addPill('mult2', 'Mult ×2 (420)');
+      addPill('mult3', 'Mult ×3 (280)');
       for (const pole of layouts.OCTAD_POLES) addPill(pole.label, `${pole.label}⊥ (63)`);
       if (pid === '4h') addPill('center', 'Center YZYZ (35 lines)');
-      if (layoutMode === 'saniga') addGuideToggle('PPIG chords');
+      if (layoutMode === 'saniga') {
+        addToggle(showGuides, 'PPIG chords', () => { showGuides = !showGuides; });
+        addToggle(showLabels, '30-gon labels', () => { showLabels = !showLabels; });
+      }
       return;
     }
 
@@ -122,12 +136,16 @@
   function syncLayoutControl() {
     const sel = $('layout-mode');
     if (!sel || !layouts) return;
-    const supported = layouts.supportsSanigaLayout(model.profile.id);
+    const pid = model.profile.id;
+    const supported = layouts.supportsSanigaLayout(pid);
+    const octOpt = sel.querySelector('option[value="octad-plate"]');
+    if (octOpt) octOpt.hidden = !layouts.supportsOctadPlate(pid);
     sel.disabled = !supported;
     if (!supported) {
       layoutMode = 'circular';
       sel.value = 'circular';
     } else {
+      if (layoutMode === 'octad-plate' && !layouts.supportsOctadPlate(pid)) layoutMode = 'saniga';
       sel.value = layoutMode;
     }
     if ($('layout-label')) $('layout-label').style.opacity = supported ? '1' : '0.45';
@@ -138,8 +156,13 @@
     model = new ContextModel(profiles.find(p => p.id === $('profile').value));
     selected = null;
     hovered = null;
+    hoveredPanel = null;
     overlayMode = 'all';
-    layoutMode = layouts && layouts.supportsSanigaLayout(model.profile.id) ? 'saniga' : 'circular';
+    if (model.profile.id === '4oct') {
+      layoutMode = 'octad-plate';
+    } else {
+      layoutMode = layouts && layouts.supportsSanigaLayout(model.profile.id) ? 'saniga' : 'circular';
+    }
     syncLayoutControl();
     buildOverlayBar();
     makeButtons();
@@ -155,7 +178,7 @@
         model.flip(p);
         selected = p;
         update();
-        announce(`Flipped ${model.profile.labels[p]}.`);
+        announce(`Flipped ${displayLabel(model.profile, p)}.`);
       });
       $('point-buttons').append(b);
     }
@@ -205,9 +228,11 @@
         });
         $('overlay-stats').textContent = `${ov.label}: ${fmt(ovBad)} / ${fmt(ovTot)} violated (${ovTot ? (100 * ovBad / ovTot).toFixed(1) : '0.0'}%)`;
       } else if (p.id === '3f') {
-        $('overlay-stats').textContent = '7 heptad generators · 21 outer pairs · 35 triples (5 rings of 7)';
+        $('overlay-stats').textContent = usePlate2Labels4Q
+          ? 'Exact Sp(6,2) Plate-2 isomorphism: 7 heptad (YZIX…IYXX) · 21 outer pairs · 35 inner triples = Q⁺(5,2)'
+          : '7 Conwell heptad vertices · 21 outer pairs · 35 triples (5 dotted colored triangles)';
       } else if (p.id === '4h' || p.id === '4oct') {
-        $('overlay-stats').textContent = 'Multiplicity across 8 troilies: 840 (×1) · 420 (×2) · 280 (×3)';
+        $('overlay-stats').textContent = 'Multiplicity across 8 troilies: 840 (×1) · 420 (×2) · 280 (×3) · 35 omitted through YZYZ';
       } else if (p.id === '4q9') {
         $('overlay-stats').textContent = '45 line-free D pts · 210 core U pts · automatic 10th quadric Q₀⁺(7,2)';
       } else {
@@ -218,8 +243,8 @@
     p.points.forEach(v => {
       const b = $('point-' + v), s = model.signs[v];
       b.className = s < 0 ? 'neg' : 'pos';
-      b.textContent = p.labels[v] + (s < 0 ? ' −' : ' +');
-      b.setAttribute('aria-label', `Flip ${p.labels[v]}, currently ${s}`);
+      b.textContent = displayLabel(p, v) + (s < 0 ? ' −' : ' +');
+      b.setAttribute('aria-label', `Flip ${displayLabel(p, v)}, currently ${s}`);
     });
 
     $('context-rows').replaceChildren();
@@ -228,7 +253,7 @@
       .slice(0, 12)
       .forEach(([u, v, w, s]) => {
         const tr = document.createElement('tr');
-        [`${p.labels[u]} · ${p.labels[v]} · ${p.labels[w]}`, s > 0 ? '+1' : '−1', s > 0 ? '−1' : '+1'].forEach(t => {
+        [`${displayLabel(p, u)} · ${displayLabel(p, v)} · ${displayLabel(p, w)}`, s > 0 ? '+1' : '−1', s > 0 ? '−1' : '+1'].forEach(t => {
           const td = document.createElement('td');
           td.textContent = t;
           tr.append(td);
@@ -239,6 +264,107 @@
   }
 
   function announce(text) { $('action-status').textContent = text; }
+
+  function drawOctadPlate(ctx, w, h, p, ov) {
+    const ls = layoutState;
+    const focusCode = hovered !== null ? hovered : selected;
+
+    // 1. Bold central octagon framing the central YZYZ PPIG (matching Plate 3)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(238,244,237,0.85)';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ls.octagonVerts.forEach((pt, idx) => idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y));
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. Render all 9 synchronized miniature PPIG diagrams
+    for (const panel of ls.panels) {
+      const pl = panel.layout;
+      const isFocusedPanel = hoveredPanel === panel.id || overlayMode === panel.id;
+
+      ctx.save();
+      if (isFocusedPanel) {
+        ctx.strokeStyle = 'rgba(167,243,204,0.55)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(panel.cx, panel.cy, panel.R * 1.04, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Faint interior chords framing each mini-PPIG's central circular hole
+      ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+      ctx.lineWidth = 0.45;
+      for (const ch of pl.interiorChords) {
+        ctx.beginPath();
+        ctx.moveTo(ch.x1, ch.y1);
+        ctx.lineTo(ch.x2, ch.y2);
+        ctx.stroke();
+      }
+
+      // 135 observables: solid filled = inside pole⊥ cap Q+(7,2); hollow ring = outside
+      for (const q of pl.positions) {
+        if (!q) continue;
+        const inTroily = panel.blackSet.has(q.v);
+        const isHit = focusCode !== null && q.v === focusCode;
+        const r = isHit ? Math.max(q.radius * 2.0, 3.6) : Math.max(q.radius * 0.92, 1.35);
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, r, 0, Math.PI * 2);
+        if (isHit) {
+          ctx.fillStyle = inTroily ? '#fbbf24' : '#38bdf8';
+          ctx.fill();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        } else if (inTroily) {
+          ctx.fillStyle = model.signs[q.v] < 0 ? '#ff8d78' : '#eef4ed';
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#0b1114';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(148,163,184,0.45)';
+          ctx.lineWidth = 0.55;
+          ctx.stroke();
+        }
+      }
+
+      // Pole label centered inside each mini-PPIG circular void (matching Plate 3)
+      ctx.fillStyle = panel.isCenter ? '#fbbf24' : (isFocusedPanel ? '#a7f3cc' : '#eef4ed');
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `700 ${panel.isCenter ? 12 : 10}px "Space Grotesk",monospace`;
+      ctx.fillText(panel.label, panel.cx, panel.cy);
+      ctx.font = '500 8px "DM Sans",system-ui';
+      ctx.fillStyle = '#a2b4b8';
+      ctx.fillText(panel.isCenter ? '71 pts' : '63 pts', panel.cx, panel.cy + (panel.isCenter ? 12 : 10));
+      ctx.restore();
+    }
+
+    // 3. Synchronized hover badge across all 9 PPIGs
+    if (focusCode !== null && ls.membership.has(focusCode)) {
+      const poles = ls.membership.get(focusCode);
+      const lbl = displayLabel(p, focusCode);
+      const sgn = p.points.includes(focusCode) ? (model.signs[focusCode] < 0 ? '−1' : '+1') : 'omitted';
+      ctx.save();
+      ctx.fillStyle = 'rgba(11,17,20,0.90)';
+      const boxW = Math.min(w - 20, 420), boxH = 44, bx = (w - boxW) / 2, by = 8;
+      ctx.fillRect(bx, by, boxW, boxH);
+      ctx.strokeStyle = '#2a3b40';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx, by, boxW, boxH);
+      ctx.fillStyle = '#eef4ed';
+      ctx.textAlign = 'center';
+      ctx.font = '600 12px "Space Grotesk",monospace';
+      ctx.fillText(`${lbl} (${sgn}) · inside ${poles.length} of 8 troilies`, w / 2, by + 17);
+      ctx.fillStyle = '#a7f3cc';
+      ctx.font = '10.5px "Space Grotesk",monospace';
+      ctx.fillText(poles.length ? poles.join(' · ') : 'Omitted pole YZYZ (in 0 of 8 troilies)', w / 2, by + 34);
+      ctx.restore();
+    }
+
+    $('draw-count').textContent = 'Plate 3: 8 quadratic W(5,2) troilies (63 pts each) around central YZYZ (71 pts) · click any PPIG to focus';
+  }
 
   function draw() {
     const c = $('graph'), rect = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, w = rect.width, h = rect.height;
@@ -259,28 +385,84 @@
       $('layout-credit').textContent = `Layout: ${layoutState.title} — ${layoutState.credit}`;
     }
 
-    // 1. Background geometric structure guides (Saniga Conwell heptad / PPIG / Bipartite rings)
-    if (layoutState && layoutState.kind === 'saniga-heptad' && showGuides) {
+    if (layoutState && layoutState.kind === 'saniga-octad-plate') {
+      drawOctadPlate(ctx, w, h, p, ov);
+      return;
+    }
+
+    // 1. Background geometric structure guides (Plate 2 Conwell Heptad / Plate 1 PPIG / Bipartite rings)
+    if (layoutState && layoutState.kind === 'saniga-heptad') {
       ctx.save();
-      ctx.strokeStyle = 'rgba(167,243,204,0.12)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      layoutState.heptVerts.forEach((hv, i) => i === 0 ? ctx.moveTo(hv.x, hv.y) : ctx.lineTo(hv.x, hv.y));
-      ctx.closePath();
-      ctx.stroke();
-      ctx.strokeStyle = 'rgba(148,163,184,0.22)';
-      for (const sp of layoutState.spokes) {
+      if (showGuides) {
+        // Outer heptagon perimeter
+        ctx.strokeStyle = 'rgba(167,243,204,0.16)';
+        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(sp.x1, sp.y1);
-        ctx.lineTo(sp.x2, sp.y2);
+        layoutState.heptVerts.forEach((hv, i) => i === 0 ? ctx.moveTo(hv.x, hv.y) : ctx.lineTo(hv.x, hv.y));
+        ctx.closePath();
         ctx.stroke();
+
+        // 21 outer radial pair spokes
+        ctx.strokeStyle = 'rgba(148,163,184,0.28)';
+        ctx.lineWidth = 0.9;
+        for (const sp of layoutState.spokes) {
+          ctx.beginPath();
+          ctx.moveTo(sp.x1, sp.y1);
+          ctx.lineTo(sp.x2, sp.y2);
+          ctx.stroke();
+        }
+
+        // Exact 5 canonical colored triangles from Plate 2 (linear-troily-heptad.pdf)
+        for (const tri of layoutState.canonicalTriangles) {
+          ctx.strokeStyle = tri.color;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1.35;
+          ctx.beginPath();
+          tri.verts.forEach((vk, idx) => {
+            const hv = layoutState.heptVerts[vk];
+            if (idx === 0) ctx.moveTo(hv.x, hv.y);
+            else ctx.lineTo(hv.x, hv.y);
+          });
+          ctx.closePath();
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1.0;
       }
+
+      // Central III / IIII hexagon (Plate 2 center anchor)
+      const ch = layoutState.centerHex;
+      ctx.fillStyle = '#0e171b';
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (let k = 0; k < 6; k++) {
+        const a = -Math.PI / 2 + (Math.PI * k) / 3;
+        const hx = ch.x + ch.r * Math.cos(a);
+        const hy = ch.y + ch.r * Math.sin(a);
+        if (k === 0) ctx.moveTo(hx, hy);
+        else ctx.lineTo(hx, hy);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#eef4ed';
+      ctx.font = '700 8.5px "Space Grotesk",monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(usePlate2Labels4Q ? 'IIII' : ch.label, ch.x, ch.y);
       ctx.restore();
     } else if (layoutState && layoutState.kind === 'saniga-ppig' && showGuides) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(148,163,184,0.065)';
+      // Subtle 30-gon perimeter + exact 75 interior chords framing the tangent-chord central hole
+      ctx.strokeStyle = 'rgba(148,163,184,0.16)';
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      ctx.arc(layoutState.cx, layoutState.cy, layoutState.R30, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(148,163,184,0.13)';
       ctx.lineWidth = 0.7;
-      for (const ch of layoutState.chords) {
+      for (const ch of layoutState.interiorChords) {
         ctx.beginPath();
         ctx.moveTo(ch.x1, ch.y1);
         ctx.lineTo(ch.x2, ch.y2);
@@ -333,7 +515,7 @@
       if (layoutState.kind === 'saniga-heptad' && q.parents && q.parents.length >= 2) {
         ctx.save();
         ctx.strokeStyle = q.ringColor || '#a7f3cc';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 2.0;
         ctx.setLineDash([4, 3]);
         ctx.beginPath();
         q.parents.forEach((k, idx) => {
@@ -344,12 +526,12 @@
         if (q.parents.length === 3) ctx.closePath();
         ctx.stroke();
         ctx.restore();
-      } else if (layoutState.kind === 'saniga-ppig' && q.role === 'chord') {
+      } else if (layoutState.kind === 'saniga-ppig' && (q.role === 'chord' || q.role === 'outer-rim')) {
         const zp = map.get(q.z), xp = map.get(q.xEnd);
         if (zp && xp) {
           ctx.save();
           ctx.strokeStyle = '#38bdf8';
-          ctx.lineWidth = 1.8;
+          ctx.lineWidth = 2.0;
           ctx.setLineDash([5, 3]);
           ctx.beginPath();
           ctx.moveTo(zp.x, zp.y);
@@ -365,10 +547,10 @@
       const mc = layoutState.missingCenter;
       ctx.save();
       ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.7;
       ctx.setLineDash([3, 2]);
       ctx.beginPath();
-      ctx.arc(mc.x, mc.y, 7.5, 0, Math.PI * 2);
+      ctx.arc(mc.x, mc.y, 7.2, 0, Math.PI * 2);
       ctx.stroke();
       ctx.fillStyle = '#fbbf24';
       ctx.font = '600 9px monospace';
@@ -377,12 +559,12 @@
       ctx.restore();
     }
 
-    // 5. Draw observable nodes
+    // 5. Draw observable nodes + Plate 2 colored dots + optional crisp canvas labels
     for (const q of positions) {
       if (!q) continue;
       const inOv = !ov || ov.points.has(q.v);
       const active = q.v === selected || q.v === hovered;
-      const rad = active ? Math.max((q.radius || 3.5) + 2.2, 6) : (q.radius || 3);
+      const rad = active ? Math.max((q.radius || 3.5) + 2.2, 6.2) : (q.radius || 3);
       ctx.save();
       ctx.globalAlpha = inOv ? 1.0 : 0.16;
       ctx.fillStyle = model.signs[q.v] < 0 ? '#ff8d78' : '#a7f3cc';
@@ -391,12 +573,46 @@
       ctx.fill();
       if (q.ringColor && layoutState.kind !== 'circular') {
         ctx.strokeStyle = active ? '#eef4ed' : q.ringColor;
-        ctx.lineWidth = active ? 2 : (q.role === 'heptad' || q.role === 'ovoid' ? 1.7 : 1.15);
+        ctx.lineWidth = active ? 2.1 : (q.role === 'heptad' || q.role === 'ovoid' ? 1.9 : 1.25);
         ctx.stroke();
       } else if (active) {
         ctx.strokeStyle = '#eef4ed';
         ctx.lineWidth = 1.6;
         ctx.stroke();
+      }
+
+      // Plate 2 exact colored indicator dot beside the 5 canonical triangle-product nodes
+      if (layoutState && layoutState.kind === 'saniga-heptad' && q.dotted && showGuides) {
+        const dx = q.x - w / 2, dy = q.y - h / 2;
+        const len = Math.hypot(dx, dy) || 1;
+        const dotX = q.x + (dx / len) * (rad + 4.5);
+        const dotY = q.y + (dy / len) * (rad + 4.5);
+        ctx.fillStyle = q.ringColor;
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 2.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Crisp toggleable labels for Plate 2 (all 7 heptad + 21 outer + 35 inner on large canvas) and Plate 1 (30 big Z/X)
+      if (showLabels && inOv && layoutState) {
+        if (layoutState.kind === 'saniga-heptad' && (q.role === 'heptad' || w >= 420)) {
+          const lbl = displayLabel(p, q.v);
+          ctx.fillStyle = q.role === 'heptad' ? '#eef4ed' : 'rgba(238,244,237,0.82)';
+          ctx.font = q.role === 'heptad' ? '700 8.5px "Space Grotesk",monospace' : '500 7.2px "Space Grotesk",monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const yOff = q.role === 'heptad' ? -(rad + 6.5) : (rad + 6.5);
+          ctx.fillText(lbl, q.x, q.y + yOff);
+        } else if (layoutState.kind === 'saniga-ppig' && (q.role === 'Z-solid' || q.role === 'X-solid') && w >= 420) {
+          const lbl = displayLabel(p, q.v);
+          const lx = layoutState.cx + (layoutState.R_RIM + 17) * Math.cos(q.ang);
+          const ly = layoutState.cy + (layoutState.R_RIM + 17) * Math.sin(q.ang);
+          ctx.fillStyle = q.role === 'Z-solid' ? '#7dd3fc' : '#fde68a';
+          ctx.font = '600 7.2px "Space Grotesk",monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(lbl, lx, ly);
+        }
       }
       ctx.restore();
     }
@@ -408,8 +624,8 @@
       const q = map.get(badgeCode);
       const sgn = model.signs[badgeCode] < 0 ? '−1' : '+1';
       ctx.save();
-      ctx.fillStyle = 'rgba(11,17,20,0.86)';
-      const boxW = Math.min(w - 24, 340), boxH = 44, bx = (w - boxW) / 2, by = 10;
+      ctx.fillStyle = 'rgba(11,17,20,0.88)';
+      const boxW = Math.min(w - 24, 360), boxH = 44, bx = (w - boxW) / 2, by = 10;
       ctx.fillRect(bx, by, boxW, boxH);
       ctx.strokeStyle = '#2a3b40';
       ctx.lineWidth = 1;
@@ -417,51 +633,87 @@
       ctx.fillStyle = '#eef4ed';
       ctx.textAlign = 'center';
       ctx.font = '600 13px "Space Grotesk",monospace';
-      ctx.fillText(`${p.labels[badgeCode]}  (${sgn})`, w / 2, by + 18);
+      ctx.fillText(`${displayLabel(p, badgeCode)}  (${sgn})`, w / 2, by + 18);
       ctx.fillStyle = '#a2b4b8';
       ctx.font = '11px "DM Sans",system-ui';
-      ctx.fillText(q.note || `Observable code ${badgeCode}`, w / 2, by + 35);
+      const noteText = (p.id === '3f' && usePlate2Labels4Q && q.label3)
+        ? `${q.note} · 3Q canonical: ${q.label3}`
+        : (q.note || `Observable code ${badgeCode}`);
+      ctx.fillText(noteText, w / 2, by + 35);
       ctx.restore();
     } else if (isSparseCenter) {
       ctx.fillStyle = '#eef4ed';
       ctx.textAlign = 'center';
-      ctx.font = '500 24px "Space Grotesk",system-ui';
+      ctx.font = '500 22px "Space Grotesk",system-ui';
       ctx.fillText(fmt(ov ? count : model.violations), w / 2, h / 2 - 4);
       ctx.fillStyle = '#a2b4b8';
-      ctx.font = '10px "Space Grotesk",system-ui';
-      ctx.fillText(ov ? 'OVERLAY VIOLATIONS' : 'VIOLATED CONTEXTS', w / 2, h / 2 + 16);
+      ctx.font = '9.5px "Space Grotesk",system-ui';
+      ctx.fillText(ov ? 'OVERLAY VIOLATIONS' : 'VIOLATED CONTEXTS', w / 2, h / 2 + 15);
     }
 
     $('draw-count').textContent = selected !== null
-      ? `${fmt(count)} violations touch ${p.labels[selected]}`
+      ? `${fmt(count)} violations touch ${displayLabel(p, selected)}`
       : `${fmt(indices.length)} of ${fmt(count)} ${ov ? 'overlay ' : ''}violations drawn`;
   }
 
   function hitTest(clientX, clientY) {
     const r = $('graph').getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
+    if (layoutState && layoutState.kind === 'saniga-octad-plate') {
+      let bestPanel = null;
+      let bestPoint = null;
+      let bestDist = 49;
+      for (const panel of layoutState.panels) {
+        if (Math.hypot(x - panel.cx, y - panel.cy) <= panel.R * 1.12) bestPanel = panel;
+        for (const q of panel.layout.positions) {
+          if (!q) continue;
+          const dd = (q.x - x) ** 2 + (q.y - y) ** 2;
+          if (dd < bestDist) { bestDist = dd; bestPoint = q; }
+        }
+      }
+      return { point: bestPoint, panel: bestPanel };
+    }
     let nearest = null, dist = 121;
     for (const q of positions) {
       if (!q) continue;
       const dd = (q.x - x) ** 2 + (q.y - y) ** 2;
       if (dd < dist) { dist = dd; nearest = q; }
     }
-    return nearest;
+    return { point: nearest, panel: null };
   }
 
   $('graph').addEventListener('mousemove', e => {
-    const hit = hitTest(e.clientX, e.clientY);
-    const next = hit ? hit.v : null;
-    if (next !== hovered) { hovered = next; draw(); }
+    const { point, panel } = hitTest(e.clientX, e.clientY);
+    const next = point ? point.v : null;
+    const nextPanel = panel ? panel.id : null;
+    if (next !== hovered || nextPanel !== hoveredPanel) {
+      hovered = next;
+      hoveredPanel = nextPanel;
+      draw();
+    }
   });
   $('graph').addEventListener('mouseleave', () => {
-    if (hovered !== null) { hovered = null; draw(); }
+    if (hovered !== null || hoveredPanel !== null) {
+      hovered = null;
+      hoveredPanel = null;
+      draw();
+    }
   });
   $('graph').addEventListener('click', e => {
-    const nearest = hitTest(e.clientX, e.clientY);
-    if (nearest) {
-      selected = nearest.v;
+    const { point, panel } = hitTest(e.clientX, e.clientY);
+    if (layoutState && layoutState.kind === 'saniga-octad-plate' && panel) {
+      // Clicking one of the 9 miniature PPIG panels zooms into Single PPIG mode with that troily/center active!
+      layoutMode = 'saniga';
+      overlayMode = (panel.id === 'center' && model.profile.id === '4oct') ? 'all' : panel.id;
+      syncLayoutControl();
+      buildOverlayBar();
+      update();
+      announce(`Focused PPIG view on ${panel.label === 'YZYZ' ? 'Center Pole YZYZ' : `Troily ${panel.label}⊥`}.`);
+      return;
+    }
+    if (point) {
+      selected = point.v;
       model.flip(selected);
-      announce(`Flipped ${model.profile.labels[selected]}. Click empty space to show all contexts.`);
+      announce(`Flipped ${displayLabel(model.profile, selected)}. Click empty space to show all contexts.`);
     } else {
       selected = null;
     }
@@ -474,7 +726,8 @@
       layoutMode = $('layout-mode').value;
       buildOverlayBar();
       draw();
-      announce(`Switched visualization layout to ${layoutMode === 'saniga' ? 'Saniga Geometry' : 'Circular'}.`);
+      const label = layoutMode === 'octad-plate' ? 'Saniga 9-PPIG Octad Plate (Plate 3)' : (layoutMode === 'saniga' ? 'Saniga Geometry' : 'Circular');
+      announce(`Switched visualization layout to ${label}.`);
     });
   }
   $('reset').addEventListener('click', () => { running = false; model.reset(); selected = null; update(); announce('Stored witness restored.'); });

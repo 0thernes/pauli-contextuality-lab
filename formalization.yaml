@@ -2,7 +2,7 @@
 # Honest AI/human provenance record (NOT a claim of Palomar registration or peer review)
 title: "Pauli Contextuality Lab: Spectral Bounds, Conjecture E, Disjoint Mermin Degrees, and Sequential Contextuality Evidence"
 repository: "https://github.com/0thernes/pauli-contextuality-lab"
-version: "3.5.0"
+version: "3.5.1"
 date: "2026-12-04"
 swhid: "swh:1:snp:cf9ae7bd108e9556e79d4c0c81c8de92632b91c1"
 palomar_module_headers_status: "partial (5/69 files: Evidence/*; HoggarBound/*, ContextualityTensor/*, Challenge.lean, Solution.lean pending Lean 4.35 module migration prior to Palomar submission)"

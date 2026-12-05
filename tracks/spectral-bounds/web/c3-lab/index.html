@@ -16,6 +16,21 @@
 <div class="controls"><button id="run" class="primary">Run exact verification</button><button id="perturb">Flip ZIII in B</button><button id="restore">Restore witness</button><button id="download">Download certificate</button></div>
 <div id="status" role="status" aria-live="polite">Ready. Verification runs locally in your browser.</div>
 <div class="checks"><div><span>Carrier characteristic polynomials</span><b id="carrier-check">Not checked</b></div><div><span>Completion cubic traces</span><b id="completion-check">Not checked</b></div></div>
+<div class="ppig-panel">
+  <div class="ppig-head">
+    <h3>Q⁺(7,2) Hyperplane Section H = ZIII⊥ on M. Saniga’s 15-Fold PPIG (Plate 1)</h3>
+    <span class="ppig-legend">
+      <i class="sw sw-pivot"></i>ZIII pole
+      <i class="sw sw-a"></i>−1 in A
+      <i class="sw sw-b"></i>−1 in B
+      <i class="sw sw-both"></i>−1 in both
+      <i class="sw sw-sec"></i>+1 in H (71)
+      <i class="sw sw-out"></i>Outside O (64)
+    </span>
+  </div>
+  <canvas id="ppig-c3" aria-label="Four-qubit hyperbolic quadric Q+(7,2) hyperplane section on Metod Saniga's 15-fold PPIG layout"></canvas>
+  <p class="ppig-note" id="ppig-status">Hover any of the 135 observables of Q⁺(7,2) to inspect its PPIG coordinates; click any of the 71 carrier points in H = ZIII⊥ to toggle its sign in Assignment B.</p>
+</div>
 <details><summary>Show the exact characteristic polynomial</summary><p>The coefficients, in descending powers of x, are recomputed from the matrices using arbitrary-size integers.</p><pre id="polynomial">Run verification to compute.</pre><p id="factor">For the published pair: (x − 3)² (x + 1)⁸ (x + 5)² (x + 13) (x³ − 25x² − 133x + 1621).</p></details>
 <details><summary>Edit any sign in assignment B</summary><p>Click an observable to flip its sign, then run verification. Most changes destroy carrier cospectrality.</p><div id="all-signs" class="all-signs"></div></details>
 </section>
@@ -25,4 +40,4 @@
 <div class="links"><a href="../papers/spectral-bounds/c3-spectral-counterexample.pdf">Read the research paper (PDF) ↗</a><a href="../papers/spectral-bounds/unified-contextuality.html">Abstract &amp; citation ↗</a><a href="../results/frontier-c3-lean-audit.md">Checked Lean proof audit ↗</a><a href="../papers/spectral-bounds/unified-contextuality.md">Readable source ↗</a><a href="https://zenodo.org/records/23524332">Original conjecture ↗</a><a href="https://github.com/0thernes/pauli-contextuality-lab/tree/main/lean">Lean source ↗</a></div>
 </section>
 <footer>Classical computation on Pauli matrices. No quantum hardware or physical measurement is claimed.<br>Pauli Contextuality Lab (Track 1 · C3 Lab) · <a href="../independent-review/">Track 1 contextuality explorer</a> · <a href="../blueprint/">Lean 4 Blueprint</a></footer>
-</main><script src="model.js"></script><script src="app.js"></script></body></html>
+</main><script src="../independent-review/layouts.js"></script><script src="model.js"></script><script src="app.js"></script></body></html>
