@@ -10,7 +10,7 @@ Pauli Contextuality Lab — Unified Exhaustive Axiom Audit across ALL THREE Trac
     realizations, and k-independent readout-noise thresholds (43 explicit declarations).
   Track 3 (`Evidence`): Peres-Mermin sharp setting-bias bound, finite adaptive-tree supermartingale
     hitting bound, concrete classical miscalibration counterexample (14 explicit declarations).
-  Comparator Bridge (`Solution.lean`): all 32 cross-track `ComparatorTarget` theorems.
+  Comparator Bridge (`Solution.lean`): all 33 cross-track `ComparatorTarget` theorems.
   PLUS an exhaustive `Lean.collectAxioms` metaprogram auditing EVERY single `theorem` in
   `HoggarBound`, `ContextualityTensor`, `Evidence`, and `PauliContextualityLab`.
 
@@ -41,6 +41,7 @@ import HoggarBound.TrialityResiduals
 import HoggarBound.PGRigidity
 import HoggarBound.DesarguesQuasiQuadric
 import HoggarBound.OctadOvoidQuadrics
+import HoggarBound.OctadExact308
 import HoggarBound.Stability
 import HoggarBound.NonVacuity
 import ContextualityTensor
@@ -234,6 +235,14 @@ import Solution
 #print axioms HoggarBound.OctadOvoidQuadrics.Ovoid4.nine_ovoid_quadrics_ge_1123
 #print axioms HoggarBound.OctadOvoidQuadrics.nine_ovoid_quadrics_bounds_1123_1358
 
+-- Theorem 26(a) Closed: Exact Universal Contextuality Degree 308 (OctadExact308, 6 decls)
+#print axioms HoggarBound.OctadExact308.doily_ge_3
+#print axioms HoggarBound.OctadExact308.q5plus_3q_ge_21
+#print axioms HoggarBound.OctadExact308.q5plus_section_ge_21
+#print axioms HoggarBound.OctadExact308.single_point_deletion_ge_308
+#print axioms HoggarBound.OctadExact308.octad_troilies_ge_308
+#print axioms HoggarBound.OctadExact308.octad_troilies_exact_308
+
 -- NonVacuity: Explicit existential non-vacuity witnesses & perturbed-bound refutations (27 decls)
 #print axioms HoggarBound.NonVacuity.spectral_floor_nonvacuous
 #print axioms HoggarBound.NonVacuity.kramers_nonvacuous
@@ -329,7 +338,7 @@ import Solution
 #print axioms Evidence.classical_square_node_valid
 
 -- ============================================================================
--- Unified 32-Target Comparator Solution Bridge (32 decls)
+-- Unified 33-Target Comparator Solution Bridge (33 decls)
 -- ============================================================================
 #print axioms PauliContextualityLab.ComparatorTarget.target_spectral_floor
 #print axioms PauliContextualityLab.ComparatorTarget.target_kramers_floor
@@ -363,6 +372,7 @@ import Solution
 #print axioms PauliContextualityLab.ComparatorTarget.target_sb_aug_bounds_121_127
 #print axioms PauliContextualityLab.ComparatorTarget.target_octad_troilies_bounds_303_308
 #print axioms PauliContextualityLab.ComparatorTarget.target_nine_ovoid_quadrics_bounds_1123_1358
+#print axioms PauliContextualityLab.ComparatorTarget.target_octad_troilies_exact_308
 
 -- All-qubit C3 explicit carrier-family construction (Theorem 17, CarrierFamily.lean)
 #print axioms HoggarBound.C3AllQubits.c3_strict_law_fails_general

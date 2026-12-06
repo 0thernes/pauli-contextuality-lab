@@ -4,10 +4,10 @@ This single unified Lean 4.35.0 + Mathlib `v4.35.0` (pinned rev `56a005855ea1`) 
 
 | Library | Track | Key Modules |
 |---|---|---|
-| `HoggarBound` | Track 1 (`tracks/spectral-bounds/`) | `Moment`, `Pauli`, `Bound`, `Counting`, `Corollaries`, `Quadric`, `Kramers`, `Witness`, `TwoQubit`, `Stability`, `SaturationTheory`, `ConjectureECore`, `ConjectureECones`, `ConjectureE`, `ConjectureEExtras`, `ConjectureECases`, `AuditUpgrades`, `C3ExactOptima`, `SaturatedPhaseSix`, `NormPhaseFamily`, `ExactDegreesN4N5`, `TrialityResiduals`, `PGRigidity`, `DesarguesQuasiQuadric`, `OctadOvoidQuadrics`, `NonVacuity`, `CarrierFamily`, `Saturated*`, `C3{Certificate,Theorem,Spectra}` |
+| `HoggarBound` | Track 1 (`tracks/spectral-bounds/`) | `Moment`, `Pauli`, `Bound`, `Counting`, `Corollaries`, `Quadric`, `Kramers`, `Witness`, `TwoQubit`, `Stability`, `SaturationTheory`, `ConjectureECore`, `ConjectureECones`, `ConjectureE`, `ConjectureEExtras`, `ConjectureECases`, `AuditUpgrades`, `C3ExactOptima`, `SaturatedPhaseSix`, `NormPhaseFamily`, `ExactDegreesN4N5`, `TrialityResiduals`, `PGRigidity`, `DesarguesQuasiQuadric`, `OctadOvoidQuadrics`, `OctadExact308`, `NonVacuity`, `CarrierFamily`, `Saturated*`, `C3{Certificate,Theorem,Spectra}` |
 | `ContextualityTensor` | Track 2 (`tracks/disjoint-mermin/`) | `ContextualityTensor`, `ActualModel`, `Asymptotics`, `Pauli`, `Support`, `PhysicalBridge`, `SeedSupport`, `UnionModel`, `GeneralTheory` |
 | `Evidence` | Track 3 (`tracks/sequential-evidence/`) | `Evidence`, `Square`, `Sequential`, `Physical`, `Bridge` |
-| `Challenge` / `Solution` | All 3 tracks | 32-target isolated specification & sorry-free proof bridge verified by `lake comparator --config comparator.json --paranoid` |
+| `Challenge` / `Solution` | All 3 tracks | 33-target isolated specification & sorry-free proof bridge verified by `lake comparator --config comparator.json --paranoid` |
 
 ## Reproduce from a Clean Clone
 
@@ -22,9 +22,9 @@ lake build VerifyStandalone && lake env lean VerifyStandalone.lean
 lake build VerifyPhaseSeven && lake env lean VerifyPhaseSeven.lean
 ```
 
-## Module Audit Coverage (69 `.lean` Files; 1,559 Authored Declarations / 1,527 Non-Challenge)
+## Module Audit Coverage (70 `.lean` Files; 1,624 Authored Declarations / 1,591 Non-Challenge)
 
-- **Unified exhaustive audit (`VerifyAll.lean`, 49 transitive modules + `VerifyAll.lean`):** Imports all active headline libraries across `HoggarBound` (including `HoggarBound.Stability`, `HoggarBound.ConjectureECases`, Theorems 23–26 in `TrialityResiduals`, `PGRigidity`, `DesarguesQuasiQuadric`, and `OctadOvoidQuadrics`, plus 14 non-vacuity witnesses and 13 perturbed-bound refutations in `NonVacuity.lean`), `ContextualityTensor` (including `SeedSupport`, `ActualModel` minimum-defined asymptotics, and `GeneralTheory` covering 100% of Track 2 Eqs. 1–16), `Evidence`, and `Solution.lean`. Audits `273` explicit `#print axioms` lines plus all `3,019` kernel theorem constants via `Lean.collectAxioms` (corresponding to `1,527` non-Challenge authored `theorem`/`lemma` declarations across all 69 `.lean` files).
+- **Unified exhaustive audit (`VerifyAll.lean`, 50 transitive modules + `VerifyAll.lean`):** Imports all active headline libraries across `HoggarBound` (including `HoggarBound.Stability`, `HoggarBound.ConjectureECases`, Theorems 23–26 in `TrialityResiduals`, `PGRigidity`, `DesarguesQuasiQuadric`, `OctadOvoidQuadrics`, and `OctadExact308`, plus 14 non-vacuity witnesses and 13 perturbed-bound refutations in `NonVacuity.lean`), `ContextualityTensor` (including `SeedSupport`, `ActualModel` minimum-defined asymptotics, and `GeneralTheory` covering 100% of Track 2 Eqs. 1–16), `Evidence`, and `Solution.lean`. Audits `280` explicit `#print axioms` lines plus all `3,053` kernel theorem constants via `Lean.collectAxioms` (corresponding to `1,591` non-Challenge authored `theorem`/`lemma` declarations across all 70 `.lean` files).
 - **Standalone finite-certificate CI audits (`VerifyStandalone.lean`, `VerifyPhaseSeven.lean`):** Compile and axiom-audit all nine heavy finite-certificate Track 1 modules (`FlatData`, `PhaseData`, `Saturated`, `SaturatedFive`, `SaturatedPhaseFive`, `C3Certificate`, `C3Theorem`, `C3Spectra`, `SaturatedPhaseSeven`) live in parallel CI jobs (`lean-verify-standalone`, `lean-verify-phase7`).
 - **Isolated specification (`Challenge.lean`, 1 file):** Contains the 32 intentional `sorry` target declarations checked against sorry-free `Solution.lean` by six independent Lean kernels (`lake comparator --config comparator.json --paranoid`).
 - **All 68 non-`Challenge` `.lean` files** are scanned for zero forbidden tokens (`sorry`, `admit`, `native_decide`, `unsafe`, `axiom`, `implemented_by`, `@[extern`) in CI and `tests/test_repo_integrity.py`, plus a live CI tamper-injection negative gate, and **19 clean modules** pass all 15 Batteries linters (`lake exe runLinter`) with zero errors.

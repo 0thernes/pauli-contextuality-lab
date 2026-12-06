@@ -1,7 +1,7 @@
 /-
 Pauli Contextuality Lab — Unified Isolated Challenge Specification (`lake comparator`).
 
-Contains ONLY the target statements of 32 headline theorems spanning ALL THREE research tracks:
+Contains ONLY the target statements of 33 headline theorems spanning ALL THREE research tracks:
   - Track 1 (`HoggarBound`): spectral floor, Kramers floor, saturation squareness, infinite
     pure-CCZ family `|Psi_{3m}>`, exact C3 binary optima (368 vs 344), Jonah's Conjecture E
     (all 9 vertex cases, all N ≥ 4), unconditional N=4..5 bounds (1455, 6444), Theorems 23–26
@@ -30,6 +30,7 @@ import HoggarBound.TrialityResiduals
 import HoggarBound.PGRigidity
 import HoggarBound.DesarguesQuasiQuadric
 import HoggarBound.OctadOvoidQuadrics
+import HoggarBound.OctadExact308
 import ContextualityTensor
 import ContextualityTensor.ActualModel
 import ContextualityTensor.GeneralTheory
@@ -373,6 +374,18 @@ theorem target_nine_ovoid_quadrics_bounds_1123_1358 :
       1123 ≤ (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines f).card) ∧
     (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
       (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines f).card = 1358) := by
+  sorry
+
+/-- Target 33 (Track 1, Thm 26(a) Closed): Exact universal contextuality degree `308` on
+Metod Saniga's octad of 8 quadratic `W(5,2)` troilies (`Q⁺(7,2) \ {p}`, closing `[303, 308]`
+for ALL `135` points `p ∈ Q⁺(7,2)` and EVERY off-quadric octad). -/
+theorem target_octad_troilies_exact_308 :
+    (∀ p ∈ HoggarBound.realPoints 4, ∀ f : HoggarBound.Pt 4 → ℝ,
+      (∀ u ∈ (HoggarBound.realPoints 4).erase p, f u = 1 ∨ f u = -1) →
+      308 ≤ (HoggarBound.violatedLines ((HoggarBound.realPoints 4).erase p) f).card) ∧
+    (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      (HoggarBound.violatedLines
+        ((HoggarBound.realPoints 4).erase HoggarBound.OctadOvoidQuadrics.metodOctad.center) f).card = 308) := by
   sorry
 
 end PauliContextualityLab.ComparatorTarget

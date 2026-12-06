@@ -22,6 +22,7 @@ import HoggarBound.TrialityResiduals
 import HoggarBound.PGRigidity
 import HoggarBound.DesarguesQuasiQuadric
 import HoggarBound.OctadOvoidQuadrics
+import HoggarBound.OctadExact308
 import HoggarBound.NonVacuity
 import ContextualityTensor
 import ContextualityTensor.ActualModel
@@ -310,5 +311,15 @@ theorem target_nine_ovoid_quadrics_bounds_1123_1358 :
     (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
       (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines f).card = 1358) :=
   HoggarBound.OctadOvoidQuadrics.nine_ovoid_quadrics_bounds_1123_1358
+
+theorem target_octad_troilies_exact_308 :
+    (∀ p ∈ HoggarBound.realPoints 4, ∀ f : HoggarBound.Pt 4 → ℝ,
+      (∀ u ∈ (HoggarBound.realPoints 4).erase p, f u = 1 ∨ f u = -1) →
+      308 ≤ (HoggarBound.violatedLines ((HoggarBound.realPoints 4).erase p) f).card) ∧
+    (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      (HoggarBound.violatedLines
+        ((HoggarBound.realPoints 4).erase HoggarBound.OctadOvoidQuadrics.metodOctad.center) f).card = 308) :=
+  ⟨fun _ hp f hf => HoggarBound.OctadExact308.single_point_deletion_ge_308 hp f hf,
+   HoggarBound.OctadExact308.octad_troilies_exact_308.2⟩
 
 end PauliContextualityLab.ComparatorTarget

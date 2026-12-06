@@ -187,6 +187,12 @@
 'HoggarBound.OctadOvoidQuadrics.nine_ovoid_quadrics_bounds_1123_1358' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'HoggarBound.OctadExact308.doily_ge_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadExact308.q5plus_3q_ge_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadExact308.q5plus_section_ge_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadExact308.single_point_deletion_ge_308' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadExact308.octad_troilies_ge_308' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OctadExact308.octad_troilies_exact_308' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.spectral_floor_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.kramers_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.saturation_tfae_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -369,6 +375,9 @@
 'PauliContextualityLab.ComparatorTarget.target_nine_ovoid_quadrics_bounds_1123_1358' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'PauliContextualityLab.ComparatorTarget.target_octad_troilies_exact_308' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'HoggarBound.C3AllQubits.c3_strict_law_fails_general' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.C3AllQubits.c3_all_qubits_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.moment_entry_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -377,4 +386,4 @@
 'HoggarBound.cubic_deficit_controls_top' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.spectrum_distance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.exists_near_extremal_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
-ALL_THEOREMS_AXIOM_AUDIT_PASS: checked 3019 theorems (kernel theorem constants across HoggarBound, ContextualityTensor, Evidence, PauliContextualityLab; authored source declarations counted separately in lean/README.md) — 0 disallowed axioms.
+ALL_THEOREMS_AXIOM_AUDIT_PASS: checked 3053 theorems (kernel theorem constants across HoggarBound, ContextualityTensor, Evidence, PauliContextualityLab; authored source declarations counted separately in lean/README.md) — 0 disallowed axioms.

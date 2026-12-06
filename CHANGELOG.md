@@ -9,6 +9,18 @@ All notable changes to `pauli-contextuality-lab` are documented in this file fol
 - Lean 4.35 `module` header migration for `HoggarBound/*`, `ContextualityTensor/*`, `Challenge.lean`, and `Solution.lean` prior to Palomar Registry submission.
 - Zenodo (pending AI-policy confirmation) or OSF Preprints DOI registration (draft payloads in `docs/submission-packet.md`).
 
+## [3.6.0] — 2026-12-06
+
+### Exact Universal Closure of Theorem 26(a) (`d(⋃_{i=1}^8 W_i(5,2)) = d(Q⁺(7,2) \ {p}) = 308`), 33-Target 6-Kernel Comparator, 20-Module Zero-Error Batteries Linter & 3,053 Exhaustively Audited Lean Theorems
+
+- **Theorem 26(a) Completely Closed in Pure Algebraic Lean 4.35.0 (`lean/HoggarBound/OctadExact308.lean`; zero `sorry`, zero `admit`, zero `native_decide`, zero `decide +kernel`, strictly `[propext, Classical.choice, Quot.sound]`, 0/15 Batteries linter errors):**
+  - **Stage 1 (`doily_ge_3`):** Proves `3 ≤ d(W(3,2))` via the 10 Mermin–Peres grids `grid2 w = transv w (Q⁺(3,2))` (`w : Pt 2, qform w = 0`), each violating `≥ 1` context (`mermin_peres` + `transv_violatedLines_eq`) and covering every flag of `W(3,2)` at most `4` times (`4 · d ≥ 10 ⇒ d ≥ 3`).
+  - **Stage 2a (`q5plus_3q_ge_21`):** Zero-gauge lift `lift2to3 : W(3,2) ≃ Q⁺(5,2) ∩ Y₀⊥` + `O⁺(6,2)` transitivity (`realPolar_min_equiv`) shows all 28 `Q(4,2)` doily sections of `Q⁺(5,2)` violate `≥ 3` contexts (`4 · d ≥ 28 · 3 = 84 ⇒ d(Q⁺(5,2)) ≥ 21`).
+  - **Stage 2b (`q5plus_section_ge_21`):** Coordinate embedding `embed3to4 : Q⁺(5,2) ≃ Q⁺(7,2) ∩ X₀⊥ ∩ Z₀⊥` + `O⁺(8,2)` transitivity on hyperbolic pairs `(a, b)` (`≤ 4` odd transvections `qform r = 1`) proves `21 ≤ d(Q⁺(7,2) ∩ a⊥ ∩ b⊥)` universally for every anticommuting real pair `a, b ∈ Q⁺(7,2)`.
+  - **Stage 3 (`single_point_deletion_ge_308`, `octad_troilies_ge_308`, `octad_troilies_exact_308`):** Using the graph parametrization `ψ : Pt 3 ≃ Q⁺(7,2) \ X₀⊥` (`symp (ψ x) (ψ y) = qform(x + y)`), combines `1 × Family A` (`1,792` ordered pairs `(ψ x, ψ y)` with `qform(x+y)=1`) and `5 × Family B` (`64` pairs `(X₀, ψ x)`) for exact uniform flag weight `cA + 5 · cB = 144` across all `9,240` flags (`L_in`: `64 + 5 · 16 = 144`; `L_out`: `18 · 8 + 0 = 144`), forcing `144 · d ≥ (1,792 + 5 · 64) · 21 = 44,352 = 144 · 308 ⇒ d ≥ 308` universally for all `135` points `p ∈ Q⁺(7,2)` (transported by `≤ 2` odd transvections) and every off-quadric octad, matching `octadOptNeg` (`308`) with exact equality (`d(⋃_{i=1}^8 W_i(5,2)) = d(Q⁺(7,2) \ {p}) = 308`).
+- **Honest Boundary on Theorem 26(b) (`ℒ_{9Q}(O)`):** The residual bracket `[1,123, 1,358]` on the union of 9 ovoid-indexed hyperbolic quadrics remains genuinely open (`1,358` unbreakable across 320M marginalized-`D(O)` simulated-annealing moves; Kramers-doubled bipartite spectral bound on $Q^-(7,2) \cap \mathcal{L}_{9Q}$ yields `1,105 < 1,123`).
+- **33-Target 6-Kernel Comparator, 20-Module Batteries Linter & 3,053-Theorem Audit:** Added 6-kernel Comparator **Target 33** (`target_octad_troilies_exact_308`) in `Challenge.lean`, `Solution.lean`, and `comparator.json`; expanded `VerifyAll.lean` to **280 explicit `#print axioms` + 3,053 exhaustively audited kernel theorems** (`1,624` authored / `1,591` non-Challenge across `70` `.lean` files, 0 disallowed axioms), Batteries `runLinter` to **20 zero-error modules**, and Blueprint to **34 nodes / 276 Lean declarations**; updated `unified-contextuality.{tex,md,html,pdf}` (`0.00 pt` max overfull hbox) and metadata.
+
 ## [3.5.1] — 2026-12-04
 
 ### Exact Plate 1 / Plate 2 / Plate 3 Saniga Geometric Fidelity & Interactive PPIG Inside C3 Lab
