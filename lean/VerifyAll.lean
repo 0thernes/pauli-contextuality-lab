@@ -42,6 +42,7 @@ import HoggarBound.PGRigidity
 import HoggarBound.DesarguesQuasiQuadric
 import HoggarBound.OctadOvoidQuadrics
 import HoggarBound.OctadExact308
+import HoggarBound.OvoidSplits960
 import HoggarBound.Stability
 import HoggarBound.NonVacuity
 import ContextualityTensor
@@ -243,6 +244,14 @@ import Solution
 #print axioms HoggarBound.OctadExact308.octad_troilies_ge_308
 #print axioms HoggarBound.OctadExact308.octad_troilies_exact_308
 
+-- Theorem 27: Complete 960-Ovoid Q+(7,2) Splits, AG(2,3) & Complex Cl_9 Identity (OvoidSplits960, 6 decls)
+#print axioms HoggarBound.OvoidSplits960.pole_rigidity_and_all72_ag23
+#print axioms HoggarBound.OvoidSplits960.all_960_ovoids_splits_taxonomy
+#print axioms HoggarBound.OvoidSplits960.triple_grid_eight_pencil_and_spreads
+#print axioms HoggarBound.OvoidSplits960.ovoid_weighted_sq_eq_sum_sq
+#print axioms HoggarBound.OvoidSplits960.ovoid_hamiltonian_sq_eq_nine
+#print axioms HoggarBound.OvoidSplits960.ovoid_splits_960_classification
+
 -- NonVacuity: Explicit existential non-vacuity witnesses & perturbed-bound refutations (27 decls)
 #print axioms HoggarBound.NonVacuity.spectral_floor_nonvacuous
 #print axioms HoggarBound.NonVacuity.kramers_nonvacuous
@@ -338,7 +347,7 @@ import Solution
 #print axioms Evidence.classical_square_node_valid
 
 -- ============================================================================
--- Unified 33-Target Comparator Solution Bridge (33 decls)
+-- Unified 34-Target Comparator Solution Bridge (34 decls)
 -- ============================================================================
 #print axioms PauliContextualityLab.ComparatorTarget.target_spectral_floor
 #print axioms PauliContextualityLab.ComparatorTarget.target_kramers_floor
@@ -373,6 +382,7 @@ import Solution
 #print axioms PauliContextualityLab.ComparatorTarget.target_octad_troilies_bounds_303_308
 #print axioms PauliContextualityLab.ComparatorTarget.target_nine_ovoid_quadrics_bounds_1123_1358
 #print axioms PauliContextualityLab.ComparatorTarget.target_octad_troilies_exact_308
+#print axioms PauliContextualityLab.ComparatorTarget.target_ovoid_splits_960_classification
 
 -- All-qubit C3 explicit carrier-family construction (Theorem 17, CarrierFamily.lean)
 #print axioms HoggarBound.C3AllQubits.c3_strict_law_fails_general

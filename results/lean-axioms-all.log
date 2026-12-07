@@ -193,6 +193,12 @@
 'HoggarBound.OctadExact308.single_point_deletion_ge_308' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.OctadExact308.octad_troilies_ge_308' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.OctadExact308.octad_troilies_exact_308' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OvoidSplits960.pole_rigidity_and_all72_ag23' depends on axioms: [propext]
+'HoggarBound.OvoidSplits960.all_960_ovoids_splits_taxonomy' depends on axioms: [propext]
+'HoggarBound.OvoidSplits960.triple_grid_eight_pencil_and_spreads' depends on axioms: [propext]
+'HoggarBound.OvoidSplits960.ovoid_weighted_sq_eq_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OvoidSplits960.ovoid_hamiltonian_sq_eq_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HoggarBound.OvoidSplits960.ovoid_splits_960_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.spectral_floor_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.kramers_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.NonVacuity.saturation_tfae_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -378,6 +384,9 @@
 'PauliContextualityLab.ComparatorTarget.target_octad_troilies_exact_308' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'PauliContextualityLab.ComparatorTarget.target_ovoid_splits_960_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'HoggarBound.C3AllQubits.c3_strict_law_fails_general' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.C3AllQubits.c3_all_qubits_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.moment_entry_le' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -386,4 +395,4 @@
 'HoggarBound.cubic_deficit_controls_top' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.spectrum_distance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'HoggarBound.exists_near_extremal_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
-ALL_THEOREMS_AXIOM_AUDIT_PASS: checked 3053 theorems (kernel theorem constants across HoggarBound, ContextualityTensor, Evidence, PauliContextualityLab; authored source declarations counted separately in lean/README.md) — 0 disallowed axioms.
+ALL_THEOREMS_AXIOM_AUDIT_PASS: checked 3070 theorems (kernel theorem constants across HoggarBound, ContextualityTensor, Evidence, PauliContextualityLab; authored source declarations counted separately in lean/README.md) — 0 disallowed axioms.

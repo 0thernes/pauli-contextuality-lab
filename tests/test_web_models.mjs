@@ -225,4 +225,42 @@ test('Track 1 web models: 7 profiles, Theorem 26 witnesses, and Metod Saniga geo
     assert.equal(ov.points.size, 135);
     assert.equal(p4q9.lines.filter(ov.lineFilter).length, 1575);
   }
+
+  // 4. Theorem 27 (4ov-ag23): All 8 triple-grid ovoids x 3 splits = 24 AG(2,3) plates + synchronized Plate 1 PPIG
+  assert.equal(SANIGA_LAYOUTS.supportsOvoidAg23('4h'), true);
+  assert.equal(SANIGA_LAYOUTS.supportsOvoidAg23('3f'), false);
+  assert.equal(SANIGA_LAYOUTS.TRIPLE_GRID_OVOIDS_4Q.length, 8);
+  assert.equal(SANIGA_LAYOUTS.TRIPLE_GRID_OVOIDS_4Q[4].metod, true);
+  assert.deepEqual(
+    SANIGA_LAYOUTS.TRIPLE_GRID_OVOIDS_4Q[4].codes,
+    [13, 22, 56, 74, 97, 131, 164, 208, 255],
+  );
+  for (let ovIdx = 0; ovIdx < 8; ovIdx++) {
+    for (let sIdx = 0; sIdx < 3; sIdx++) {
+      const ag = SANIGA_LAYOUTS.computeLayout(p4h, 'ovoid-ag23', 960, 520, { ovoidIdx: ovIdx, splitIdx: sIdx });
+      assert.equal(ag.kind, 'saniga-ovoid-ag23');
+      assert.equal(ag.agNodes.length, 9);
+      assert.equal(ag.boldLines.length, 6);
+      assert.equal(ag.thinLines.length, 6);
+      assert.equal(ag.boldLines.filter((L) => L.sign === -1).length, 1);
+      assert.equal(ag.thinLines.filter((L) => L.sign === -1).length, 1);
+      assert.equal(ag.pencilKeys.size, 4);
+      assert.equal(ag.spreadUnionSet.size, 33);
+      // Verify 100% unique coverage of all 36 unordered pairs in AG(2,3)
+      const pairs = new Set();
+      for (const L of [...ag.boldLines, ...ag.thinLines]) {
+        const [a, b, c] = L.idx;
+        pairs.add(`${Math.min(a, b)},${Math.max(a, b)}`);
+        pairs.add(`${Math.min(a, c)},${Math.max(a, c)}`);
+        pairs.add(`${Math.min(b, c)},${Math.max(b, c)}`);
+      }
+      assert.equal(pairs.size, 36);
+      // Zero pixel collisions on AG(2,3) 3x3 grid
+      for (let i = 0; i < 9; i++) {
+        for (let j = i + 1; j < 9; j++) {
+          assert.ok(Math.hypot(ag.agNodes[i].x - ag.agNodes[j].x, ag.agNodes[i].y - ag.agNodes[j].y) >= 40);
+        }
+      }
+    }
+  }
 });

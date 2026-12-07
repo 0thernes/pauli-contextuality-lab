@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Pauli Contextuality Lab: Lean 4.35.0 Proofs and Exact Verifiers for Spectral Bounds, Conjecture E, Disjoint Mermin Configurations, and Sequential Contextuality Evidence"
 message: "If you use this software, formal proofs, or manuscripts, please cite this repository. Note that all manuscripts are unreviewed research preprints produced with AI assistance under human direction."
 type: software
-version: "3.6.0"
-date-released: "2026-12-06"
+version: "3.7.0"
+date-released: "2026-12-07"
 license: Apache-2.0
 repository-code: "https://github.com/0thernes/pauli-contextuality-lab"
 url: "https://0thernes.github.io/pauli-contextuality-lab/"
@@ -45,9 +45,15 @@ abstract: >-
   S_B^(4), and augmented S_B^+), and Theorem 26 (octad of 8 quadratic W(5,2)
   troilies on Q+(7,2) = Q+(7,2)\{p*} solved to EXACT universal contextuality
   degree 308 across all 135 points p in Q+(7,2) and every off-quadric octad
-  in OctadExact308.lean; and union of 9 ovoid-indexed hyperbolic quadrics in
+  in OctadExact308.lean; union of 9 ovoid-indexed hyperbolic quadrics in
   W(7,2) with automatic 10th quadric Q0+(7,2), universal Cl_9 bound
-  ||A_D||_op <= 15, universal bipartite SOS floor 1,123, witness 1,358); (2) exact contextuality
+  ||A_D||_op <= 15, universal bipartite SOS floor 1,123, witness 1,358), and
+  Theorem 27 (complete classification of all 960 ovoids of Q+(7,2) across all
+  2,880 balanced 2+2 qubit splits in OvoidSplits960.lean: pole rigidity and
+  all 216 AG(2,3) grid embeddings, 13 B_4-orbits, Zero-Two Gap [760, 192, 0, 8],
+  3:27:9:1 taxonomy, all 8 triple-grid ovoids with 4-line YYYY-pencil and two
+  complementary 4-ovoid spreads, and universal complex 16x16 Cl_9 identity
+  H_O^2 = 9 I_16); (2) exact contextuality
   degrees (7^k - 5^k)/2 and (6^k - 4^k)/2 for k disjoint Peres-Mermin squares
   and Mermin pentagrams, heterogeneous endpoint reduction, mixed (s,t) family
   degrees (7^s 6^t - 5^s 4^t)/2, general finite contextual seed asymptotics

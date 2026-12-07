@@ -23,6 +23,7 @@ import HoggarBound.PGRigidity
 import HoggarBound.DesarguesQuasiQuadric
 import HoggarBound.OctadOvoidQuadrics
 import HoggarBound.OctadExact308
+import HoggarBound.OvoidSplits960
 import HoggarBound.NonVacuity
 import ContextualityTensor
 import ContextualityTensor.ActualModel
@@ -321,5 +322,46 @@ theorem target_octad_troilies_exact_308 :
         ((HoggarBound.realPoints 4).erase HoggarBound.OctadOvoidQuadrics.metodOctad.center) f).card = 308) :=
   ⟨fun _ hp f hf => HoggarBound.OctadExact308.single_point_deletion_ge_308 hp f hf,
    HoggarBound.OctadExact308.octad_troilies_exact_308.2⟩
+
+theorem target_ovoid_splits_960_classification :
+    (HoggarBound.OvoidSplits960.allGridPoles2.length = 10 ∧
+      (HoggarBound.OvoidSplits960.allGridPoles2.all fun a =>
+        if a == 0 then (HoggarBound.OvoidSplits960.hypGrid2 a).length == 9 &&
+          (HoggarBound.OvoidSplits960.hypGrid2 a).all HoggarBound.OvoidSplits960.isReal2
+        else let ev := (HoggarBound.OvoidSplits960.hypGrid2 a).filter HoggarBound.OvoidSplits960.isReal2;
+          ev.length == 5 && HoggarBound.OvoidSplits960.commPairCount2 ev == 6) = true ∧
+      HoggarBound.OvoidSplits960.all72GridOvoids1234.length = 72 ∧
+      (HoggarBound.OvoidSplits960.all72GridOvoids1234.all fun ov =>
+        HoggarBound.OvoidSplits960.isValidOvoid4 ov && HoggarBound.OvoidSplits960.isAG23Split ov 0) = true) ∧
+    (HoggarBound.OvoidSplits960.checkO8pTransitivity = true ∧
+      HoggarBound.OvoidSplits960.countAntiCliques 6 HoggarBound.OvoidSplits960.antiA3 = 2 ∧
+      135 * 64 * 28 * 2 = 960 * (9 * 8 * 7) ∧
+      HoggarBound.OvoidSplits960.orbitSizes13 = [24, 8, 48, 192, 96, 48, 64, 96, 24, 96, 64, 192, 8] ∧
+      [HoggarBound.OvoidSplits960.countOvoidsWithGridSplits HoggarBound.OvoidSplits960.orbitSizes13 0,
+       HoggarBound.OvoidSplits960.countOvoidsWithGridSplits HoggarBound.OvoidSplits960.orbitSizes13 1,
+       HoggarBound.OvoidSplits960.countOvoidsWithGridSplits HoggarBound.OvoidSplits960.orbitSizes13 2,
+       HoggarBound.OvoidSplits960.countOvoidsWithGridSplits HoggarBound.OvoidSplits960.orbitSizes13 3] = [760, 192, 0, 8] ∧
+      [HoggarBound.OvoidSplits960.countSplitsWithK HoggarBound.OvoidSplits960.orbitSizes13 0,
+       HoggarBound.OvoidSplits960.countSplitsWithK HoggarBound.OvoidSplits960.orbitSizes13 1,
+       HoggarBound.OvoidSplits960.countSplitsWithK HoggarBound.OvoidSplits960.orbitSizes13 2,
+       HoggarBound.OvoidSplits960.countSplitsWithK HoggarBound.OvoidSplits960.orbitSizes13 3] = [216, 1944, 648, 72] ∧
+      [HoggarBound.OvoidSplits960.countOvoidsWithProfile HoggarBound.OvoidSplits960.orbitSizes13 [0,0,0],
+       HoggarBound.OvoidSplits960.countOvoidsWithProfile HoggarBound.OvoidSplits960.orbitSizes13 [0,1,1],
+       HoggarBound.OvoidSplits960.countOvoidsWithProfile HoggarBound.OvoidSplits960.orbitSizes13 [1,1,1],
+       HoggarBound.OvoidSplits960.countOvoidsWithProfile HoggarBound.OvoidSplits960.orbitSizes13 [1,1,2],
+       HoggarBound.OvoidSplits960.countOvoidsWithProfile HoggarBound.OvoidSplits960.orbitSizes13 [1,2,2],
+       HoggarBound.OvoidSplits960.countOvoidsWithProfile HoggarBound.OvoidSplits960.orbitSizes13 [2,2,2],
+       HoggarBound.OvoidSplits960.countOvoidsWithProfile HoggarBound.OvoidSplits960.orbitSizes13 [1,2,3],
+       HoggarBound.OvoidSplits960.countOvoidsWithProfile HoggarBound.OvoidSplits960.orbitSizes13 [2,2,3]] =
+        [8, 192, 272, 288, 120, 8, 48, 24]) ∧
+    (HoggarBound.OvoidSplits960.all8TripleGridOvoids.getD 4 [] =
+        (List.finRange 9).map HoggarBound.OvoidSplits960.sanigaOvoidDec5Codes ∧
+      (HoggarBound.OvoidSplits960.all8TripleGridOvoids.all fun ov =>
+        HoggarBound.OvoidSplits960.isValidOvoid4 ov && HoggarBound.OvoidSplits960.checkTripleAG23Pencil ov) = true ∧
+      HoggarBound.OvoidSplits960.checkTwoComplementarySpreads = true) ∧
+    (∀ (O : HoggarBound.OctadOvoidQuadrics.Ovoid4) (s : Fin 9 → ℝ), (∀ i, s i = 1 ∨ s i = -1) →
+      (∑ i : Fin 9, (s i : ℂ) • HoggarBound.pauli (O.pts i)) ^ 2 =
+        (9 : ℂ) • (1 : Matrix (HoggarBound.Vec 4) (HoggarBound.Vec 4) ℂ)) :=
+  HoggarBound.OvoidSplits960.ovoid_splits_960_classification
 
 end PauliContextualityLab.ComparatorTarget

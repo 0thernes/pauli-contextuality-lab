@@ -689,6 +689,149 @@
   }
 
   // ---------------------------------------------------------------------------
+  // 4b. Plate 4 (Dec 5, 2026: 4qb-ovoid-{12+34,13+24,14+23}-comp.pdf):
+  //     All 8 Triple-Grid Ovoids (O0..O7; O4 = Metod PDF ovoid) & AG(2,3) Splits
+  //     synchronized side-by-side with Plate 1 PPIG of Q+(7,2) (`4ov-ag23`)
+  // ---------------------------------------------------------------------------
+  const TRIPLE_GRID_OVOIDS_4Q = [
+    { id: 'O0', spread: 'A', metod: false, codes: [7, 26, 44, 73, 112, 148, 161, 194, 255] },
+    { id: 'O1', spread: 'B', metod: false, codes: [7, 28, 41, 74, 112, 146, 164, 193, 255] },
+    { id: 'O2', spread: 'B', metod: false, codes: [11, 22, 44, 88, 97, 133, 176, 194, 255] },
+    { id: 'O3', spread: 'A', metod: false, codes: [11, 28, 37, 82, 104, 134, 176, 193, 255] },
+    { id: 'O4', spread: 'A', metod: true,  codes: [13, 22, 56, 74, 97, 131, 164, 208, 255] },
+    { id: 'O5', spread: 'B', metod: false, codes: [13, 26, 52, 67, 104, 134, 161, 208, 255] },
+    { id: 'O6', spread: 'B', metod: false, codes: [14, 37, 56, 73, 82, 131, 148, 224, 255] },
+    { id: 'O7', spread: 'A', metod: false, codes: [14, 41, 52, 67, 88, 133, 146, 224, 255] },
+  ];
+  const OVOID_AG23_SPLITS = [
+    { id: '12|34', idx: 0, boldSlots: [0, 1], pdf: '4qb-ovoid-12+34-comp.pdf' },
+    { id: '13|24', idx: 1, boldSlots: [0, 2], pdf: '4qb-ovoid-13+24-comp.pdf' },
+    { id: '14|23', idx: 2, boldSlots: [0, 3], pdf: '4qb-ovoid-14+23-comp.pdf' },
+  ];
+  const AG23_Q3_CELL = {
+    2: [0, 0], 1: [0, 2], 3: [0, 1],
+    4: [2, 0], 8: [2, 2], 12: [2, 1],
+    6: [1, 0], 9: [1, 2], 15: [1, 1],
+  };
+
+  function splitCode4Pair(u, sIdx) {
+    const bitX = (s) => (u >> (3 - s)) & 1;
+    const bitZ = (s) => (u >> (7 - s)) & 1;
+    const pack = (a, b) => (bitX(a) << 1) | bitX(b) | (bitZ(a) << 3) | (bitZ(b) << 2);
+    if (sIdx === 0) return [pack(0, 1), pack(2, 3)];
+    if (sIdx === 1) return [pack(0, 2), pack(1, 3)];
+    return [pack(0, 3), pack(1, 2)];
+  }
+
+  function negSign2Code(u, v) {
+    const ux = u & 3, uz = (u >> 2) & 3;
+    const vx = v & 3, vz = (v >> 2) & 3;
+    const wx = ux ^ vx, wz = uz ^ vz;
+    const ph = (popcount(ux & uz) + popcount(vx & vz) + 2 * popcount(uz & vx) + 4 - popcount(wx & wz)) % 4;
+    return ph === 2 ? -1 : 1;
+  }
+
+  function projLines2Q(pts9) {
+    const out = [];
+    for (let i = 0; i < 9; i++) {
+      if (pts9[i] === 0) continue;
+      for (let j = i + 1; j < 9; j++) {
+        if (pts9[j] === 0 || pts9[i] === pts9[j] || symp(2, pts9[i], pts9[j]) !== 0) continue;
+        const x = pts9[i] ^ pts9[j];
+        for (let k = j + 1; k < 9; k++) if (pts9[k] === x) out.push([i, j, k]);
+      }
+    }
+    return out;
+  }
+
+  function buildOvoidAg23Layout(points, w, h, opts) {
+    const options = opts || {};
+    const ovoidIdx = typeof options.ovoidIdx === 'number' ? options.ovoidIdx : 4; // Default O4 (Metod PDF)
+    const splitIdx = typeof options.splitIdx === 'number' ? options.splitIdx : 0; // Default 12|34
+    const ov = TRIPLE_GRID_OVOIDS_4Q[ovoidIdx] || TRIPLE_GRID_OVOIDS_4Q[4];
+    const sp = OVOID_AG23_SPLITS[splitIdx] || OVOID_AG23_SPLITS[0];
+
+    const ls = ov.codes.map((u) => splitCode4Pair(u, sp.idx)[0]);
+    const rs = ov.codes.map((u) => splitCode4Pair(u, sp.idx)[1]);
+    const boldLines = projLines2Q(ls).map(([i, j, k]) => ({
+      half: 'bold',
+      idx: [i, j, k],
+      codes: [ov.codes[i], ov.codes[j], ov.codes[k]],
+      words2: [codeToPauli(2, ls[i]), codeToPauli(2, ls[j]), codeToPauli(2, ls[k])],
+      sign: negSign2Code(ls[i], ls[j]),
+    }));
+    const thinLines = projLines2Q(rs).map(([i, j, k]) => ({
+      half: 'thin',
+      idx: [i, j, k],
+      codes: [ov.codes[i], ov.codes[j], ov.codes[k]],
+      words2: [codeToPauli(2, rs[i]), codeToPauli(2, rs[j]), codeToPauli(2, rs[k])],
+      sign: negSign2Code(rs[i], rs[j]),
+    }));
+
+    // Compute exact 4-line YYYY-pencil across all 3 splits of ov
+    const lineSets3 = [0, 1, 2].map((si) => {
+      const aL = projLines2Q(ov.codes.map((u) => splitCode4Pair(u, si)[0]));
+      const aR = projLines2Q(ov.codes.map((u) => splitCode4Pair(u, si)[1]));
+      return new Set([...aL, ...aR].map(([i, j, k]) => [ov.codes[i], ov.codes[j], ov.codes[k]].sort((a, b) => a - b).join(',')));
+    });
+    const pencilKeys = new Set();
+    for (const k of lineSets3[0]) if (lineSets3[1].has(k) && lineSets3[2].has(k)) pencilKeys.add(k);
+
+    // Side-by-side layout: Left pane = 3x3 AG(2,3) plane; Right pane = synchronized Plate 1 PPIG of Q+(7,2)
+    const leftW = w * 0.52;
+    const padX = Math.max(36, leftW * 0.14);
+    const padY = Math.max(48, h * 0.16);
+    const stepX = (leftW - 2 * padX) / 2;
+    const stepY = (h - 2 * padY) / 2;
+    const agNodes = ov.codes.map((v, i) => {
+      const rc = AG23_Q3_CELL[ls[i]] || [0, 0];
+      return {
+        v,
+        label: codeToPauli(4, v),
+        left2Q: codeToPauli(2, ls[i]),
+        right2Q: codeToPauli(2, rs[i]),
+        r: rc[0],
+        c: rc[1],
+        x: padX + rc[1] * stepX,
+        y: padY + rc[0] * stepY,
+        isYYYY: v === 255,
+      };
+    });
+
+    const rightW = w - leftW;
+    const ppigPane = buildPpig4HLayout(points, rightW, h);
+    for (const p of ppigPane.positions) p.x += leftW;
+    ppigPane.cx += leftW;
+    for (const ch of ppigPane.chords) { ch.x1 += leftW; ch.x2 += leftW; }
+    for (const rn of ppigPane.outerRimNodes) rn.x += leftW;
+    for (const orPt of ppigPane.outerRing) orPt.x += leftW;
+
+    const ovoidSet = new Set(ov.codes);
+    const spreadOvoids = TRIPLE_GRID_OVOIDS_4Q.filter((o) => o.spread === ov.spread);
+    const spreadUnionSet = new Set();
+    for (const o of spreadOvoids) for (const c of o.codes) spreadUnionSet.add(c);
+
+    const byCode = new Map(ppigPane.positions.map((p) => [p.v, p]));
+    return {
+      kind: 'saniga-ovoid-ag23',
+      title: `Saniga AG(2,3) Ovoid Split (${ov.id} · ${sp.id}) + Synchronized PPIG`,
+      credit: `M. Saniga (Dec 5, 2026: ${sp.pdf}) · 960 ovoids → [760, 192, 0, 8], 216 AG(2,3) splits, Spread ${ov.spread} (33 pts, 0 lines)`,
+      ovoid: ov,
+      split: sp,
+      leftW,
+      agNodes,
+      boldLines,
+      thinLines,
+      pencilKeys,
+      ovoidSet,
+      spreadUnionSet,
+      ppigPane,
+      positions: ppigPane.positions,
+      byCode,
+    };
+  }
+
+  // ---------------------------------------------------------------------------
   // 5. Classic Circular Layout (Fallback & User Toggle)
   // ---------------------------------------------------------------------------
   function buildCircularLayout(points, w, h) {
@@ -725,7 +868,14 @@
     return profileId === '4h' || profileId === '4oct';
   }
 
-  function computeLayout(profile, mode, w, h) {
+  function supportsOvoidAg23(profileId) {
+    return profileId === '4h';
+  }
+
+  function computeLayout(profile, mode, w, h, opts) {
+    if (mode === 'ovoid-ag23' && supportsOvoidAg23(profile.id)) {
+      return buildOvoidAg23Layout(profile.points, w, h, opts);
+    }
     if (mode === 'octad-plate' && supportsOctadPlate(profile.id)) {
       return buildOctadNinePpigLayout(profile.points, w, h);
     }
@@ -761,13 +911,17 @@
     OCTAD_CENTER,
     OVOID_4Q_LABELS,
     OVOID_4Q_CODES,
+    TRIPLE_GRID_OVOIDS_4Q,
+    OVOID_AG23_SPLITS,
     supportsSanigaLayout,
     supportsOctadPlate,
+    supportsOvoidAg23,
     computeLayout,
     buildHeptadLayout,
     buildHeptad3QLayout,
     buildPpig4HLayout,
     buildOctadNinePpigLayout,
+    buildOvoidAg23Layout,
     buildBipartite4Q9Layout,
     buildCircularLayout,
     getHeptadOverlaySet,

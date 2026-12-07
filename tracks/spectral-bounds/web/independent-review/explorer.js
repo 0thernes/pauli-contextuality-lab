@@ -8,13 +8,15 @@
     four_qubit_hyperbolic_contexts: 'Quadric.lean#L207',
     octad_troilies_bounds_303_308: 'OctadOvoidQuadrics.lean#L664',
     nine_ovoid_quadrics_bounds_1123_1358: 'OctadOvoidQuadrics.lean#L3349',
+    ovoid_splits_960_classification: 'OvoidSplits960.lean#L786',
     four_qubit_contexts: 'Counting.lean#L237',
     five_qubit_hyperbolic_contexts: 'Quadric.lean#L239',
     five_qubit_contexts: 'Corollaries.lean#L118'
   };
   const THEOREM_PREFIX = {
     octad_troilies_bounds_303_308: 'HoggarBound.OctadOvoidQuadrics.',
-    nine_ovoid_quadrics_bounds_1123_1358: 'HoggarBound.OctadOvoidQuadrics.'
+    nine_ovoid_quadrics_bounds_1123_1358: 'HoggarBound.OctadOvoidQuadrics.',
+    ovoid_splits_960_classification: 'HoggarBound.OvoidSplits960.'
   };
 
   let model, layoutState = null, positions = [], selected = null, hovered = null, hoveredPanel = null, running = false;
@@ -23,6 +25,10 @@
   let showGuides = true;
   let showLabels = true;
   let usePlate2Labels4Q = false;
+  let ovoidAg23Idx = 4; // Metod Saniga's Dec 5 PDF ovoid O4
+  let ovoidSplitIdx = 0; // 12|34
+  let ovoidPencilOn = false;
+  let ovoidSpreadOn = true;
 
   profiles.forEach(p => {
     const o = document.createElement('option');
@@ -100,6 +106,30 @@
       return;
     }
 
+    if (pid === '4h' && layoutMode === 'ovoid-ag23') {
+      bar.hidden = false;
+      title.textContent = '960-OVOID AG(2,3) SPLITS (4ov-ag23 · M. SANIGA DEC 5, 2026 · SYNCHRONIZED WITH PLATE 1 PPIG)';
+      layouts.TRIPLE_GRID_OVOIDS_4Q.forEach((ov, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pill' + (ovoidAg23Idx === i ? ' active' : '');
+        b.textContent = `${ov.id} (Sp ${ov.spread}${ov.metod ? ' ★' : ''})`;
+        b.addEventListener('click', () => { ovoidAg23Idx = i; buildOverlayBar(); update(); });
+        pills.append(b);
+      });
+      layouts.OVOID_AG23_SPLITS.forEach((sp, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pill' + (ovoidSplitIdx === i ? ' active' : '');
+        b.textContent = `Split ${sp.id}`;
+        b.addEventListener('click', () => { ovoidSplitIdx = i; buildOverlayBar(); update(); });
+        pills.append(b);
+      });
+      addToggle(ovoidPencilOn, '4-Line YYYY-Pencil', () => { ovoidPencilOn = !ovoidPencilOn; });
+      addToggle(ovoidSpreadOn, 'Highlight 33-pt Spread on PPIG', () => { ovoidSpreadOn = !ovoidSpreadOn; });
+      return;
+    }
+
     if (pid === '4h' || pid === '4oct') {
       bar.hidden = false;
       title.textContent = layoutMode === 'octad-plate'
@@ -140,12 +170,15 @@
     const supported = layouts.supportsSanigaLayout(pid);
     const octOpt = sel.querySelector('option[value="octad-plate"]');
     if (octOpt) octOpt.hidden = !layouts.supportsOctadPlate(pid);
+    const agOpt = sel.querySelector('option[value="ovoid-ag23"]');
+    if (agOpt) agOpt.hidden = !layouts.supportsOvoidAg23(pid);
     sel.disabled = !supported;
     if (!supported) {
       layoutMode = 'circular';
       sel.value = 'circular';
     } else {
       if (layoutMode === 'octad-plate' && !layouts.supportsOctadPlate(pid)) layoutMode = 'saniga';
+      if (layoutMode === 'ovoid-ag23' && !layouts.supportsOvoidAg23(pid)) layoutMode = 'saniga';
       sel.value = layoutMode;
     }
     if ($('layout-label')) $('layout-label').style.opacity = supported ? '1' : '0.45';
@@ -231,6 +264,10 @@
         $('overlay-stats').textContent = usePlate2Labels4Q
           ? 'Exact Sp(6,2) Plate-2 isomorphism: 7 heptad (YZIX…IYXX) · 21 outer pairs · 35 inner triples = Q⁺(5,2)'
           : '7 Conwell heptad vertices · 21 outer pairs · 35 triples (5 dotted colored triangles)';
+      } else if (p.id === '4h' && layoutMode === 'ovoid-ag23') {
+        const ovObj = layouts.TRIPLE_GRID_OVOIDS_4Q[ovoidAg23Idx];
+        const spObj = layouts.OVOID_AG23_SPLITS[ovoidSplitIdx];
+        $('overlay-stats').textContent = `Theorem 27 (${ovObj.id}, Split ${spObj.id}): 960 ovoids = 760 (0-grid) + 192 (1-grid) + 0 (2-grid) + 8 (3-grid) · 216/216 AG(2,3) · H_O² = 9I`;
       } else if (p.id === '4h' || p.id === '4oct') {
         $('overlay-stats').textContent = 'Multiplicity across 8 troilies: 840 (×1) · 420 (×2) · 280 (×3) · 35 omitted through YZYZ';
       } else if (p.id === '4q9') {
@@ -366,6 +403,125 @@
     $('draw-count').textContent = 'Plate 3: 8 quadratic W(5,2) troilies (63 pts each) around central YZYZ (71 pts) · click any PPIG to focus';
   }
 
+  function drawOvoidAg23Plate(ctx, w, h, p) {
+    const ls = layoutState;
+    const focusCode = hovered !== null ? hovered : selected;
+    const { leftW, agNodes, boldLines, thinLines, pencilKeys, ovoidSet, spreadUnionSet, ppigPane, split } = ls;
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(148,163,184,0.22)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(leftW, 14);
+    ctx.lineTo(leftW, h - 14);
+    ctx.stroke();
+
+    ctx.fillStyle = '#eef4ed';
+    ctx.font = '700 11px "Space Grotesk",monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(`AG(2,3) ${ls.ovoid.id} · Split ${split.id} (6 Bold + 6 Thin)`, leftW / 2, 20);
+    ctx.fillText(`Synchronized Plate 1 PPIG · Q⁺(7,2)`, leftW + (w - leftW) / 2, 20);
+
+    const cxAG = agNodes.reduce((s, a) => s + a.x, 0) / 9;
+    const cyAG = agNodes.reduce((s, a) => s + a.y, 0) / 9;
+    function strokeAgLine(L, isBold) {
+      const key = L.codes.slice().sort((a, b) => a - b).join(',');
+      const inPencil = ovoidPencilOn && pencilKeys.has(key);
+      const pts = L.idx.map((i) => agNodes[i]).sort((a, b) => a.x - b.x || a.y - b.y);
+      ctx.save();
+      if (inPencil) {
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = isBold ? 4.2 : 2.8;
+        ctx.setLineDash(isBold ? [] : [6, 3]);
+      } else if (isBold) {
+        ctx.strokeStyle = L.sign < 0 ? '#f87171' : '#eef4ed';
+        ctx.lineWidth = 3.0;
+        ctx.setLineDash([]);
+      } else {
+        ctx.strokeStyle = L.sign < 0 ? '#f87171' : '#38bdf8';
+        ctx.lineWidth = 1.45;
+        ctx.setLineDash(L.sign < 0 ? [5, 3] : []);
+      }
+      const [p0, p1, p2] = pts;
+      const area = Math.abs((p1.x - p0.x) * (p2.y - p0.y) - (p2.x - p0.x) * (p1.y - p0.y));
+      ctx.beginPath();
+      if (area < 1.0) {
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p2.x, p2.y);
+      } else {
+        const byA = pts.slice().sort((a, b) => Math.atan2(a.y - cyAG, a.x - cxAG) - Math.atan2(b.y - cyAG, b.x - cxAG));
+        const d01 = Math.hypot(byA[0].x - byA[1].x, byA[0].y - byA[1].y);
+        const d12 = Math.hypot(byA[1].x - byA[2].x, byA[1].y - byA[2].y);
+        const d20 = Math.hypot(byA[2].x - byA[0].x, byA[2].y - byA[0].y);
+        let a, b, c;
+        if (d20 >= d01 && d20 >= d12) { a = byA[0]; b = byA[1]; c = byA[2]; }
+        else if (d01 >= d12 && d01 >= d20) { a = byA[1]; b = byA[2]; c = byA[0]; }
+        else { a = byA[2]; b = byA[0]; c = byA[1]; }
+        const mx = (a.x + c.x) / 2, my = (a.y + c.y) / 2;
+        ctx.moveTo(a.x, a.y);
+        ctx.quadraticCurveTo(2 * b.x - mx, 2 * b.y - my, c.x, c.y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+    thinLines.forEach((L) => strokeAgLine(L, false));
+    boldLines.forEach((L) => strokeAgLine(L, true));
+
+    const bSlots = split.boldSlots;
+    for (const nd of agNodes) {
+      const isHit = focusCode === nd.v;
+      const rx = 25, ry = 13;
+      ctx.save();
+      ctx.fillStyle = isHit ? '#fbbf24' : (nd.isYYYY ? '#450a0a' : '#101b20');
+      ctx.strokeStyle = isHit ? '#ffffff' : (nd.isYYYY ? '#f87171' : '#94a3b8');
+      ctx.lineWidth = isHit ? 2.4 : (nd.isYYYY ? 2.0 : 1.3);
+      ctx.beginPath();
+      ctx.roundRect(nd.x - rx, nd.y - ry, 2 * rx, 2 * ry, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const step = 10;
+      const sx = nd.x - 1.5 * step;
+      for (let q = 0; q < 4; q++) {
+        const isB = bSlots.includes(q);
+        ctx.font = isB ? '800 12px ui-monospace,monospace' : 'italic 500 11.5px ui-monospace,monospace';
+        ctx.fillStyle = isHit ? '#0b1114' : (nd.isYYYY ? '#fca5a5' : (isB ? '#eef4ed' : '#7dd3fc'));
+        ctx.fillText(nd.label[q], sx + q * step, nd.y + 0.5);
+      }
+      ctx.restore();
+    }
+
+    ctx.strokeStyle = 'rgba(148,163,184,0.14)';
+    ctx.lineWidth = 0.55;
+    for (const ch of ppigPane.interiorChords) {
+      ctx.beginPath(); ctx.moveTo(ch.x1, ch.y1); ctx.lineTo(ch.x2, ch.y2); ctx.stroke();
+    }
+    for (const q of ppigPane.positions) {
+      if (!q) continue;
+      const inOv = ovoidSet.has(q.v);
+      const inSp = ovoidSpreadOn && spreadUnionSet.has(q.v);
+      const isHit = focusCode === q.v;
+      const r = isHit ? 6.0 : (inOv ? 4.8 : (inSp ? 3.2 : 1.7));
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, r, 0, Math.PI * 2);
+      if (isHit) {
+        ctx.fillStyle = '#fbbf24'; ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4; ctx.stroke();
+      } else if (inOv) {
+        ctx.fillStyle = q.v === 255 ? '#f87171' : '#34d399'; ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 0.9; ctx.stroke();
+      } else if (inSp) {
+        ctx.fillStyle = 'rgba(125,211,252,0.75)'; ctx.fill();
+      } else {
+        ctx.fillStyle = 'rgba(148,163,184,0.32)'; ctx.fill();
+      }
+    }
+    ctx.restore();
+
+    $('draw-count').textContent = `4ov-ag23: ${ls.ovoid.id} (Spread ${ls.ovoid.spread}) on Split ${split.id} · 6 bold + 6 thin = AG(2,3) · hover any node to synchronize with Plate 1 PPIG`;
+  }
+
   function draw() {
     const c = $('graph'), rect = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, w = rect.width, h = rect.height;
     c.width = Math.round(w * dpr);
@@ -375,7 +531,7 @@
     ctx.clearRect(0, 0, w, h);
 
     const p = model.profile;
-    layoutState = layouts ? layouts.computeLayout(p, layoutMode, w, h) : null;
+    layoutState = layouts ? layouts.computeLayout(p, layoutMode, w, h, { ovoidIdx: ovoidAg23Idx, splitIdx: ovoidSplitIdx }) : null;
     positions = layoutState ? layoutState.positions : [];
     const map = layoutState ? layoutState.byCode : new Map();
     const ov = activeOverlay();
@@ -383,6 +539,11 @@
 
     if ($('layout-credit') && layoutState) {
       $('layout-credit').textContent = `Layout: ${layoutState.title} — ${layoutState.credit}`;
+    }
+
+    if (layoutState && layoutState.kind === 'saniga-ovoid-ag23') {
+      drawOvoidAg23Plate(ctx, w, h, p);
+      return;
     }
 
     if (layoutState && layoutState.kind === 'saniga-octad-plate') {
@@ -658,6 +819,20 @@
 
   function hitTest(clientX, clientY) {
     const r = $('graph').getBoundingClientRect(), x = clientX - r.left, y = clientY - r.top;
+    if (layoutState && layoutState.kind === 'saniga-ovoid-ag23') {
+      for (const nd of layoutState.agNodes) {
+        if (Math.abs(x - nd.x) <= 27 && Math.abs(y - nd.y) <= 15) {
+          return { point: { v: nd.v, x: nd.x, y: nd.y }, panel: null };
+        }
+      }
+      let nearest = null, dist = 64;
+      for (const q of layoutState.ppigPane.positions) {
+        if (!q) continue;
+        const dd = (q.x - x) ** 2 + (q.y - y) ** 2;
+        if (dd < dist) { dist = dd; nearest = q; }
+      }
+      return { point: nearest, panel: null };
+    }
     if (layoutState && layoutState.kind === 'saniga-octad-plate') {
       let bestPanel = null;
       let bestPoint = null;
@@ -726,7 +901,7 @@
       layoutMode = $('layout-mode').value;
       buildOverlayBar();
       draw();
-      const label = layoutMode === 'octad-plate' ? 'Saniga 9-PPIG Octad Plate (Plate 3)' : (layoutMode === 'saniga' ? 'Saniga Geometry' : 'Circular');
+      const label = layoutMode === 'ovoid-ag23' ? 'Saniga 960-Ovoid AG(2,3) Splits (4ov-ag23)' : (layoutMode === 'octad-plate' ? 'Saniga 9-PPIG Octad Plate (Plate 3)' : (layoutMode === 'saniga' ? 'Saniga Geometry' : 'Circular'));
       announce(`Switched visualization layout to ${label}.`);
     });
   }

@@ -3,7 +3,7 @@
 **A general Lean 4 bound, configurations that attain it, and cospectral sign carriers with different completion spectra in every vertex case**
 
 Alexander S. Donahue, Independent researcher, Spokane, WA, USA. ORCID: [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648). Correspondence: 0_0@0thernes.art<br>
-Pauli Contextuality Lab (Track 1), version 3.6.0 (consolidated from Hoggar Bound Lab v1.9.0), 6 December 2026. Research preprint. Not peer reviewed.<br>
+Pauli Contextuality Lab (Track 1), version 3.7.0 (consolidated from Hoggar Bound Lab v1.9.0), 7 December 2026. Research preprint. Not peer reviewed.<br>
 Research and manuscript preparation used Claude (Anthropic), OpenAI Codex, and Google Gemini / Antigravity agents under the author's direction; see Section 13.
 
 > **Prior work and scope.** The spectral floor, its quaternionic (Kramers) refinement and its saturation in
@@ -12,7 +12,7 @@ Research and manuscript preparation used Claude (Anthropic), OpenAI Codex, and G
 > carrier, the Jordan representation of the completion, the cone lift and Conjecture E are due to Jonah [J3].
 > The computer-assisted exact degrees $d(Q^-(7,2))=315$, $d(W(7,2))=1575$ and $d(Q^+(9,2))=6975$ are due to
 > Jonah [J1]. This paper combines a formalization and exact configurations attaining the floor with explicit
-> sign carriers that prove Conjecture E in all nine vertex cases. As of version 3.6.0, Lean 4.35.0 formalizes
+> sign carriers that prove Conjecture E in all nine vertex cases. As of version 3.7.0, Lean 4.35.0 formalizes
 > the spectral floor and its two-sided asymptotic $1/2$ limit (Theorem 1, Corollary A, including the
 > universal random-assignment averaging upper bound `exists_assignment_violated_le_half` and $Q^+$
 > assignment limit `hyperbolic_violated_fraction_eventually_gt`), its quaternionic refinement
@@ -29,16 +29,16 @@ Research and manuscript preparation used Claude (Anthropic), OpenAI Codex, and G
 > all-qubit C3 and cone-lift C11 constructions (Theorem 17, Corollary 18), Lemmas 20–21, Theorem 22,
 > signed-Clifford orbit transport, formal geometric vertex-case membership predicates `IsCaseC1`–`IsCaseC15`
 > (`ConjectureECases.lean`) paired with Theorem 19 at the eigenvalue-multiset level across all nine vertex
-> cases for every $N\ge4$, Theorems 23–26 (`TrialityResiduals.lean`, `PGRigidity.lean`, `DesarguesQuasiQuadric.lean`, `OctadOvoidQuadrics.lean`:
+> cases for every $N\ge4$, Theorems 23–27 (`TrialityResiduals.lean`, `PGRigidity.lean`, `DesarguesQuasiQuadric.lean`, `OctadOvoidQuadrics.lean`, `OctadExact308.lean`, `OvoidSplits960.lean`:
 > exact degrees 0, 210, 252, and 252 across all four triality-induced 315-line deletions of $Q^+(7,2)$;
 > all-$N$ $PG(N-1,2)$ rigidity forcing $\ge 166{,}115{,}415$ violations on $W(15,2)$; the universal
 > [DHOP] fiber-flip two-character law, Desargues $(10_3)$, ovoid parabola, and sharp brackets on
-> $K_{95}, K_{103}, S_B^{(4)}, S_B^+$; the exact universal contextuality degree $308$ on the octad of eight quadratic $W(5,2)$ troilies $= Q^+(7,2)\setminus\{p_\star\}$ (closing $[303,308]$), and the universal bracket $[1123,1358]$ on the union $\mathcal{L}_{9Q}(O)$ of nine ovoid-indexed hyperbolic quadrics with automatic tenth quadric $Q_0^+(7,2)$ and $\mathrm{Cl}_9$ norm bound $\le 15$), fourteen existential non-vacuity witnesses, and thirteen kernel-proved
+> $K_{95}, K_{103}, S_B^{(4)}, S_B^+$; the exact universal contextuality degree $308$ on the octad of eight quadratic $W(5,2)$ troilies $= Q^+(7,2)\setminus\{p_\star\}$ (closing $[303,308]$); the universal bracket $[1123,1358]$ on the union $\mathcal{L}_{9Q}(O)$ of nine ovoid-indexed hyperbolic quadrics with automatic tenth quadric $Q_0^+(7,2)$ and $\mathrm{Cl}_9$ norm bound $\le 15$; and the complete classification of all $960$ ovoids of $Q^+(7,2)$ across all $2{,}880$ balanced $2+2$ qubit splits with pole rigidity, universal $\mathrm{AG}(2,3)$ embedding, Zero-Two Gap $[760,192,0,8]$, $3:27:9:1$ taxonomy, $13$ $B_4$-orbits, all $8$ triple-grid ovoids with 4-line $\mathrm{YYYY}$-pencil and two complementary 4-ovoid spreads, and universal complex $16\times 16$ $\mathrm{Cl}_9$ identity $H_O^2 = 9 I_{16}$), fourteen existential non-vacuity witnesses, and thirteen kernel-proved
 > perturbed-bound refutations (`NonVacuity.lean`), all strictly within the standard axioms---folded into the unified
-> `lean/VerifyAll.lean` audit (280 explicit `#print axioms` lines plus an exhaustive 3,053-theorem
-> `Lean.collectAxioms` check across all three tracks: 1,591 non-Challenge authored declarations across 70
-> `.lean` files), replayed across six independent Lean kernels via a 33-target `lake comparator --paranoid`,
-> Batteries linted across 20 modules with zero errors, and mapped in a 34-node (276-declaration) interactive
+> `lean/VerifyAll.lean` audit (287 explicit `#print axioms` lines plus an exhaustive 3,070-theorem
+> `Lean.collectAxioms` check across all three tracks: 1,607 non-Challenge authored declarations across 71
+> `.lean` files), replayed across six independent Lean kernels via a 34-target `lake comparator --paranoid`,
+> Batteries linted across 21 modules with zero errors, and mapped in a 35-node (283-declaration) interactive
 > Lean Blueprint at `/blueprint/`. None of this invalidates the spectral floor.
 
 ## Abstract
@@ -54,21 +54,25 @@ non-closed contextual floor-saturating pure-CCZ determinant family $`|\Psi_{3m}\
 ruling out rank-8 nine-qubit forms across 540.3 million cyclic-invariant cases. On classical geometries,
 Lean 4 proves exact CSS witnesses, ladders and unconditional bounds $d(W(7,2))\ge1455$ and
 $d(Q^+(9,2))\ge6444$, paired with an independent 42-orbit C census and pure-integer dual check
-reproducing Jonah's exact triple $(315,1575,6975)$, together with Theorems 23–26: exact degrees
+reproducing Jonah's exact triple $(315,1575,6975)$, together with Theorems 23–27: exact degrees
 $(0,210,252,252)$ across all four triality-induced 315-line deletions of $Q^+(7,2)$, an all-$N$
 $PG(N-1,2)$ rigidity bound forcing $\ge 166{,}115{,}415$ violations on $W(15,2)$ (vs verified witness
 $161{,}360{,}335$), the universal [DHOP] fiber-flip two-character law, Desargues $(10_3)$,
-ovoid parabola, and sharp brackets on $K_{95}, K_{103}, S_B^{(4)}$, and augmented $S_B^+$, plus universal
-exact universal contextuality degree $308$ on the octad of eight quadratic $W(5,2)$ troilies (closing $[303,308]$ for all 135 single-point deletions $Q^+(7,2)\setminus\{p\}$) and the universal bracket $[1123,1358]$ on the union
-$\mathcal{L}_{9Q}(O)$ of nine ovoid-indexed hyperbolic quadrics in $W(7,2)$.
+ovoid parabola, and sharp brackets on $K_{95}, K_{103}, S_B^{(4)}$, and augmented $S_B^+$, exact
+universal contextuality degree $308$ on the octad of eight quadratic $W(5,2)$ troilies (closing $[303,308]$ for all 135 single-point deletions $Q^+(7,2)\setminus\{p\}$), the universal bracket $[1123,1358]$ on the union
+$\mathcal{L}_{9Q}(O)$ of nine ovoid-indexed hyperbolic quadrics in $W(7,2)$, and the complete
+classification of all $960$ ovoids of $Q^+(7,2)$ under all $2{,}880$ balanced $2+2$ splits
+(Zero-Two Gap $[760,192,0,8]$, $3:27:9:1$ taxonomy, universal $\mathrm{AG}(2,3)$ grid embeddings,
+eight triple-grid ovoids with 4-line $\mathrm{YYYY}$-pencil and two complementary 4-ovoid spreads, and
+universal complex $16\times 16$ $\mathrm{Cl}_9$ identity $H_O^2 = 9 I_{16}$).
 
 We then test Jonah's strict law: on a 71-point section of the real four-qubit quadric, two cospectral
 $16\times16$ carriers have $64\times64$ completions with cubic traces 14976 and 15360 and exact global
 binary completion minima 368 and 344 (exact gap 24, kernel-certified via pure-integer MET-SDP duals).
 Graph constructions over $\mathbb R$, $\mathbb C$ and $\mathbb H$, a cone pair swap and a universal
 cubic-trace identity give cospectral carriers with distinct completion eigenvalue multisets in all nine
-vertex cases for every $N\ge4$, proving Jonah's Conjecture E. All main theorems (280 explicit cross-track
-declarations and 3,053 exhaustively audited declarations, plus parallel CI audits of all nine standalone
+vertex cases for every $N\ge4$, proving Jonah's Conjecture E. All main theorems (287 explicit cross-track
+declarations and 3,070 exhaustively audited declarations, plus parallel CI audits of all nine standalone
 Track 1 finite-certificate modules) are proved in Lean 4 with standard axioms only, with exact checks
 through eight qubits and Tsotchke demonstrations. The work is AI-assisted and is neither externally peer
 reviewed nor a quantum-hardware experiment.
@@ -1103,6 +1107,16 @@ Extending the four-qubit correspondence (private communication, 29 November 2026
    $$1{,}123 \;\le\; d\!\left(\mathcal{L}_{9Q}(O)\right) \;\le\; 1{,}358$$
    (`nine_ovoid_quadrics_bounds_1123_1358`, 6-kernel Comparator Target 32; perturbed bound $\ge 1{,}359$ refuted in `refute_nine_ovoid_quadrics_bound_1359`). Closing the residual integer gap $[1123, 1358]$ on $\mathcal{L}_{9Q}(O)$ remains open (320 million marginalized-$D(O)$ simulated-annealing moves do not break $1{,}358$, while Kramers-doubled bipartite bounds on $Q^-(7,2)\cap\mathcal{L}_{9Q}$ yield $1{,}105 < 1{,}123$).
 
+**7.2.6 Theorem 27 (complete classification of all 960 ovoids of $Q^+(7,2)$ under balanced $2+2$ splits, $\mathrm{AG}(2,3)$ embeddings, and universal $\mathrm{Cl}_9$ identity).**
+On 5 December 2026 ([San26]), M. Saniga communicated three four-qubit split plates (`4qb-ovoid-12+34-comp.pdf`, `4qb-ovoid-13+24-comp.pdf`, `4qb-ovoid-14+23-comp.pdf`) showing that one nine-point ovoid $O_4 = \{\mathrm{YYYY}, \mathrm{ZXZI}, \mathrm{XIZZ}, \mathrm{XZXI}, \mathrm{IZZX}, \mathrm{ZIXX}, \mathrm{IXXZ}, \mathrm{ZZIZ}, \mathrm{XXIX}\} \subset Q^+(7,2)$ decomposes in every one of the three balanced $2+2$ qubit partitions ($12\vert 34$, $13\vert 24$, $14\vert 23$) into a tensor product of two complementary two-qubit Peres–Mermin grids $Q^+(3,2) \otimes Q^+(3,2)$ embedded into the affine plane $\mathrm{AG}(2,3)$ (6 bold $+$ 6 thin lines), and posed the problem of classifying all $960$ ovoids of $Q^+(7,2)$ in this manner. Lean 4 (`lean/HoggarBound/OvoidSplits960.lean`, 6-kernel Comparator Target 34, cross-verified bit-for-bit against zero-Mathlib Lean, Safe Rust, ISO C11, and live Moonlab WASM 1.2.1 in `pauli-doily-bridge` v2.1.0 with canonical FNV-1a digest `71b3bb10bddb0341`) settles the full 960-ovoid classification:
+
+1. *Pole rigidity and universal $\mathrm{AG}(2,3)$ embedding (`pole_rigidity_and_all72_ag23`):* Among all 10 hyperbolic grids $Q_a^+(3,2) \subset W(3,2)$, the symmetric grid $a = II$ is the unique all-real grid (9 symmetric observables); every shifted grid $a \neq II$ contains exactly 5 real observables with 6 commuting pairs. Since two complementary grids share no commuting pair on an ovoid ($6 + 6 = 12 > 10 = \binom{5}{2}$), every grid-product split must use $a = II$ on both halves, forcing all $72 = 6 \times 6 \times 2$ such ovoids per split ($216$ splits total) to embed identically into $\mathrm{AG}(2,3)$ with 6 bold $+$ 6 thin Peres–Mermin lines (1 negative line each) partitioning all $\binom{9}{2}=36$ pairs.
+2. *Complete 960-ovoid and 2,880-split taxonomy with Zero-Two Gap (`all_960_ovoids_splits_taxonomy`):* Transitivity of $O^+(8,2)$ on ordered anticommuting triples and $|\mathrm{AntiCliques}_6(A_3)| = 2$ give $135 \cdot 64 \cdot 28 \cdot 2 / (9 \cdot 8 \cdot 7) = 960$ ovoids, partitioning into exactly 13 pairwise-disjoint $B_4$-orbits (qubit permutations $\times$ 16 local $X\leftrightarrow Z$ flips; sizes $[24,8,48,192,96,48,64,96,24,96,64,192,8]$). Counting splits by the number $k \in \{0,1,2,3\}$ of $I_2$-free projections yields the exact $3:27:9:1$ split distribution $(216, 1{,}944, 648, 72)$ across all $2{,}880$ pairs (including $72$ maximal-$k=3$ splits pairing a 5-point elliptic $Q^-(3,2)$ ovoid with a 6-point complement), eight sorted split profiles $[8, 192, 272, 288, 120, 8, 48, 24]$, and the **Zero-Two Gap**: $[760, 192, 0, 8]$ ovoids admit exactly $(0, 1, 2, 3)$ Peres–Mermin grid splits—no four-qubit ovoid admits exactly two.
+3. *All 8 triple-grid ovoids, 4-line $\mathrm{YYYY}$-pencil, and two complementary 4-ovoid spreads (`triple_grid_eight_pencil_and_spreads`):* The 8 triple-grid ovoids $O_0,\dots,O_7$ (with $O_4 = \texttt{sanigaOvoidDec5}$) all contain $\mathrm{YYYY}$ as the unique concurrence point of 4 negative lines across their three $\mathrm{AG}(2,3)$ plates (each plate adds one fresh negative line while the shared $\mathrm{YYYY}$-axis completes the 4-line pencil of $\mathrm{AG}(2,3)$) and split into two complementary 4-ovoid spreads ($\{O_0,O_3,O_5,O_6\}$ and $\{O_1,O_2,O_4,O_7\}$), each covering $1 + 4\cdot 8 = 33$ points of $Q^+(7,2)$ with zero contained lines. Interactive synchronized viewing of all $8\times 3 = 24$ $\mathrm{AG}(2,3)$ plates alongside Plate 1 `PPIG` is built into `/independent-review/` (`4ov-ag23`).
+4. *Universal $16\times 16$ complex $\mathrm{Cl}_9$ identity and entanglement boundary (`ovoid_weighted_sq_eq_sum_sq`, `ovoid_hamiltonian_sq_eq_nine`):* For every ovoid $O : \mathrm{Ovoid4}$ and every sign vector $s \in \{\pm 1\}^9$, the literal $16\times 16$ complex Hamiltonian $H_O = \sum_{i=1}^9 s_i P_i$ obeys
+   $$H_O^2 \;=\; 9\,I_{16},$$
+   forcing exact spectrum $\pm 3$ (multiplicity 8 each). Companion live Moonlab WASM 1.2.1 simulations (`pauli-doily-bridge` v2.1.0) prepare every $+3$ eigenstate via an exact 8-rotation Givens cascade ($\langle P_k\rangle = +1/3$, $\langle H_O\rangle = 3.0$), exceeding the optimal balanced $2+2$ product-state ceiling $2\sqrt{2} \approx 2.8284$ across all three bipartitions; importantly, $H_O > 2\sqrt{2}$ witnesses simultaneous $2+2$ entanglement rather than $1\vert 3$ genuine multipartite entanglement, as verified by the explicit analytical $1\vert 3$ product eigenstate on $O_4$ with single-qubit Bloch vector $\vec{n}_{q_0} = (-\sqrt{3/7}, +1/\sqrt{7}, +\sqrt{3/7})$ achieving $\langle H_{O_4}\rangle = 3$ identically.
+
 ## 8. What a carrier spectrum does not determine
 
 ### 8.1 The completion question
@@ -2062,6 +2076,7 @@ The sources are in `lean/HoggarBound/` (Lean 4.35.0, Mathlib v4.35.0).
 | `AuditUpgrades.lean` | Version 1.7.0 audit upgrades (Section 9.4): asymptotic `Filter.Tendsto` limits (**`full_space_fraction_tendsto_half`**, `hyperbolic_fraction_tendsto_half`, `full_space_violated_fraction_eventually_gt`, `elliptic_violated_fraction_eventually_gt`); Propositions 3 and 8 (**`proposition3_violated_iff`**, `proposition3_satisfied_iff`, **`proposition8_flat_state_qgt`**); Proposition 10 (**`proposition10_two_character_sum`**, `proposition10_hyperplane_card`); signed-Clifford orbit transport (**`clifford_transport_strict_law_fails`**); eigenvalue-multiset Conjecture E (**`jonah_conjecture_e_all_nine_cases_spectra`**); Proposition 16' SDP-dual tightened Corollary 16 (**`corollary16_sigmaB_sdp_lower`**, `corollary16_sigmaA_witness`, **`corollary16_binary_minima_tightened`**) |
 | `TrialityResiduals.lean`, `PGRigidity.lean`, `DesarguesQuasiQuadric.lean` | Version 3.4.0 Theorems 23–25 (Section 7.2): exact degrees $(0, 210, 252, 252)$ across all four 315-line deletions of $Q^+(7,2)$ (**`SolidSpread.spread_residual_ge_210`**, **`q62_residual_ge_252`**, **`ovoid_residual_exact_252`**); all-$N$ $PG(N-1,2)$ rigidity forcing $\ge 166{,}115{,}415$ on $W(15,2)$ (**`pg_rigidity_lower_bound_all_N`**, **`pg_rigidity_n8`**); universal [DHOP] fiber-flip two-character law, Desargues $(10_3)$, ovoid parabola, decoupling of $\mathrm{red}_8(\mathrm{XIXX})$, and sharp brackets on $K_{95}, K_{103}, S_B^{(4)}, S_B^+$ (**`fiberFlip_hyperplane_card`**, **`sb_aug_bounds_121_127`**) |
 | `OctadOvoidQuadrics.lean`, `OctadExact308.lean` | Versions 3.5.0–3.6.0 Theorem 26 (Section 7.2.5): octad of eight quadratic $W(5,2)$ troilies equals $Q^+(7,2)\setminus\{p_\star\}$ (134 observables, 1540 contexts) with **exact universal degree $308$** (**`octad_troilies_exact_308`**, closing $[303, 308]$ via pure-algebraic 3-stage double counting & $O^+(8,2)$ transvections); union $\mathcal{L}_{9Q}(O)$ of nine ovoid-indexed $Q^+(7,2)$'s (255 observables, 4725 contexts) automatically contains the tenth base quadric, admits the bipartite $U(210)\sqcup D(45)$ split with $\mathrm{Cl}_9$ operator bound $\|A_D\|_{\mathrm{op}}\le 15$, and obeys universal bipartite SOS bounds $1123 \le d \le 1358$ (**`nine_ovoid_quadrics_bounds_1123_1358`**) |
+| `OvoidSplits960.lean` | Version 3.7.0 Theorem 27 (Section 7.2.6): complete classification of all $960$ ovoids of $Q^+(7,2)$ across all $2{,}880$ balanced $2+2$ splits—pole rigidity and universal $\mathrm{AG}(2,3)$ embeddings (**`pole_rigidity_and_all72_ag23`**), $O^+(8,2)$-transitivity, 13 $B_4$-orbits, Zero-Two Gap $[760,192,0,8]$, and $3:27:9:1$ taxonomy (**`all_960_ovoids_splits_taxonomy`**), all 8 triple-grid ovoids ($O_4 =$ Saniga Dec 5 plates), 4-line $\mathrm{YYYY}$-pencil, and two complementary 4-ovoid spreads (**`triple_grid_eight_pencil_and_spreads`**), plus universal complex $16\times 16$ $\mathrm{Cl}_9$ identity $H_O^2 = 9 I_{16}$ (**`ovoid_hamiltonian_sq_eq_nine`**, **`ovoid_splits_960_classification`**) |
 
 The main theorem, as checked:
 
@@ -2102,6 +2117,7 @@ Table 9 lists the corollaries and companion formal theorems.
 | `full_space_fraction_tendsto_half`, `proposition3_violated_iff`, `proposition8_flat_state_qgt`, `proposition10_two_character_sum` | Asymptotic limit $d/L\to1/2$ (`Filter.Tendsto`), Fubini–Study and Berry-curvature criteria of Propositions 3 and 8, and the two-character hyperplane sums of Proposition 10 (`AuditUpgrades.lean`) |
 | `SolidSpread.spread_residual_ge_210`, `q62_residual_ge_252`, `ovoid_residual_exact_252`, `pg_rigidity_n8`, `fiberFlip_hyperplane_card`, `sb_aug_bounds_121_127` | Theorems 23–25: exact degrees $(0,210,252,252)$ for all four 315-line deletions of $Q^+(7,2)$; all-$N$ $PG(N-1,2)$ rigidity forcing $\ge 166{,}115{,}415$ on $W(15,2)$; universal all-$N$ [DHOP] fiber-flip two-character theorem, Desargues $(10_3)$, ovoid parabola, and sharp brackets on $K_{95}, K_{103}, S_B^{(4)}, S_B^+$ (`TrialityResiduals.lean`, `PGRigidity.lean`, `DesarguesQuasiQuadric.lean`) |
 | `octad_troilies_exact_308`, `nine_ovoid_quadrics_bounds_1123_1358` | Theorem 26: **exact universal degree $308$** on every off-quadric octad of eight quadratic $W(5,2)$ troilies ($Q^+(7,2)\setminus\{p_\star\}$, 134 observables, 1540 contexts; `OctadExact308.lean`, Target 33) and universal bipartite SOS bounds $1123 \le d \le 1358$ on the union $\mathcal{L}_{9Q}(O)$ of nine ovoid-indexed hyperbolic quadrics (255 observables, 4725 contexts; `OctadOvoidQuadrics.lean`, Target 32) |
+| `ovoid_splits_960_classification`, `ovoid_hamiltonian_sq_eq_nine` | Theorem 27: complete 960-ovoid $Q^+(7,2)$ $2+2$-split taxonomy (pole rigidity, all 216 $\mathrm{AG}(2,3)$ splits, Zero-Two Gap $[760,192,0,8]$, $3:27:9:1$ profile, 13 $B_4$-orbits, 8 triple-grid ovoids with 4-line $\mathrm{YYYY}$-pencil & two complementary 4-ovoid spreads) and universal complex $16\times 16$ $\mathrm{Cl}_9$ identity $H_O^2 = 9 I_{16}$ (`OvoidSplits960.lean`, Target 34) |
 
 `#print axioms` reports `[propext, Classical.choice, Quot.sound]` for each of them: no `sorry`, no
 `native_decide`, no additional axiom.
@@ -2263,11 +2279,11 @@ source, changing no previously audited Lean file) together with the 100-declarat
   `q9plus_ge_6444`), pigeonhole Lemmas L1 and L4 (`lemma_L1_q7minus_section_le_92`,
   `lemma_L4_w52_hyperplane_le_21`), and the exact master reduction (`exact_degrees_n4_n5_of_q7minus_315`).
 
-All audited declarations in `lean/VerifyAll.lean` (280 explicit `#print axioms` declarations plus the exhaustive 3,053-theorem metaprogram across all four namespaces: 1,591 non-Challenge authored declarations across 70 `.lean` files) plus the nine standalone finite-certificate modules audited in `lean/VerifyStandalone.lean` and `lean/VerifyPhaseSeven.lean` depend strictly on
+All audited declarations in `lean/VerifyAll.lean` (287 explicit `#print axioms` declarations plus the exhaustive 3,070-theorem metaprogram across all four namespaces: 1,607 non-Challenge authored declarations across 71 `.lean` files) plus the nine standalone finite-certificate modules audited in `lean/VerifyStandalone.lean` and `lean/VerifyPhaseSeven.lean` depend strictly on
 `[propext, Classical.choice, Quot.sound]`, with zero `sorry`, `admit`, `native_decide`, `unsafe`, or
 custom `axiom` declarations (`results/lean-axioms-all.log`;
 `set_option maxRecDepth` / `maxHeartbeats` appears only on kernel `decide +kernel` evaluation lemmas and heavy algebraic elaboration in
-`C3ExactOptima.lean`, `SaturatedPhaseSix.lean`, `ExactDegreesN4N5.lean`, `TrialityResiduals.lean`, `DesarguesQuasiQuadric.lean`, and `OctadOvoidQuadrics.lean`, mirroring `SaturatedSeven.lean`,
+`C3ExactOptima.lean`, `SaturatedPhaseSix.lean`, `ExactDegreesN4N5.lean`, `TrialityResiduals.lean`, `DesarguesQuasiQuadric.lean`, `OctadOvoidQuadrics.lean`, and `OvoidSplits960.lean`, mirroring `SaturatedSeven.lean`,
 while all conceptual proof modules—including `PGRigidity.lean`—contain zero `set_option` directives). For each of the nine vertex cases,
 `ConjectureECases.jonah_conjecture_e_formal_cases` binds the canonical hyperplane representative $(X,d)$
 directly to its formal geometric vertex-case membership predicate (`IsCaseC1`–`IsCaseC15`) and to
@@ -2288,8 +2304,8 @@ classification of [J3, Theorem B4] and the 42-orbit $W(5,2)$ census step of [J1]
 | Four-qubit C3 carrier cospectrality, unequal completion spectra and cube traces (Theorem 14) | Complete 42-declaration Lean audit (`C3Spectra.lean`), including original Pauli and context-sign bridges |
 | Four-qubit C3 **exact global binary completion optima** ($\min_y F(\sigma_0,y)=368$, $\min_y F(\sigma_1,y)=344$, gap 24; Corollary 16, Proposition 16', Theorem 16'') | Complete Lean kernel proof in `C3ExactOptima.lean` (plus `ConjectureEExtras.lean`, `AuditUpgrades.lean`) via pure-integer MET-SDP triangle-cut duals and integer Cholesky certificates + `tracks/spectral-bounds/scripts/c3_exact_optima_check.py` (10 checks); printed C3 factorizations and spherical gap 32 remain separately checked algebraic/executable results |
 | Case C3 for every $N\ge4$ (Theorem 17) | Lean theorem `c3_strict_law_fails_general` (`CarrierFamily.lean`, 74 audited declarations) and `c3_strict_law_fails` (`ConjectureE.lean`, $N\ge3$) |
-| General cone lift and case C11 (Corollary 18), Lemmas 20–21, Theorem 22, Table 8, Clifford transport, formal vertex-case membership (`ConjectureECases.lean`), and eigenvalue-multiset Conjecture E across all nine vertex cases for every $N\ge4$ (Theorem 19) | Lean theorems in `ConjectureECore.lean`, `ConjectureECones.lean`, `ConjectureE.lean`, `ConjectureEExtras.lean`, `ConjectureECases.lean`, `AuditUpgrades.lean` (part of the 280 explicit declarations and 3,053 exhaustively audited theorems in `lean/VerifyAll.lean`, strictly standard axioms) plus 136 exact integer checks up to six qubits; single-orbit transitivity across hyperplane classes cites [J3, Theorem B4] |
-| Theorems 23–26: $Q^+(7,2)$ triality residuals $(0,210,252,252)$, all-$N$ $PG(N-1,2)$ rigidity ($\ge 166{,}115{,}415$ on $W(15,2)$), universal [DHOP] fiber-flip law, Desargues $(10_3)$, ovoid parabola, sharp brackets on $K_{95}, K_{103}, S_B^{(4)}, S_B^+$, exact universal degree $308$ on the octad of eight quadratic $W(5,2)$ troilies ($= Q^+(7,2)\setminus\{p_\star\}$), and union $\mathcal{L}_{9Q}(O)$ of nine ovoid-indexed quadrics ($[1123,1358]$) | Lean theorems in `TrialityResiduals.lean`, `PGRigidity.lean`, `DesarguesQuasiQuadric.lean`, `OctadOvoidQuadrics.lean`, `OctadExact308.lean` (6-kernel Targets 25–33; 0 Batteries linter errors); concrete $N=8$ witness counts ($161{,}360{,}335$ on $W(15,2)$, $38{,}088{,}999$ on $Q^+(15,2)$) verified in exact 64-bit integer C11 (`w15_verify.c`) and Python (`pg_rigidity_and_w15.py`); Theorem 26 Kronecker $16\times 16$ products and rational SOS identities verified in `octad_ovoid_quadrics.py` |
+| General cone lift and case C11 (Corollary 18), Lemmas 20–21, Theorem 22, Table 8, Clifford transport, formal vertex-case membership (`ConjectureECases.lean`), and eigenvalue-multiset Conjecture E across all nine vertex cases for every $N\ge4$ (Theorem 19) | Lean theorems in `ConjectureECore.lean`, `ConjectureECones.lean`, `ConjectureE.lean`, `ConjectureEExtras.lean`, `ConjectureECases.lean`, `AuditUpgrades.lean` (part of the 287 explicit declarations and 3,070 exhaustively audited theorems in `lean/VerifyAll.lean`, strictly standard axioms) plus 136 exact integer checks up to six qubits; single-orbit transitivity across hyperplane classes cites [J3, Theorem B4] |
+| Theorems 23–27: $Q^+(7,2)$ triality residuals $(0,210,252,252)$, all-$N$ $PG(N-1,2)$ rigidity ($\ge 166{,}115{,}415$ on $W(15,2)$), universal [DHOP] fiber-flip law, Desargues $(10_3)$, ovoid parabola, sharp brackets on $K_{95}, K_{103}, S_B^{(4)}, S_B^+$, exact universal degree $308$ on the octad of eight quadratic $W(5,2)$ troilies ($= Q^+(7,2)\setminus\{p_\star\}$), union $\mathcal{L}_{9Q}(O)$ of nine ovoid-indexed quadrics ($[1123,1358]$), and complete 960-ovoid $2+2$ split / $\mathrm{AG}(2,3)$ / $\mathrm{Cl}_9$ classification | Lean theorems in `TrialityResiduals.lean`, `PGRigidity.lean`, `DesarguesQuasiQuadric.lean`, `OctadOvoidQuadrics.lean`, `OctadExact308.lean`, `OvoidSplits960.lean` (6-kernel Targets 25–34; 0 Batteries linter errors); concrete $N=8$ witness counts ($161{,}360{,}335$ on $W(15,2)$, $38{,}088{,}999$ on $Q^+(15,2)$) verified in exact 64-bit integer C11 (`w15_verify.c`) and Python (`pg_rigidity_and_w15.py`); Theorem 26 Kronecker $16\times 16$ products and rational SOS identities verified in `octad_ovoid_quadrics.py`; Theorem 27 bit-exact FNV-1a digest `71b3bb10bddb0341` and Moonlab WASM Givens cascade verified in companion `pauli-doily-bridge` v2.1.0 |
 | Physical hardware, compiler correctness, historical priority or external peer review | Not established by these theorem checks |
 
 The floor, saturation, C3, all-qubit C3, and v1.5.0–v1.8.0 audits have distinct scopes. Every Lean file
@@ -2347,7 +2363,7 @@ independent Lean kernels via `lake comparator --paranoid`, added Batteries `runL
 editable modules, added a declaration-checked Lean Blueprint (`blueprint/`, mounted at `/blueprint/`),
 enforced the verbatim `#print axioms` README block and arithmetic/citation audits in CI, and added
 cross-platform property/mutation/fuzz tests, C sanitizers (ASan/UBSan), and Sigstore SLSA build
-provenance attestations. In the consolidated [Pauli Contextuality Lab](https://github.com/0thernes/pauli-contextuality-lab) (versions 2.0.0–3.6.0; [GitHub Actions CI](https://github.com/0thernes/pauli-contextuality-lab/actions)), all Track 1 Lean modules live under `lean/HoggarBound/` alongside Track 2 (`ContextualityTensor`) and Track 3 (`Evidence`); `lean/VerifyAll.lean` audits 280 explicit headline declarations plus all 3,053 project kernel theorem constants (1,591 non-Challenge authored declarations across 70 `.lean` files) strictly within `[propext, Classical.choice, Quot.sound]`, dedicated parallel CI jobs `lean-verify-standalone` (`VerifyStandalone.lean`) and `lean-verify-phase7` (`VerifyPhaseSeven.lean`) compile and axiom-audit all nine standalone Track 1 finite-certificate modules live, all 33 cross-track targets in `Challenge.lean`/`Solution.lean` pass all six independent Lean 4.35.0 kernels (`lean-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`, `lean-default`) in Ubuntu 24.04 CI (verified `v3.4.0` baseline: [6-kernel Lean run](https://github.com/0thernes/pauli-contextuality-lab/actions/runs/46070500853), [3-OS, DigiCert X.509 TSA & C11 ASan/UBSan run](https://github.com/0thernes/pauli-contextuality-lab/actions/runs/46070500824); Software Heritage `swh:1:snp:cf9ae7bd...`), 20 clean modules pass Batteries `runLinter` with zero errors, 15 C11 engines run under ASan/UBSan, and the unified [GitHub Pages Blueprint](https://0thernes.github.io/pauli-contextuality-lab/blueprint/) mounts the searchable 34-node / 276-declaration dependency graph with MathJax SRI and direct GitHub line links.
+provenance attestations. In the consolidated [Pauli Contextuality Lab](https://github.com/0thernes/pauli-contextuality-lab) (versions 2.0.0–3.7.0; [GitHub Actions CI](https://github.com/0thernes/pauli-contextuality-lab/actions)), all Track 1 Lean modules live under `lean/HoggarBound/` alongside Track 2 (`ContextualityTensor`) and Track 3 (`Evidence`); `lean/VerifyAll.lean` audits 287 explicit headline declarations plus all 3,070 project kernel theorem constants (1,607 non-Challenge authored declarations across 71 `.lean` files) strictly within `[propext, Classical.choice, Quot.sound]`, dedicated parallel CI jobs `lean-verify-standalone` (`VerifyStandalone.lean`) and `lean-verify-phase7` (`VerifyPhaseSeven.lean`) compile and axiom-audit all nine standalone Track 1 finite-certificate modules live, all 34 cross-track targets in `Challenge.lean`/`Solution.lean` pass all six independent Lean 4.35.0 kernels (`lean-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`, `lean-default`) in Ubuntu 24.04 CI (verified `v3.4.0` baseline: [6-kernel Lean run](https://github.com/0thernes/pauli-contextuality-lab/actions/runs/46070500853), [3-OS, DigiCert X.509 TSA & C11 ASan/UBSan run](https://github.com/0thernes/pauli-contextuality-lab/actions/runs/46070500824); Software Heritage `swh:1:snp:cf9ae7bd...`), 21 clean modules pass Batteries `runLinter` with zero errors, 15 C11 engines run under ASan/UBSan, and the unified [GitHub Pages Blueprint](https://0thernes.github.io/pauli-contextuality-lab/blueprint/) mounts the searchable 35-node / 283-declaration dependency graph with MathJax SRI and direct GitHub line links.
 
 <!-- journal:supplement -->
 ## 10. A running example on the Tsotchke stack
@@ -2663,10 +2679,10 @@ enters a comparison of characteristic polynomials or any integer dual certificat
   Corollary 16 / Theorem 16'' (exact global binary optima 368 and 344), Corollary 18, Lemmas 20 and 21,
   Theorem 22, signed-Clifford orbit transport, eigenvalue-multiset Theorem 19 across all nine vertex
   cases for every $N\ge4$, the $Q^-(7,2)$, $W(7,2)$ and $Q^+(9,2)$ witnesses, ladders and unconditional
-  Kramers-lifted bounds, Theorems 23–26 (`TrialityResiduals.lean`, `PGRigidity.lean`, `DesarguesQuasiQuadric.lean`, `OctadOvoidQuadrics.lean`, `OctadExact308.lean`),
+  Kramers-lifted bounds, Theorems 23–27 (`TrialityResiduals.lean`, `PGRigidity.lean`, `DesarguesQuasiQuadric.lean`, `OctadOvoidQuadrics.lean`, `OctadExact308.lean`, `OvoidSplits960.lean`),
   and fourteen existential non-vacuity witnesses plus thirteen perturbed-bound refutations (`NonVacuity.lean`) are all formalized
-  in Lean 4 (280 explicit declarations and 3,053 exhaustively audited theorems in `lean/VerifyAll.lean`, plus parallel CI audits of all nine standalone finite-certificate modules, Section 9.4, independently
-  replayed via 33-target `lake comparator --paranoid`). Remaining formalization boundaries include the
+  in Lean 4 (287 explicit declarations and 3,070 exhaustively audited theorems in `lean/VerifyAll.lean`, plus parallel CI audits of all nine standalone finite-certificate modules, Section 9.4, independently
+  replayed via 34-target `lake comparator --paranoid`). Remaining formalization boundaries include the
   state-to-mask identifications of the finite Table 1 rows (other than $`|\Psi_{3m}\rangle`$, which is
   proved directly from the state vector), Propositions 4, 6, 9 and 11, the enumerations of Theorems 12
   and 13, the 42-orbit $W(5,2)$ census step of [J1], concrete C11/Python $N=8$ witness recounts
@@ -2793,7 +2809,7 @@ preserved in the archived snapshot and integrated directly into Sections 4–8 o
 Appendix A gives reproduction commands. No new arXiv identifier, DOI or journal decision is implied
 by this manuscript or its local submission packages.
 
-**Acknowledgments.** The author thanks **Metod Saniga** (Astronomical Institute, Slovak Academy of Sciences) for pointing out the geometric distinction between a maximal totally isotropic $PG(3,2)$ subspace and an abstract doily $GQ(2,2)$ in the four-qubit hyperbolic quasi-quadric $S_B$, for sharing his private note and figure on polar-disjoint $PG(5,2)$ hexagons in six-qubit $W(11,2)$ (Section 7.2.1), for proposing the $Q^+(7,2)$ triality-residual and $W(15,2)$ $PG(7,2)$-centered problems (Theorems 23 and 24), for discovering the Desargues $(10_3)$ configuration in $S_B \cap Q^+(7,2)$ and suggesting the augmented quasi-quadric $S_B^+$ (Theorem 25), and for proposing the octad of eight quadratic $W(5,2)$ troilies and nine ovoid-indexed hyperbolic quadrics in $W(7,2)$ (Theorem 26) together with his seven-fold Conwell heptad and 15-fold Singer-cycle `PPIG` geometric layout models implemented in our interactive explorer.
+**Acknowledgments.** The author thanks **Metod Saniga** (Astronomical Institute, Slovak Academy of Sciences) for pointing out the geometric distinction between a maximal totally isotropic $PG(3,2)$ subspace and an abstract doily $GQ(2,2)$ in the four-qubit hyperbolic quasi-quadric $S_B$, for sharing his private note and figure on polar-disjoint $PG(5,2)$ hexagons in six-qubit $W(11,2)$ (Section 7.2.1), for proposing the $Q^+(7,2)$ triality-residual and $W(15,2)$ $PG(7,2)$-centered problems (Theorems 23 and 24), for discovering the Desargues $(10_3)$ configuration in $S_B \cap Q^+(7,2)$ and suggesting the augmented quasi-quadric $S_B^+$ (Theorem 25), for proposing the octad of eight quadratic $W(5,2)$ troilies and nine ovoid-indexed hyperbolic quadrics in $W(7,2)$ (Theorem 26) together with his seven-fold Conwell heptad and 15-fold Singer-cycle `PPIG` geometric layout models, and for sharing his 5 December 2026 $\mathrm{AG}(2,3)$ two-qubit ovoid-split plates and posing the complete 960-ovoid $Q^+(7,2)$ split classification (Theorem 27, visualized live in our synchronized `4ov-ag23` explorer).
 
 **Licence.** Code is released under Apache-2.0 (`LICENSE`); this manuscript and documentation are
 released under CC-BY-4.0 (`LICENSE-DOCS`). Vendored Moonlab, quantum_rng and
@@ -2826,7 +2842,7 @@ quantum_geometric_tensor retain their authors' MIT licences and provenance recor
 * [O] M. Okumura, *Hypersurfaces and a pinching problem on the second fundamental tensor*, Amer. J. Math. 96, 207 (1974).
 * [R] O. S. Rothaus, *On "bent" functions*, J. Combin. Theory Ser. A 20, 300 (1976).
 * [S] M. Saniga, F. Holweck, C. Kelleher, A. Muller, A. Giorgetti, H. de Boutray, *Hexagons govern three-qubit contextuality*, Quantum 9, 1601 (2025), arXiv:2312.07738.
-* [San26] M. Saniga et al., *Polar-disjoint $PG(5,2)$ hexagons in six-qubit $W(11,2)$, four-qubit octad of quadratic $W(5,2)$ troilies, nine ovoid-indexed quadrics, and Conwell-heptad / `PPIG` geometric models*, private communications, November–December 2026 (Sections 7.2.1–7.2.5 and Figure 2b).
+* [San26] M. Saniga et al., *Polar-disjoint $PG(5,2)$ hexagons in six-qubit $W(11,2)$, four-qubit octad of quadratic $W(5,2)$ troilies, nine ovoid-indexed quadrics, Conwell-heptad / `PPIG` geometric models, and $2+2$ $\mathrm{AG}(2,3)$ splits of four-qubit $Q^+(7,2)$ ovoids*, private communications, November–December 2026 (Sections 7.2.1–7.2.6 and Figure 2b).
 * [St] B. C. Stacey, *Geometric and information-theoretic properties of the Hoggar lines*, arXiv:1609.03075 (2016).
 * [Ts1] Tsotchke, *Moonlab* (v1.2.1, pinned revision `cd3b2347e3739327548708073d7e4ac710cc6a6c`), [https://github.com/tsotchke/moonlab](https://github.com/tsotchke/moonlab).
 * [Ts2] Tsotchke, *quantum_rng* (pinned revision `1a77e77f803c63883349b658361c06401cd8ceb7`), [https://github.com/tsotchke/quantum_rng](https://github.com/tsotchke/quantum_rng).
@@ -2844,12 +2860,12 @@ bash tracks/spectral-bounds/scripts/build.sh
 bash tracks/spectral-bounds/scripts/run_all.sh
 # Lean 4.35.0 (needs elan; fetches Lean 4.35.0 and the pinned Mathlib v4.35.0 cache)
 cd lean && lake exe cache get
-# Build all three libraries plus the isolated 33-target comparator bridge
+# Build all three libraries plus the isolated 34-target comparator bridge
 lake build HoggarBound ContextualityTensor Evidence Solution VerifyAll
-# Exhaustive axiom audit (280 explicit #print axioms + all 3,053 project theorems)
+# Exhaustive axiom audit (287 explicit #print axioms + all 3,070 project theorems)
 lake env lean VerifyAll.lean
-# Batteries linter (20 modules, 0 errors) and 33-target 6-kernel independent replay
-lake exe runLinter ContextualityTensor Evidence HoggarBound.PGRigidity HoggarBound.TrialityResiduals HoggarBound.DesarguesQuasiQuadric HoggarBound.OctadOvoidQuadrics HoggarBound.OctadExact308
+# Batteries linter (21 modules, 0 errors) and 34-target 6-kernel independent replay
+lake exe runLinter ContextualityTensor Evidence HoggarBound.PGRigidity HoggarBound.TrialityResiduals HoggarBound.DesarguesQuasiQuadric HoggarBound.OctadOvoidQuadrics HoggarBound.OctadExact308 HoggarBound.OvoidSplits960
 lake comparator --config comparator.json --paranoid
 # Additional Section 5 & 8 finite-certificate modules (parallel standalone CI audits)
 lake build VerifyStandalone && lake env lean VerifyStandalone.lean
@@ -2860,7 +2876,7 @@ cd .. && bash tracks/spectral-bounds/scripts/run_family7.sh
 
 The completion minima, the seven-qubit evaluation, the carrier families, the nine vertex cases, the
 universal cubic-trace identity, the C3 QUBO SDP dual and exact binary optima, the infinite pure-CCZ
-determinant family, the N=4-5 42-orbit integer dual check, and the v1.9.0–v3.6.0 verification audits, from
+determinant family, the N=4-5 42-orbit integer dual check, and the v1.9.0–v3.7.0 verification audits, from
 the repository root:
 
 ```text
@@ -2898,7 +2914,7 @@ python tracks/spectral-bounds/scripts/c3_sparse_search.py 3 3
 
 Their exact-verifier last lines read `30 of 30`, `14 of 14`, `43 of 43`, `18 of 18`, `21 of 21`,
 `81 of 81`, `36 of 36`, `115 of 115`, `46 of 46`, `97 of 97`, `39 of 39`, `15 of 15`, `10 of 10`,
-`32 of 32` and `9 of 9 checks passed`; the search prints its class counts; and the v1.9.0–v3.6.0 verification
+`32 of 32` and `9 of 9 checks passed`; the search prints its class counts; and the v1.9.0–v3.7.0 verification
 audits and property/mutation/fuzz tests exit with status 0. NumPy is required (and SymPy for
 `c3_sdp_dual_check.py`).
 
