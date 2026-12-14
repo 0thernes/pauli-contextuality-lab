@@ -9,6 +9,7 @@
     octad_troilies_bounds_303_308: 'OctadOvoidQuadrics.lean#L664',
     nine_ovoid_quadrics_bounds_1123_1358: 'OctadOvoidQuadrics.lean#L3349',
     ovoid_splits_960_classification: 'OvoidSplits960.lean#L786',
+    theorem_28_nonad_elliptic_252_bridge: 'NonadElliptic252.lean#L3682',
     four_qubit_contexts: 'Counting.lean#L237',
     five_qubit_hyperbolic_contexts: 'Quadric.lean#L239',
     five_qubit_contexts: 'Corollaries.lean#L118'
@@ -16,7 +17,8 @@
   const THEOREM_PREFIX = {
     octad_troilies_bounds_303_308: 'HoggarBound.OctadOvoidQuadrics.',
     nine_ovoid_quadrics_bounds_1123_1358: 'HoggarBound.OctadOvoidQuadrics.',
-    ovoid_splits_960_classification: 'HoggarBound.OvoidSplits960.'
+    ovoid_splits_960_classification: 'HoggarBound.OvoidSplits960.',
+    theorem_28_nonad_elliptic_252_bridge: 'HoggarBound.NonadElliptic252.'
   };
 
   let model, layoutState = null, positions = [], selected = null, hovered = null, hoveredPanel = null, running = false;
@@ -239,11 +241,11 @@
 
     if ($('formula-box') && $('formula-copy')) {
       if (p.id === '4q9') {
-        $('formula-box').innerHTML = 'tr(A<sub>U</sub>³ + 3 A<sub>U</sub>² A<sub>D</sub>) = 96 · (4,725 − 2d)<br>‖A<sub>D</sub>‖<sub>op</sub> ≤ 3 + 12 = 15 (Cl<sub>9</sub>)';
-        $('formula-copy').textContent = 'Because 630 lines are removed without deleting points, Lean partitions W(7,2) = U(210) ⊔ D(45), bounds ‖A_D‖_op ≤ 15 via Cl₉ Clifford algebra, and certifies d ≥ 1,123 universally over all ovoids.';
+        $('formula-box').innerHTML = 'd(E′) = 252 ⇒ 5 × 252 = 1,260 ≤ d(ℒ<sub>9Q</sub>) ≤ 1,358<br>tr(A<sub>U</sub>³ + 3 A<sub>U</sub>² A<sub>D</sub>) = 96·(4,725−2d) · ‖A<sub>D</sub>‖<sub>op</sub> ≤ 15 (Cl<sub>9</sub>)';
+        $('formula-copy').textContent = 'Theorem 26 certifies d ≥ 1,123 in pure Lean via Cl₉ (‖A_D‖_op ≤ 15). Theorem 28 lifts this by +137 to 1,260 ≤ d ≤ 1,358 (open gap 98): S₁₀ Decad 24-uniformly covers ℒ₉Q by 120 punctured elliptic quadrics E′ (exact d(E′)=252 via Lean 420-grid/10-section super-pigeonhole n ≤ 89 + zero-float exact-integer SDP on all 18,240 matrices), beating the universal 1,365 CSS barrier by 7.';
       } else if (p.id === '4oct') {
-        $('formula-box').innerHTML = '⋃<sub>i=1..8</sub> W<sub>i</sub>(5,2) = Q⁺(7,2) \\ {YZYZ}<br>tr(A³) = 96 · (1,540 − 2d)';
-        $('formula-copy').textContent = 'Every octad of 8 off-quadric poles omits exactly one center point and its 35 lines. Lean proves d ≥ 303 for all 135 single-point deletions simultaneously, with attaining witness 308.';
+        $('formula-box').innerHTML = '⋃<sub>i=1..8</sub> W<sub>i</sub>(5,2) = Q⁺(7,2) \\ {YZYZ}<br>d = 308 exact (OctadExact308 · 3-stage double counting)';
+        $('formula-copy').textContent = 'Every octad of 8 off-quadric poles omits one center point and its 35 lines. Lean proves d ≥ 303 via spectral floor and closes [303, 308] to exact universal d = 308 across all 135 single-point deletions (OctadExact308.lean).';
       } else {
         $('formula-box').innerHTML = 'A = Σ f(v) P<sub>v</sub><br>tr(A³) = 6D · (L − 2d)';
         $('formula-copy').textContent = 'One spectrum encodes the aggregate score of every context. A classical cubic-moment inequality limits that score.';
@@ -271,7 +273,7 @@
       } else if (p.id === '4h' || p.id === '4oct') {
         $('overlay-stats').textContent = 'Multiplicity across 8 troilies: 840 (×1) · 420 (×2) · 280 (×3) · 35 omitted through YZYZ';
       } else if (p.id === '4q9') {
-        $('overlay-stats').textContent = '45 line-free D pts · 210 core U pts · automatic 10th quadric Q₀⁺(7,2)';
+        $('overlay-stats').textContent = 'Theorem 28: d(E′)=252 ⇒ 1,260 ≤ d ≤ 1,358 (open; beats CSS 1,365 by 7) · 45 D pts · 210 U pts · S₁₀ Decad';
       } else {
         $('overlay-stats').textContent = '';
       }

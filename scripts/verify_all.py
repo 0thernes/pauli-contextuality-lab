@@ -75,6 +75,7 @@ def main() -> int:
         "desargues_augmented_sb.py",
         "pg_rigidity_and_w15.py",
         "octad_ovoid_quadrics.py",
+        "verify_nonad_elliptic_252.py",
     ):
         p = t1_scripts / name
         if p.is_file():

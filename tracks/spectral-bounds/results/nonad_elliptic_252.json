@@ -1,0 +1,110 @@
+{
+  "schema": "0thernes.nonad_elliptic_252_verification.v1",
+  "theorem": "Theorem 28",
+  "exact_punctured_elliptic_degree": 252,
+  "nonad_contextuality_bracket": [
+    1260,
+    1358
+  ],
+  "open_gap": 98,
+  "status": "1,260 <= d(L_{9Q}(O)) <= 1,358 certified (d(E') = 252 exact); bracket [1,260, 1,358] remains OPEN",
+  "s10_decad_model": {
+    "total_points": 255,
+    "D_points_2subsets": 45,
+    "U_points_4subsets": 210,
+    "nonad_lines": 4725,
+    "L12_lines": 1575,
+    "L30_lines": 3150,
+    "missing_M_lines": 630,
+    "hyperbolic_quadrics_contained": 10,
+    "punctured_elliptic_quadrics": 120,
+    "uniform_coverage_multiplicity": 24,
+    "punctured_elliptic_points": 119,
+    "punctured_elliptic_lines": 945,
+    "E12_lines": 315,
+    "E30_lines": 630,
+    "E_M_missing_lines": 126
+  },
+  "super_pigeonhole": {
+    "peres_mermin_grids_in_E12": 420,
+    "E12_grid_coverage": 8,
+    "E12_lower_bound": 53,
+    "intact_w52_sections": 10,
+    "type_A_sections": 3,
+    "type_B_sections": 7,
+    "pigeonhole_cutoff_for_v_le_251": 89,
+    "w52_orbits_le_89": 19
+  },
+  "e_m_exact_range": {
+    "gf2_rank": 12,
+    "states_checked": 4096,
+    "min_violations": 27,
+    "max_violations": 99
+  },
+  "attaining_witness": {
+    "name": "nineQuadricsOptNeg",
+    "v_nonad": 1358,
+    "v_E_prime_min": 252,
+    "v_E_prime_histogram": {
+      "252": 1,
+      "267": 14,
+      "270": 42,
+      "273": 42,
+      "276": 21
+    }
+  },
+  "css_sign_barrier": {
+    "css_sign_w72_violations": 1575,
+    "total_nonads_covered": 130560,
+    "distinct_values": [
+      1365,
+      1379,
+      1391,
+      1415
+    ],
+    "minimum_across_all_130560_nonads": 1365,
+    "orbit_histograms": {
+      "Q_0": {
+        "quadric_orbit_size": 1,
+        "ovoids_checked": 960,
+        "nonads_covered": 960,
+        "histogram": {
+          "1365": 960
+        }
+      },
+      "Q_X0": {
+        "quadric_orbit_size": 30,
+        "ovoids_checked": 960,
+        "nonads_covered": 28800,
+        "histogram": {
+          "1365": 64,
+          "1379": 448,
+          "1391": 448
+        }
+      },
+      "Q_X0Z1": {
+        "quadric_orbit_size": 105,
+        "ovoids_checked": 960,
+        "nonads_covered": 100800,
+        "histogram": {
+          "1365": 64,
+          "1379": 192,
+          "1391": 512,
+          "1415": 192
+        }
+      }
+    }
+  },
+  "exact_integer_sdp_verification": {
+    "total_matrices_le_89": 18240,
+    "typeA_deg_shift_verified": 5176,
+    "typeA_orbit24_met_sdp_verified": 8,
+    "typeA_orbit41_transitive_class": 288,
+    "typeB_deg_shift_verified": 12096,
+    "typeB_orbit41_transitive_class": 672,
+    "met_sdp_certs_verified_pure_python_int": 10,
+    "min_diagonal_dominance_margin_int": 4396214634753,
+    "negative_tamper_rejected": true,
+    "full_17272_deg_shift_verified_in_run": true
+  }
+}

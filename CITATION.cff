@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Pauli Contextuality Lab: Lean 4.35.0 Proofs and Exact Verifiers for Spectral Bounds, Conjecture E, Disjoint Mermin Configurations, and Sequential Contextuality Evidence"
 message: "If you use this software, formal proofs, or manuscripts, please cite this repository. Note that all manuscripts are unreviewed research preprints produced with AI assistance under human direction."
 type: software
-version: "3.7.0"
-date-released: "2026-12-07"
+version: "3.8.0"
+date-released: "2026-12-14"
 license: Apache-2.0
 repository-code: "https://github.com/0thernes/pauli-contextuality-lab"
 url: "https://0thernes.github.io/pauli-contextuality-lab/"
@@ -53,7 +53,13 @@ abstract: >-
   all 216 AG(2,3) grid embeddings, 13 B_4-orbits, Zero-Two Gap [760, 192, 0, 8],
   3:27:9:1 taxonomy, all 8 triple-grid ovoids with 4-line YYYY-pencil and two
   complementary 4-ovoid spreads, and universal complex 16x16 Cl_9 identity
-  H_O^2 = 9 I_16); (2) exact contextuality
+  H_O^2 = 9 I_16), and Theorem 28 (explicit S_10 Decad model and punctured
+  elliptic quadric bridge E' in NonadElliptic252.lean paired with dual
+  zero-float exact-integer C11/Python SDP verification of all 18,240 W(5,2)
+  matrices <= 89 certifying exact d(E') = 252 and lifting the nonad lower
+  bound by +137 contexts from 1,123 to 1,260 <= d(L_{9Q}(O)) <= 1,358,
+  halving the open gap from 235 to 98, alongside the universal css_sign
+  1,365 barrier across all 130,560 nonads vs 1,358); (2) exact contextuality
   degrees (7^k - 5^k)/2 and (6^k - 4^k)/2 for k disjoint Peres-Mermin squares
   and Mermin pentagrams, heterogeneous endpoint reduction, mixed (s,t) family
   degrees (7^s 6^t - 5^s 4^t)/2, general finite contextual seed asymptotics

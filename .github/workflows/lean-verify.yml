@@ -195,7 +195,7 @@ jobs:
               tpath.unlink(missing_ok=True)
               lpath.unlink(missing_ok=True)
           PY
-      - name: Run Batteries linter across 21 clean modules (report-only)
+      - name: Run Batteries linter across 22 clean modules (report-only)
         working-directory: lean
         continue-on-error: true
         run: |
@@ -205,6 +205,7 @@ jobs:
           lake exe runLinter HoggarBound.PGRigidity HoggarBound.TrialityResiduals HoggarBound.DesarguesQuasiQuadric HoggarBound.OctadOvoidQuadrics
           lake exe runLinter HoggarBound.OctadExact308
           lake exe runLinter HoggarBound.OvoidSplits960
+          lake exe runLinter HoggarBound.NonadElliptic252
       - name: Run 6-kernel lake comparator --paranoid
         working-directory: lean
         run: |

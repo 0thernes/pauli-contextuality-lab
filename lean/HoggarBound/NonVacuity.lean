@@ -21,6 +21,7 @@ headline theorem family in the `v1.5.0–v3.3.0` formalization stack:
 12. `pg_rigidity_nonvacuous`            : Theorem 24 (`PGRigidity`: `W(15,2)` bound `166,115,415`).
 13. `desargues_quasi_quadric_nonvacuous`: Theorem 25 (`DesarguesQuasiQuadric`: `S_ε` & `S_B^+` bracket).
 14. `octad_ovoid_quadrics_nonvacuous`   : Theorem 26 (`OctadOvoidQuadrics`: Octad `[303, 308]` & 9-quadric `[1123, 1358]`).
+15. `nonad_elliptic_252_nonvacuous`     : Theorem 28 (`NonadElliptic252`: exact `252` on `E'_{0,3,4}` & `1358 < 1365` CSS witness).
 
 Zero `sorry`, zero `admit`, zero `native_decide`, zero `set_option`, strictly within
 `[propext, Classical.choice, Quot.sound]`.
@@ -39,6 +40,7 @@ import HoggarBound.TrialityResiduals
 import HoggarBound.PGRigidity
 import HoggarBound.DesarguesQuasiQuadric
 import HoggarBound.OctadOvoidQuadrics
+import HoggarBound.NonadElliptic252
 import ContextualityTensor.ActualModel
 
 open Finset Matrix
@@ -415,6 +417,30 @@ theorem refute_nine_ovoid_quadrics_bound_1359 :
         1359 ≤ (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines f).card) := by
   intro h
   obtain ⟨_, f, hf, h1358⟩ := HoggarBound.OctadOvoidQuadrics.nine_ovoid_quadrics_bounds_1123_1358
+  have hge := h f (fun u _ => hf u)
+  omega
+
+/-- 15. Non-vacuity witness for Theorem 28 (`NonadElliptic252`):
+exhibits Metod Saniga's ovoid `O*` with `nineQuadricsOptNeg` attaining exact `252` on `E'_{0,3,4}`
+and `1,358` on `ℒ_{9Q}(O*)`, strictly beating the CSS witness `1,365` (`1,575` on `W(7,2)`). -/
+theorem nonad_elliptic_252_nonvacuous :
+    (∃ f : Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      (HoggarBound.NonadElliptic252.ellipticNonadViolatedLines
+        HoggarBound.OctadOvoidQuadrics.metodOvoid HoggarBound.NonadElliptic252.triple034 f).card = 252 ∧
+      (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines f).card = 1358) ∧
+    (∃ fCss : Pt 4 → ℝ, (∀ u, fCss u = 1 ∨ fCss u = -1) ∧
+      (violatedLines HoggarBound.OctadOvoidQuadrics.allPts4 fCss).card = 1575 ∧
+      (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines fCss).card = 1365) :=
+  ⟨HoggarBound.NonadElliptic252.metod_elliptic_attains_252,
+   HoggarBound.NonadElliptic252.metod_css_sign_1365_vs_1358⟩
+
+/-- Perturbed headline refutation 14: `d(E'_{0,3,4}(O*)) ≥ 253` is false (`nineQuadricsOptNeg` attains `252`). -/
+theorem refute_nonad_elliptic_bound_253 :
+    ¬ (∀ f : Pt 4 → ℝ, (∀ u ∈ HoggarBound.OctadOvoidQuadrics.allPts4, f u = 1 ∨ f u = -1) →
+        253 ≤ (HoggarBound.NonadElliptic252.ellipticNonadViolatedLines
+          HoggarBound.OctadOvoidQuadrics.metodOvoid HoggarBound.NonadElliptic252.triple034 f).card) := by
+  intro h
+  obtain ⟨f, hf, h252, _⟩ := HoggarBound.NonadElliptic252.metod_elliptic_attains_252
   have hge := h f (fun u _ => hf u)
   omega
 

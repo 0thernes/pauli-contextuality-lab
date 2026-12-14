@@ -24,6 +24,7 @@ import HoggarBound.DesarguesQuasiQuadric
 import HoggarBound.OctadOvoidQuadrics
 import HoggarBound.OctadExact308
 import HoggarBound.OvoidSplits960
+import HoggarBound.NonadElliptic252
 import HoggarBound.NonVacuity
 import ContextualityTensor
 import ContextualityTensor.ActualModel
@@ -363,5 +364,38 @@ theorem target_ovoid_splits_960_classification :
       (∑ i : Fin 9, (s i : ℂ) • HoggarBound.pauli (O.pts i)) ^ 2 =
         (9 : ℂ) • (1 : Matrix (HoggarBound.Vec 4) (HoggarBound.Vec 4) ℂ)) :=
   HoggarBound.OvoidSplits960.ovoid_splits_960_classification
+
+theorem target_nonad_elliptic_252_bridge :
+    (∀ (O : HoggarBound.OctadOvoidQuadrics.Ovoid4) (f : HoggarBound.Pt 4 → ℝ),
+      ∑ T ∈ HoggarBound.NonadElliptic252.ellipticTriples,
+        (HoggarBound.NonadElliptic252.ellipticNonadViolatedLines O T f).card =
+        24 * (O.unionViolatedLines f).card) ∧
+    (∀ (O : HoggarBound.OctadOvoidQuadrics.Ovoid4) {T : Finset (Fin 10)}
+      (_ : T ∈ HoggarBound.NonadElliptic252.ellipticTriples) (f : HoggarBound.Pt 4 → ℝ),
+      (∀ u ∈ HoggarBound.OctadOvoidQuadrics.allPts4, f u = 1 ∨ f u = -1) →
+      53 ≤ (HoggarBound.NonadElliptic252.elliptic12ViolatedLines O T f).card ∧
+      ((HoggarBound.NonadElliptic252.ellipticNonadViolatedLines O T f).card ≤ 251 →
+        ∃ P ∈ HoggarBound.NonadElliptic252.intactSectionPoles T,
+          (HoggarBound.violatedLines (HoggarBound.NonadElliptic252.intactSectionPts O T P) f).card ≤ 89)) ∧
+    (∀ (O : HoggarBound.OctadOvoidQuadrics.Ovoid4) (f : HoggarBound.Pt 4 → ℝ),
+      (∀ u ∈ HoggarBound.OctadOvoidQuadrics.allPts4, f u = 1 ∨ f u = -1) →
+      (∀ T ∈ HoggarBound.NonadElliptic252.ellipticTriples,
+        (∃ P ∈ HoggarBound.NonadElliptic252.intactSectionPoles T,
+          (HoggarBound.violatedLines (HoggarBound.NonadElliptic252.intactSectionPts O T P) f).card ≤ 89) →
+        252 ≤ (HoggarBound.NonadElliptic252.ellipticNonadViolatedLines O T f).card) →
+      1260 ≤ (O.unionViolatedLines f).card) ∧
+    (∀ f : HoggarBound.Pt 4 → ℝ, (∀ u ∈ HoggarBound.OctadOvoidQuadrics.allPts4, f u = 1 ∨ f u = -1) →
+      27 ≤ (HoggarBound.NonadElliptic252.ellipticMissingViolatedLines
+          HoggarBound.OctadOvoidQuadrics.metodOvoid HoggarBound.NonadElliptic252.triple012 f).card ∧
+        (HoggarBound.NonadElliptic252.ellipticMissingViolatedLines
+          HoggarBound.OctadOvoidQuadrics.metodOvoid HoggarBound.NonadElliptic252.triple012 f).card ≤ 99) ∧
+    (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      (HoggarBound.NonadElliptic252.ellipticNonadViolatedLines
+        HoggarBound.OctadOvoidQuadrics.metodOvoid HoggarBound.NonadElliptic252.triple034 f).card = 252 ∧
+      (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines f).card = 1358) ∧
+    (∃ fCss : HoggarBound.Pt 4 → ℝ, (∀ u, fCss u = 1 ∨ fCss u = -1) ∧
+      (HoggarBound.violatedLines HoggarBound.OctadOvoidQuadrics.allPts4 fCss).card = 1575 ∧
+      (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines fCss).card = 1365) :=
+  HoggarBound.NonadElliptic252.theorem_28_nonad_elliptic_252_bridge
 
 end PauliContextualityLab.ComparatorTarget
