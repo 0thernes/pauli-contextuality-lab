@@ -51,7 +51,7 @@ case "$cmd" in
       (cd lean && lake exe runLinter HoggarBound.Moment HoggarBound.Pauli HoggarBound.Bound HoggarBound.Counting HoggarBound.Corollaries || true)
       (cd lean && lake exe runLinter HoggarBound.Quadric HoggarBound.Kramers HoggarBound.Stability ContextualityTensor Evidence || true)
       (cd lean && lake exe runLinter ContextualityTensor.Support ContextualityTensor.UnionModel ContextualityTensor.Asymptotics ContextualityTensor.ActualModel ContextualityTensor.GeneralTheory || true)
-      (cd lean && lake exe runLinter HoggarBound.PGRigidity HoggarBound.TrialityResiduals HoggarBound.DesarguesQuasiQuadric HoggarBound.OctadOvoidQuadrics HoggarBound.OctadExact308 HoggarBound.OvoidSplits960 HoggarBound.NonadElliptic252 || true)
+      (cd lean && lake exe runLinter HoggarBound.PGRigidity HoggarBound.TrialityResiduals HoggarBound.DesarguesQuasiQuadric HoggarBound.OctadOvoidQuadrics HoggarBound.OctadExact308 HoggarBound.OvoidSplits960 HoggarBound.NonadElliptic252 HoggarBound.QuasiQuadricExactData HoggarBound.QuasiQuadricExact HoggarBound.Q7MinusCertsDataCore HoggarBound.Q7MinusKernelCerts || true)
     fi
     ;;
 
@@ -108,9 +108,12 @@ case "$cmd" in
       tracks/spectral-bounds/src/w15_verify.c -o build/san/w15_san
     ./build/san/w15_san data/witness/n8_f_l4_opt.txt data/witness/n8_h_l4_opt.txt >/dev/null
     cc -O2 -g -std=gnu11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer \
-      tracks/spectral-bounds/src/verify_nonad_elliptic_252.c -o build/san/nonad252_san
-    ./build/san/nonad252_san data/nonad_elliptic_252_certs.json >/dev/null
-    echo "All 16 C11 ASan/UBSan checks passed."
+      tracks/spectral-bounds/src/verify_nonad_elliptic_252.c -lm -o build/san/nonad252_san
+    ./build/san/nonad252_san data/w52_orbits_42.tsv data/nonad_elliptic_252_certs.json >/dev/null
+    cc -O2 -g -std=gnu11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer \
+      tracks/spectral-bounds/src/verify_quasi_quadric_exact.c -o build/san/qq_exact_san
+    ./build/san/qq_exact_san data/quasi_quadric_exact_certs.json >/dev/null
+    echo "All 17 C11 ASan/UBSan checks passed."
     ;;
 
   verify-lean)

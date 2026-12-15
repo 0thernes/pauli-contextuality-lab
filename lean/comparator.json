@@ -36,7 +36,9 @@
     "PauliContextualityLab.ComparatorTarget.target_nine_ovoid_quadrics_bounds_1123_1358",
     "PauliContextualityLab.ComparatorTarget.target_octad_troilies_exact_308",
     "PauliContextualityLab.ComparatorTarget.target_ovoid_splits_960_classification",
-    "PauliContextualityLab.ComparatorTarget.target_nonad_elliptic_252_bridge"
+    "PauliContextualityLab.ComparatorTarget.target_nonad_elliptic_252_bridge",
+    "PauliContextualityLab.ComparatorTarget.target_quasi_quadric_exact_closures",
+    "PauliContextualityLab.ComparatorTarget.target_kramers28_soundness_and_sharp_orbits"
   ],
   "permitted_axioms": [
     "propext",

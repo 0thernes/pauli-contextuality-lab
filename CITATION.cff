@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Pauli Contextuality Lab: Lean 4.35.0 Proofs and Exact Verifiers for Spectral Bounds, Conjecture E, Disjoint Mermin Configurations, and Sequential Contextuality Evidence"
 message: "If you use this software, formal proofs, or manuscripts, please cite this repository. Note that all manuscripts are unreviewed research preprints produced with AI assistance under human direction."
 type: software
-version: "3.8.0"
-date-released: "2026-12-14"
+version: "3.9.0"
+date-released: "2026-12-15"
 license: Apache-2.0
 repository-code: "https://github.com/0thernes/pauli-contextuality-lab"
 url: "https://0thernes.github.io/pauli-contextuality-lab/"
@@ -59,7 +59,15 @@ abstract: >-
   matrices <= 89 certifying exact d(E') = 252 and lifting the nonad lower
   bound by +137 contexts from 1,123 to 1,260 <= d(L_{9Q}(O)) <= 1,358,
   halving the open gap from 235 to 98, alongside the universal css_sign
-  1,365 barrier across all 130,560 nonads vs 1,358); (2) exact contextuality
+  1,365 barrier across all 130,560 nonads vs 1,358), Theorem 29 (exact GF(2)
+  negative-parity-circuit packing closures of all four open four-qubit
+  quasi-quadric brackets in QuasiQuadricExact.lean: d(K_95)=55, d(K_103)=107,
+  d(S_B^(4))=123 breaking spectral floor 59 by +64, and d(S_B^+)=127), and
+  Theorem 30 (universal 28x28 Kramers-Hermitian block reduction and Kronecker
+  Gaussian-integer Cholesky + frustrated-triangle soundness in
+  Q7MinusKernelCerts.lean and VerifyQ7Minus42.lean kernel-verifying all 42/42
+  Sp(6,2) W(5,2) n <= 92 orbits of Q-(7,2) = 315 inside Lean 4, leaving only
+  the Sp(6,2) orbit enumeration external); (2) exact contextuality
   degrees (7^k - 5^k)/2 and (6^k - 4^k)/2 for k disjoint Peres-Mermin squares
   and Mermin pentagrams, heterogeneous endpoint reduction, mixed (s,t) family
   degrees (7^s 6^t - 5^s 4^t)/2, general finite contextual seed asymptotics

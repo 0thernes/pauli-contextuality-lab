@@ -1,7 +1,7 @@
 /-
 Pauli Contextuality Lab — Unified Isolated Challenge Specification (`lake comparator`).
 
-Contains ONLY the target statements of 35 headline theorems spanning ALL THREE research tracks:
+Contains ONLY the target statements of 37 headline theorems spanning ALL THREE research tracks:
   - Track 1 (`HoggarBound`): spectral floor, Kramers floor, saturation squareness, infinite
     pure-CCZ family `|Psi_{3m}>`, exact C3 binary optima (368 vs 344), Jonah's Conjecture E
     (all 9 vertex cases, all N ≥ 4), unconditional N=4..5 bounds (1455, 6444), Theorems 23–26
@@ -33,6 +33,8 @@ import HoggarBound.OctadOvoidQuadrics
 import HoggarBound.OctadExact308
 import HoggarBound.OvoidSplits960
 import HoggarBound.NonadElliptic252
+import HoggarBound.QuasiQuadricExact
+import HoggarBound.Q7MinusKernelCerts
 import ContextualityTensor
 import ContextualityTensor.ActualModel
 import ContextualityTensor.GeneralTheory
@@ -466,6 +468,63 @@ theorem target_nonad_elliptic_252_bridge :
     (∃ fCss : HoggarBound.Pt 4 → ℝ, (∀ u, fCss u = 1 ∨ fCss u = -1) ∧
       (HoggarBound.violatedLines HoggarBound.OctadOvoidQuadrics.allPts4 fCss).card = 1575 ∧
       (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines fCss).card = 1365) := by
+  sorry
+
+/-- Target 36 (Track 1, Thm 29): Exact `GF(2)` negative-parity-circuit packing closures of ALL
+    four Theorem 25 four-qubit quasi-quadric configurations: `d(K_95) = 55`, `d(K_103) = 107`,
+    `d(S_B^(4)) = 123` (`+64` above spectral floor `59`), and `d(S_B^+) = 127`. -/
+theorem target_quasi_quadric_exact_closures :
+    ((∀ f : HoggarBound.Pt 4 → ℝ,
+        (∀ u ∈ HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.k95Mask, f u = 1 ∨ f u = -1) →
+        55 ≤ (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.k95Mask) f).card) ∧
+      (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+        (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.k95Mask) f).card = 55)) ∧
+    ((∀ f : HoggarBound.Pt 4 → ℝ,
+        (∀ u ∈ HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.k103Mask, f u = 1 ∨ f u = -1) →
+        107 ≤ (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.k103Mask) f).card) ∧
+      (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+        (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.k103Mask) f).card = 107)) ∧
+    ((∀ f : HoggarBound.Pt 4 → ℝ,
+        (∀ u ∈ HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sb4FlipMask, f u = 1 ∨ f u = -1) →
+        123 ≤ (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sb4FlipMask) f).card) ∧
+      (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+        (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sb4FlipMask) f).card = 123)) ∧
+    ((∀ f : HoggarBound.Pt 4 → ℝ,
+        (∀ u ∈ HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sbAugMask, f u = 1 ∨ f u = -1) →
+        127 ≤ (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sbAugMask) f).card) ∧
+      (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+        (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sbAugMask) f).card = 127)) := by
+  sorry
+
+/-- Target 37 (Track 1, Thm 30): Universal `28 × 28` Kramers-Hermitian block symmetry for all
+    `2^63` section masks, pure-integer Kronecker-Cholesky + frustrated-triangle soundness
+    `q7minus_orbit_cert_sound`, and kernel-verified sharp equality bounds `≥ 315` for BOTH tight
+    `Sp(6,2)` orbits (Orbit `41` Hoggar `n = 63` and Orbit `24` `n = 87, 420` cuts). -/
+theorem target_kramers28_soundness_and_sharp_orbits :
+    (∀ (ym : ℕ) (i j : Fin 28),
+      HoggarBound.Q7MinusKernelCerts.lambdaEntry ym
+          (HoggarBound.Q7MinusKernelCerts.hiIdx i) (HoggarBound.Q7MinusKernelCerts.hiIdx j) =
+        HoggarBound.Q7MinusKernelCerts.lambdaEntry ym
+          (HoggarBound.Q7MinusKernelCerts.loIdx i) (HoggarBound.Q7MinusKernelCerts.loIdx j) ∧
+      HoggarBound.Q7MinusKernelCerts.lambdaEntry ym
+          (HoggarBound.Q7MinusKernelCerts.hiIdx i) (HoggarBound.Q7MinusKernelCerts.loIdx j) =
+        -HoggarBound.Q7MinusKernelCerts.lambdaEntry ym
+          (HoggarBound.Q7MinusKernelCerts.loIdx i) (HoggarBound.Q7MinusKernelCerts.hiIdx j)) ∧
+    (∀ (c : HoggarBound.Q7MinusCertsData.OrbCert28),
+      HoggarBound.Q7MinusKernelCerts.checkOrbCert28 c = true →
+      ∀ (f : HoggarBound.Pt 4 → ℝ),
+        (∀ u ∈ HoggarBound.ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num)), f u = 1 ∨ f u = -1) →
+        HoggarBound.Q7MinusKernelCerts.MatchesSectionMask c.ym f →
+        c.nSec + c.targetF ≤
+          (HoggarBound.violatedLines (HoggarBound.ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num))) f).card) ∧
+    (∀ (f : HoggarBound.Pt 4 → ℝ),
+      (∀ u ∈ HoggarBound.ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num)), f u = 1 ∨ f u = -1) →
+      HoggarBound.Q7MinusKernelCerts.MatchesSectionMask HoggarBound.Q7MinusCertsData.orbCert41.ym f →
+      315 ≤ (HoggarBound.violatedLines (HoggarBound.ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num))) f).card) ∧
+    (∀ (f : HoggarBound.Pt 4 → ℝ),
+      (∀ u ∈ HoggarBound.ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num)), f u = 1 ∨ f u = -1) →
+      HoggarBound.Q7MinusKernelCerts.MatchesSectionMask HoggarBound.Q7MinusCertsData.orbCert24.ym f →
+      315 ≤ (HoggarBound.violatedLines (HoggarBound.ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num))) f).card) := by
   sorry
 
 end PauliContextualityLab.ComparatorTarget

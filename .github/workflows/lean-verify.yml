@@ -84,6 +84,7 @@ jobs:
               Path("lean/VerifyAll.lean"),
               Path("lean/VerifyStandalone.lean"),
               Path("lean/VerifyPhaseSeven.lean"),
+              Path("lean/VerifyQ7Minus42.lean"),
           ]
           hits = []
           for item in roots:
@@ -195,7 +196,7 @@ jobs:
               tpath.unlink(missing_ok=True)
               lpath.unlink(missing_ok=True)
           PY
-      - name: Run Batteries linter across 22 clean modules (report-only)
+      - name: Run Batteries linter across 26 clean modules (report-only)
         working-directory: lean
         continue-on-error: true
         run: |
@@ -206,6 +207,8 @@ jobs:
           lake exe runLinter HoggarBound.OctadExact308
           lake exe runLinter HoggarBound.OvoidSplits960
           lake exe runLinter HoggarBound.NonadElliptic252
+          lake exe runLinter HoggarBound.QuasiQuadricExactData HoggarBound.QuasiQuadricExact
+          lake exe runLinter HoggarBound.Q7MinusCertsDataCore HoggarBound.Q7MinusKernelCerts
       - name: Run 6-kernel lake comparator --paranoid
         working-directory: lean
         run: |
@@ -316,3 +319,53 @@ jobs:
         continue-on-error: true
         with:
           subject-path: results/lean-axioms-phase7-ci.log
+
+  lean-verify-q7minus42:
+    name: Full 42-Orbit Q⁻(7,2) Kramers-28 Kernel Audit (VerifyQ7Minus42)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install elan & Lean 4.35.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache & build VerifyQ7Minus42 (all 42 Sp(6,2) W(5,2) orbits)
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build VerifyQ7Minus42
+      - name: Run 42-orbit Kramers-28 kernel axiom audit
+        working-directory: lean
+        shell: bash
+        run: |
+          set -o pipefail
+          lake env lean VerifyQ7Minus42.lean 2>&1 | tee ../results/lean-axioms-q7minus42-ci.log
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          txt = Path("../results/lean-axioms-q7minus42-ci.log").read_text(encoding="utf-8")
+          if "Q7MINUS42_AXIOM_AUDIT_PASS:" not in txt:
+              print("ERROR: missing Q7MINUS42_AXIOM_AUDIT_PASS sentinel", file=sys.stderr)
+              sys.exit(1)
+          unwrapped = re.sub(r",\n\s+", ", ", txt)
+          checked = 0
+          for line in unwrapped.splitlines():
+              m = re.match(r"^'([^']+)' depends on axioms: \[(.*)\]$", line.strip())
+              if m:
+                  checked += 1
+                  bad = {a.strip() for a in m.group(2).split(",") if a.strip()} - allowed
+                  if bad:
+                      print(f"Disallowed axiom in {m.group(1)}: {sorted(bad)}", file=sys.stderr)
+                      sys.exit(1)
+          if checked < 8:
+              print(f"Expected >= 8 Q7Minus42 declarations, got {checked}", file=sys.stderr)
+              sys.exit(1)
+          print(f"PASS: {checked} full 42-orbit Q-(7,2) Kramers-28 theorems strictly within {sorted(allowed)}.")
+          PY
+      - name: Attest 42-orbit Q⁻(7,2) Lean axiom audit (SLSA / Sigstore)
+        uses: actions/attest-build-provenance@v4
+        continue-on-error: true
+        with:
+          subject-path: results/lean-axioms-q7minus42-ci.log

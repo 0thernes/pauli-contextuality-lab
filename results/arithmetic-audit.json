@@ -1,8 +1,8 @@
 {
   "status": "pass",
-  "total_python_files": 79,
+  "total_python_files": 81,
   "counts": {
-    "exact_integer_or_symbolic": 36,
+    "exact_integer_or_symbolic": 38,
     "exact_integer_with_math_helpers": 4,
     "hybrid_exact_core_with_numerical_approximation": 9,
     "numerical_approximation": 30
@@ -670,6 +670,14 @@
       "has_float_literal": true
     },
     {
+      "path": "tracks/spectral-bounds/scripts/verify_quasi_quadric_exact.py",
+      "classification": "exact_integer_or_symbolic",
+      "float_imports": [],
+      "exact_imports": [],
+      "has_float_call": false,
+      "has_float_literal": false
+    },
+    {
       "path": "tests/test_disjoint_mermin.py",
       "classification": "exact_integer_or_symbolic",
       "float_imports": [],
@@ -707,6 +715,14 @@
     },
     {
       "path": "tests/test_quasi_quadric_anatomy.py",
+      "classification": "exact_integer_or_symbolic",
+      "float_imports": [],
+      "exact_imports": [],
+      "has_float_call": false,
+      "has_float_literal": false
+    },
+    {
+      "path": "tests/test_quasi_quadric_exact_and_kramers28.py",
       "classification": "exact_integer_or_symbolic",
       "float_imports": [],
       "exact_imports": [],

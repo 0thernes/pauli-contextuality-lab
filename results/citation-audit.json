@@ -1,7 +1,7 @@
 {
   "status": "pass",
-  "files_scanned": 16,
-  "arxiv_count": 23,
+  "files_scanned": 17,
+  "arxiv_count": 22,
   "doi_count": 23,
   "placeholder_hits": [],
   "bibtex": {
@@ -32,7 +32,6 @@
     "2609.19862",
     "2609.19862v1",
     "2610.07172",
-    "2610.26465",
     "2610.26465v1",
     "2610.26465v2",
     "2612.12092v1",

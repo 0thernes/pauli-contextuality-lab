@@ -22,6 +22,8 @@ headline theorem family in the `v1.5.0–v3.3.0` formalization stack:
 13. `desargues_quasi_quadric_nonvacuous`: Theorem 25 (`DesarguesQuasiQuadric`: `S_ε` & `S_B^+` bracket).
 14. `octad_ovoid_quadrics_nonvacuous`   : Theorem 26 (`OctadOvoidQuadrics`: Octad `[303, 308]` & 9-quadric `[1123, 1358]`).
 15. `nonad_elliptic_252_nonvacuous`     : Theorem 28 (`NonadElliptic252`: exact `252` on `E'_{0,3,4}` & `1358 < 1365` CSS witness).
+16. `quasi_quadric_exact_nonvacuous`    : Theorem 29 (`QuasiQuadricExact`: exact degrees `55, 107, 123, 127`).
+17. `kramers28_sharp_orbits_nonvacuous` : Theorem 30 (`Q7MinusKernelCerts`: non-vacuous Orbit `41` & Orbit `24` extensions `≥ 315`).
 
 Zero `sorry`, zero `admit`, zero `native_decide`, zero `set_option`, strictly within
 `[propext, Classical.choice, Quot.sound]`.
@@ -41,6 +43,8 @@ import HoggarBound.PGRigidity
 import HoggarBound.DesarguesQuasiQuadric
 import HoggarBound.OctadOvoidQuadrics
 import HoggarBound.NonadElliptic252
+import HoggarBound.QuasiQuadricExact
+import HoggarBound.Q7MinusKernelCerts
 import ContextualityTensor.ActualModel
 
 open Finset Matrix
@@ -441,6 +445,121 @@ theorem refute_nonad_elliptic_bound_253 :
           HoggarBound.OctadOvoidQuadrics.metodOvoid HoggarBound.NonadElliptic252.triple034 f).card) := by
   intro h
   obtain ⟨f, hf, h252, _⟩ := HoggarBound.NonadElliptic252.metod_elliptic_attains_252
+  have hge := h f (fun u _ => hf u)
+  omega
+
+/-- 16. Non-vacuity witness for Theorem 29 (`QuasiQuadricExact`):
+exhibits exact attaining `±1` witnesses matching the certified packing lower bounds on all four
+four-qubit quasi-quadric configurations: `d(K_95) = 55`, `d(K_103) = 107`, `d(S_B^(4)) = 123`,
+and `d(S_B^+) = 127`. -/
+theorem quasi_quadric_exact_nonvacuous :
+    (∃ f : Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      (violatedLines (cfg 4 HoggarBound.DesarguesQuasiQuadric.k95Mask) f).card = 55) ∧
+    (∃ f : Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      (violatedLines (cfg 4 HoggarBound.DesarguesQuasiQuadric.k103Mask) f).card = 107) ∧
+    (∃ f : Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      (violatedLines (cfg 4 HoggarBound.DesarguesQuasiQuadric.sb4FlipMask) f).card = 123) ∧
+    (∃ f : Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      (violatedLines (cfg 4 HoggarBound.DesarguesQuasiQuadric.sbAugMask) f).card = 127) :=
+  ⟨HoggarBound.QuasiQuadricExact.k95_exact_degree_55.2,
+   HoggarBound.QuasiQuadricExact.k103_exact_degree_107.2,
+   HoggarBound.QuasiQuadricExact.sb4flip_exact_degree_123.2,
+   HoggarBound.QuasiQuadricExact.sb_aug_exact_degree_127.2⟩
+
+private lemma s63_codes_inj :
+    ∀ w1 w2 : Fin 63,
+      ptOfCode 4 (HoggarBound.Q7MinusCertsData.s63Codes.getD w1.1 0) =
+      ptOfCode 4 (HoggarBound.Q7MinusCertsData.s63Codes.getD w2.1 0) → w1 = w2 := by
+  have hok : ((List.finRange 63).all fun w1 =>
+      (HoggarBound.Q7MinusCertsData.s63Codes.getD w1.1 0 < 256) &&
+      (List.finRange 63).all fun w2 =>
+        (w1 == w2) || (HoggarBound.Q7MinusCertsData.s63Codes.getD w1.1 0 !=
+          HoggarBound.Q7MinusCertsData.s63Codes.getD w2.1 0)) = true := by decide
+  intro w1 w2 heq
+  have h1 := List.all_eq_true.mp hok w1 (List.mem_finRange w1)
+  have h2 := List.all_eq_true.mp hok w2 (List.mem_finRange w2)
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h1 h2
+  have h12 := List.all_eq_true.mp h1.2 w2 (List.mem_finRange w2)
+  simp only [Bool.or_eq_true, beq_iff_eq, bne_iff_ne] at h12
+  rcases h12 with rfl | hne
+  · rfl
+  · exact absurd (HoggarBound.ptOfCode_inj h1.1 h2.1 heq) hne
+
+private noncomputable def sectionMaskWitness (ym : ℕ) (u : Pt 4) : ℝ := by
+  classical
+  exact if h : ∃ w : Fin 63, ptOfCode 4 (HoggarBound.Q7MinusCertsData.s63Codes.getD w.1 0) = u then
+    if HoggarBound.Q7MinusKernelCerts.bitAt ym h.choose.1 then -1 else 1
+  else 1
+
+private lemma sectionMaskWitness_pm (ym : ℕ) (u : Pt 4) :
+    sectionMaskWitness ym u = 1 ∨ sectionMaskWitness ym u = -1 := by
+  unfold sectionMaskWitness
+  split_ifs <;> simp
+
+private lemma sectionMaskWitness_matches (ym : ℕ) :
+    HoggarBound.Q7MinusKernelCerts.MatchesSectionMask ym (sectionMaskWitness ym) := by
+  intro w
+  unfold sectionMaskWitness
+  have hex : ∃ w' : Fin 63, ptOfCode 4 (HoggarBound.Q7MinusCertsData.s63Codes.getD w'.1 0) =
+      ptOfCode 4 (HoggarBound.Q7MinusCertsData.s63Codes.getD w.1 0) := ⟨w, rfl⟩
+  rw [dif_pos hex]
+  have heq : hex.choose = w := s63_codes_inj hex.choose w hex.choose_spec
+  rw [heq]
+
+/-- 17. Non-vacuity witness for Theorem 30 (`Q7MinusKernelCerts`):
+exhibits explicit `±1` assignments inhabiting `MatchesSectionMask` for both sharp equality orbits
+(Orbit `41` Hoggar `n = 63` and Orbit `24` `n = 87, 420` cuts), forcing `≥ 315` violated lines. -/
+theorem kramers28_sharp_orbits_nonvacuous :
+    (∃ f : Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      HoggarBound.Q7MinusKernelCerts.MatchesSectionMask HoggarBound.Q7MinusCertsData.orbCert41.ym f ∧
+      315 ≤ (violatedLines (ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num))) f).card) ∧
+    (∃ f : Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+      HoggarBound.Q7MinusKernelCerts.MatchesSectionMask HoggarBound.Q7MinusCertsData.orbCert24.ym f ∧
+      315 ≤ (violatedLines (ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num))) f).card) :=
+  ⟨⟨sectionMaskWitness HoggarBound.Q7MinusCertsData.orbCert41.ym,
+    sectionMaskWitness_pm _,
+    sectionMaskWitness_matches _,
+    HoggarBound.Q7MinusKernelCerts.orb41_hoggar_ge_315 _ (fun u _ => sectionMaskWitness_pm _ u)
+      (sectionMaskWitness_matches _)⟩,
+   ⟨sectionMaskWitness HoggarBound.Q7MinusCertsData.orbCert24.ym,
+    sectionMaskWitness_pm _,
+    sectionMaskWitness_matches _,
+    HoggarBound.Q7MinusKernelCerts.orb24_tri420_ge_315 _ (fun u _ => sectionMaskWitness_pm _ u)
+      (sectionMaskWitness_matches _)⟩⟩
+
+/-- Perturbed headline refutation 15: `d(K_95) ≥ 56` is false (attaining witness gives `55`). -/
+theorem refute_k95_bound_56 :
+    ¬ (∀ f : Pt 4 → ℝ, (∀ u ∈ cfg 4 HoggarBound.DesarguesQuasiQuadric.k95Mask, f u = 1 ∨ f u = -1) →
+        56 ≤ (violatedLines (cfg 4 HoggarBound.DesarguesQuasiQuadric.k95Mask) f).card) := by
+  intro h
+  obtain ⟨_, f, hf, h55⟩ := HoggarBound.QuasiQuadricExact.k95_exact_degree_55
+  have hge := h f (fun u _ => hf u)
+  omega
+
+/-- Perturbed headline refutation 16: `d(K_103) ≥ 108` is false (attaining witness gives `107`). -/
+theorem refute_k103_bound_108 :
+    ¬ (∀ f : Pt 4 → ℝ, (∀ u ∈ cfg 4 HoggarBound.DesarguesQuasiQuadric.k103Mask, f u = 1 ∨ f u = -1) →
+        108 ≤ (violatedLines (cfg 4 HoggarBound.DesarguesQuasiQuadric.k103Mask) f).card) := by
+  intro h
+  obtain ⟨_, f, hf, h107⟩ := HoggarBound.QuasiQuadricExact.k103_exact_degree_107
+  have hge := h f (fun u _ => hf u)
+  omega
+
+/-- Perturbed headline refutation 17: `d(S_B^(4)) ≥ 124` is false (attaining witness gives `123`). -/
+theorem refute_sb4flip_bound_124 :
+    ¬ (∀ f : Pt 4 → ℝ, (∀ u ∈ cfg 4 HoggarBound.DesarguesQuasiQuadric.sb4FlipMask, f u = 1 ∨ f u = -1) →
+        124 ≤ (violatedLines (cfg 4 HoggarBound.DesarguesQuasiQuadric.sb4FlipMask) f).card) := by
+  intro h
+  obtain ⟨_, f, hf, h123⟩ := HoggarBound.QuasiQuadricExact.sb4flip_exact_degree_123
+  have hge := h f (fun u _ => hf u)
+  omega
+
+/-- Perturbed headline refutation 18: `d(S_B^+) ≥ 128` is false (attaining witness gives `127`). -/
+theorem refute_sb_aug_bound_128 :
+    ¬ (∀ f : Pt 4 → ℝ, (∀ u ∈ cfg 4 HoggarBound.DesarguesQuasiQuadric.sbAugMask, f u = 1 ∨ f u = -1) →
+        128 ≤ (violatedLines (cfg 4 HoggarBound.DesarguesQuasiQuadric.sbAugMask) f).card) := by
+  intro h
+  obtain ⟨_, f, hf, h127⟩ := HoggarBound.QuasiQuadricExact.sb_aug_exact_degree_127
   have hge := h f (fun u _ => hf u)
   omega
 

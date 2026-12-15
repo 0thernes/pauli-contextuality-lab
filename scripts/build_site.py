@@ -48,7 +48,7 @@ def render_portal() -> str:
   <title>Pauli Contextuality Lab · v{version}</title>
   <meta name="description" content="Machine-checked Lean 4.35.0 &amp; 6-kernel verified research laboratory for Pauli contextuality: spectral floor, |Psi_{{3m}}&gt;, Jonah Conjecture E, disjoint Mermin degrees, and sequential contextuality evidence."/>
   <meta property="og:title" content="Pauli Contextuality Lab"/>
-  <meta property="og:description" content="3,238 exhaustively audited Lean 4.35.0 theorems, 35-target 6-kernel comparator, 36-node interactive SVG Blueprint, and 4 browser labs with Metod Saniga geometric layouts (Plates 1–3 &amp; 4ov-ag23)."/>
+  <meta property="og:description" content="3,361 exhaustively audited Lean 4.35.0 theorems, 37-target 6-kernel comparator, 38-node interactive SVG Blueprint, and 4 browser labs with Metod Saniga geometric layouts (Plates 1–3 &amp; 4ov-ag23)."/>
   <meta property="og:type" content="website"/>
   <style>
     :root {{ color-scheme: dark; }}

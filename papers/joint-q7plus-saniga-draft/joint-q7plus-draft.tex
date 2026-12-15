@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\GQ}{\mathrm{GQ}}
+\newcommand{\Lnonad}{\mathcal{L}_{9Q}}
+
+\title{\textbf{Contextuality Degrees, Triality Residuals, Quasi-Quadric Parity Circuits, and Balanced $2{+}2$ Ovoid Splits of the Four-Qubit Hyperbolic Quadric $Q^+(7,2)$}\\[0.6em]
+{\normalsize\normalfont\itshape Working Draft Manuscript Skeleton (Not Yet Peer-Reviewed; Proposed Collaborative Outline)}}
+
+\author{%
+  Alexander S.~Donahue\thanks{Independent Researcher, Spokane, WA, USA. ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Email: \texttt{0\_0@0thernes.art}.}\\[0.4em]
+  {\small\itshape [Proposed coauthor placeholders pending review and consent:}\\
+  {\small\itshape Metod Saniga, Axel Muller, Fr\'ed\'eric Holweck, Colm Kelleher, Alain Giorgetti]}
+}
+
+\date{\normalsize Working Draft --- 15 December 2026 (Target venues: \emph{J.~Phys.~A} / \emph{Quantum Inf.~Process.})}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{\small
+\textbf{Working-draft notice.} This document is an unreviewed collaborative manuscript skeleton prepared by A.~S.~Donahue to synthesize formal Lean~4.35.0 proofs and independent exact-integer verifications arising from November--December~2026 correspondence on four-qubit Pauli geometry. The named researchers listed in brackets above have \emph{not} yet reviewed, approved, or agreed to coauthorship of this text; their names appear strictly as proposed coauthor placeholders reflecting geometric problems and observations shared in correspondence. All verification boundaries between Lean~4 kernel proofs and external C11/Python certificates are stated explicitly in Section~\ref{sec:boundaries}.}}
+\end{center}
+
+\begin{abstract}
+We present a unified geometric and formally verified study of observable-based quantum contextuality in the four-qubit symplectic polar space $W(7,2)$ and its hyperbolic quadric $Q^+(7,2)$ ($135$ observables, $1{,}575$ totally isotropic contexts, contextuality degree $315$). Combining $D_4$ triality, $S_{10}$ Decad combinatorics, $\F_2$ negative-parity-circuit packing duality, and $28 \times 28$ Kramers--Hermitian Kronecker--Cholesky certification, we establish four main results---all machine-checked in Lean~4.35.0 (zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only) and cross-checked by independent zero-float C11/Python/Rust verifiers:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Triality $315$-line deletions of $Q^+(7,2)$:} exact contextuality degrees $(0, 210, 252, 252)$ for deleting a $DW(5,2)$ core, any $9$-solid spread, any parabolic $Q(6,2)$, and the triality-dual $9$-point ovoid deletion $Q^+(7,2)\setminus O$.
+  \item \emph{Exact octad and quasi-quadric degrees:} universal exact degree $d(\bigcup_{i=1}^8 W_i(5,2)) = d(Q^+(7,2)\setminus\{p\}) = 308$ for every off-quadric octad of eight quadratic $W(5,2)$ troilies, together with exact $\F_2$ parity-circuit closures of all four open four-qubit quasi-quadric residual brackets: $d(K_{95}) = 55$, $d(K_{103}) = 107$, $d(S_B^{(4)}) = 123$ (strictly exceeding its spectral floor $59$ by $+64$), and $d(S_B^+) = 127$.
+  \item \emph{Complete $960$-ovoid balanced $2{+}2$ split taxonomy:} pole rigidity forces all $216$ Peres--Mermin grid-product splits into $\AG(2,3)$, yielding $13$ $B_4$-orbits, the \emph{Zero-Two Gap} $[760, 192, 0, 8]$, the $3{:}27{:}9{:}1$ split distribution, all $8$ triple-grid ovoids with their shared $4$-line $\mathrm{YYYY}$-pencil and two complementary $4$-ovoid spreads, and the universal complex $16\times 16$ Clifford identity $H_O^2 = 9 I_{16}$.
+  \item \emph{Hyperbolic nonad $\Lnonad(O)$ and $42$-orbit $Q^-(7,2)$ kernel certification:} via the $S_{10}$ Decad model, every punctured elliptic quadric $E'_T \subset \Lnonad(O)$ satisfies $d(E'_T) = 252$ (with dual zero-float SDP refutation of all $18{,}240$ matrices across the $19$ $W(5,2)$ orbits $\le 89$), lifting the certified nonad bracket to $1{,}260 \le d(\Lnonad(O)) \le 1{,}358$ and explaining the $1{,}365$ plateau via a universal \texttt{css\_sign} barrier across all $130{,}560$ quadric--ovoid nonads. Simultaneously, a universal $28 \times 28$ Kramers--Hermitian block reduction internalizes exact pure-integer Kronecker--Cholesky and frustrated-triangle kernel verification for all $42/42$ $\Sp(6,2)$ $W(5,2)$ orbits ($n \le 92$) of $Q^-(7,2) = 315 \to W(7,2) = 1{,}575 \to Q^+(9,2) = 6{,}975$ inside Lean~4.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 81P13, 51E20, 05B25, 68V20.\quad
+\textbf{Keywords:} Pauli contextuality, symplectic polar spaces, $Q^+(7,2)$, $Q^-(7,2)$, ovoids, $\AG(2,3)$, quasi-quadrics, parity-circuit duality, Lean~4 formal verification.
+
+\section{Introduction}\label{sec:intro}
+
+The $N$-qubit Pauli group modulo phases carries the geometry of the binary symplectic polar space $W(2N-1,2)$, whose totally isotropic lines correspond to commuting triples $\{P_u, P_v, P_w\}$ with operator product $P_u P_v P_w = s_\ell I$ ($s_\ell \in \{+1,-1\}$)~\cite{dB2022,M1,M2,S2025}. For any configuration $\mathcal{G} = (V, \mathcal{L})$ of observables and contexts, its \emph{contextuality degree} $d(\mathcal{G})$ is the minimum number of contexts violated by a deterministic noncontextual value assignment $f : V \to \{+1,-1\}$, i.e., the minimum Hamming distance from the negative-line incidence vector to the $\F_2$-linear code spanned by point coboundaries~\cite{dB2022,M1}.
+
+At four qubits ($N = 4$, $255$ non-identity observables, $5{,}355$ lines), the hyperbolic quadric $Q^+(7,2)$ ($135$ symmetric real observables, $1{,}575$ lines, $d(Q^+(7,2)) = 315$~\cite{LGG2026}) exhibits extraordinary symmetry governed by $D_4$ triality of $\Omega^+(8,2)$, which permutes its $135$ points, $135$ Latin solids $\PG(3,2)$, and $135$ Greek solids $\PG(3,2)$, and sends spreads of $9$ solids to $9$-point ovoids ($960$ in total). Recent investigations have determined the exact four- and five-qubit classical triple $(d(Q^-(7,2)), d(W(7,2)), d(Q^+(9,2))) = (315, 1{,}575, 6{,}975)$~\cite{J1,LGG2026} and opened a rich family of subgeometry problems around $Q^+(7,2)$: triality-induced $315$-line deletions, Desargues $(10_3)$ quasi-quadric residuals, octads of eight quadratic $W(5,2)$ troilies, balanced $2{+}2$ qubit splits of all $960$ ovoids, and the $4{,}725$-line union $\Lnonad(O)$ of nine ovoid-indexed hyperbolic quadrics.
+
+This working draft outlines a joint paper unifying our exact mathematical solutions to these problems, paired with complete Lean~4.35.0 formalizations in \texttt{pauli-contextuality-lab} (v3.9.0) and \texttt{pauli-doily-bridge} (v2.3.0). Table~\ref{tab:summary} summarizes the principal quantitative results and their exact verification status.
+
+\begin{table}[t]
+\centering
+\caption{Summary of four-qubit $Q^+(7,2)$ and $W(7,2)$ configurations, exact contextuality degrees or sharp brackets, and machine-checked verification modules.}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Configuration & $|V|$ & $|\mathcal{L}|$ & Floor & Exact / Bracket & Verification status \\
+\midrule
+$Q^+(7,2) \setminus DW(5,2)$ & $135$ & $1{,}260$ & $0$ & $0$ & Lean~4 (Thm 23, Target 25--27) \\
+$Q^+(7,2) \setminus S$ (any $9$-spread) & $135$ & $1{,}260$ & $168$ & $210$ & Lean~4 (Thm 23, Target 25) \\
+$Q^+(7,2) \setminus Q(6,2)$ (any pole) & $135$ & $1{,}260$ & $252$ & $252$ & Lean~4 (Thm 23, Target 26) \\
+$Q^+(7,2) \setminus O$ (ovoid deletion) & $126$ & $1{,}260$ & $204$ & $252$ & Lean~4 (Thm 23, Target 27) \\
+$\bigcup_{i=1}^8 W_i(5,2) = Q^+(7,2)\setminus\{p\}$ & $134$ & $1{,}540$ & $303$ & $308$ & Lean~4 (Thm 26(a), Target 33) \\
+$K_{95} = S_B \cap Q^+(7,2)$ & $95$ & $635$ & $39$ & $\mathbf{55}$ & Lean~4 (Thm 29 / \texttt{QCB-010}) \\
+$K_{103} = K_{95} \cup \mathrm{red}_8(\mathrm{XIXX})$ & $103$ & $759$ & $65$ & $\mathbf{107}$ & Lean~4 (Thm 29 / \texttt{QCB-010}) \\
+$S_B^{(4)}$ ($4$-fiber flip) & $135$ & $1{,}063$ & $59$ & $\mathbf{123}$ & Lean~4 (Thm 29 / \texttt{QCB-010}) \\
+$S_B^+ = S_B \cup \mathrm{red}_8(\mathrm{XIXX})$ & $143$ & $1{,}219$ & $95$ & $\mathbf{127}$ & Lean~4 (Thm 29 / \texttt{QCB-010}) \\
+$E'_T = Q^-(7,2) \cap \Lnonad(O)$ & $119$ & $945$ & $216$ & $\mathbf{252}$ & Lean~4 + dual int-SDP (Thm 28) \\
+$\Lnonad(O) = \bigcup_{i=1}^9 Q_i^+(7,2)$ & $255$ & $4{,}725$ & $1{,}123$ & $[1{,}260, 1{,}358]$ & Lean~4 + dual int-SDP (Thm 28) \\
+$Q^-(7,2)$ ($42$ $\Sp(6,2)$ orbits $\le 92$) & $119$ & $1{,}071$ & $291$ & $315$ & Lean~4 ($42/42$, Thm 30) + C11 census \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries and Symplectic Pauli Geometry}\label{sec:prelim}
+
+Each non-identity $N$-qubit Pauli observable is encoded by $u = (a, c) \in \F_2^N \times \F_2^N \setminus \{0\}$ via $P_u = i^{a\cdot c} X^a Z^c$, with symplectic inner product $\langle u, v\rangle = a\cdot c' + c\cdot a' \pmod 2$ and canonical hyperbolic quadratic form $q_0(u) = a\cdot c \pmod 2$. Commuting pairs satisfy $\langle u, v\rangle = 0$ and define a totally isotropic line $\ell = \{u, v, u+v\}$ of $W(2N-1,2)$ with sign $s_\ell \in \{+1,-1\}$ determined by $P_u P_v = s_\ell P_{u+v}$. The real symmetric observables form the hyperbolic quadric $Q^+(2N-1,2) = \{u \ne 0 : q_0(u) = 0\}$ ($135$ points, $1{,}575$ lines at $N=4$). Any off-quadric pole $w$ ($q_0(w) = 1$) defines an elliptic quadric $Q^-(2N-1,2) = \{u \ne 0 : q_0(u) + \langle w, u\rangle = 0\}$ ($119$ points, $1{,}071$ lines at $N=4$).
+
+For any configuration $S \subseteq W(2N-1,2)$ and sign assignment $f : S \to \{+1,-1\}$, the Hermitian Pauli operator $A_S(f) = \sum_{u\in S} f(u) P_u$ satisfies $\operatorname{tr}(A_S(f)^3) = 6\cdot 2^N (|\mathcal{L}(S)| - 2 V(S, f))$, where $V(S, f)$ is the number of violated lines of $S$. Combining this cubic-trace identity with Okumura's third-moment spectral bound yields the universal spectral floor (Theorem~1 of~\cite{J2}) and, on $Q^-(2N-1,2)$ via Kramers antiunitary doubling, the quaternionic spectral floor ($d(Q^-(7,2)) \ge 291$).
+
+\section{Triality-Induced 315-Line Deletions of \texorpdfstring{$Q^+(7,2)$}{Q+(7,2)}}\label{sec:triality}
+
+Removing a $315$-line geometric subconfiguration from $Q^+(7,2)$ leaves $1{,}260$ residual contexts. Across the four canonical deletion classes linked by $D_4$ triality, the contextuality degree takes three distinct exact values (Lean~4: \nolinkurl{TrialityResiduals.lean}):
+
+\begin{theorem}[Triality Residuals of $Q^+(7,2)$]\label{thm:triality}
+Let $\mathcal{L}(Q^+(7,2))$ be the $1{,}575$ contexts of four-qubit $Q^+(7,2)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Violated $DW(5,2)$ core:} Deleting the $315$ lines of the distinguished $DW(5,2)$ core yields $d(Q^+(7,2)\setminus DW(5,2)) = 0$.
+  \item \emph{Any $9$-solid spread $S$:} For \textbf{every} spread $S$ of nine pairwise-disjoint totally isotropic solids $\PG(3,2)$ partitioning $Q^+(7,2)$ ($9\times 35 = 315$ deleted lines), every residual flag lies in exactly $48$ residual Mermin--Peres $4$-tuples, forcing $d(Q^+(7,2)\setminus S) \ge 210$, attained with exact equality $210$ on the canonical spread $M_1$.
+  \item \emph{Any parabolic quadric $Q(6,2)$:} For \textbf{every} off-quadric pole $w$ ($q_0(w)=1$; all $120$ copies of $Q(6,2) = Q^+(7,2)\cap w^\perp$), Kramers doubling caps $\lambda_{\max}(A_H) \le 21$ and forces $d(Q^+(7,2)\setminus Q(6,2)) \ge 252$, attained with exact equality $252$.
+  \item \emph{Triality-dual $9$-point ovoid deletion $Q^+(7,2)\setminus O$:} Deleting any $9$-point ovoid $O \subset Q^+(7,2)$ removes $9\times 35 = 315$ lines and leaves $126$ observables and $1{,}260$ contexts. Covering these $1{,}260$ contexts $10$-uniformly by $280$ intact anisotropic $Q^-(5,2)$ sections (each forcing $\ge 9$ violations) yields $d(Q^+(7,2)\setminus O) = 280\times 9 / 10 = 252$, exceeding the spectral floor $204$ by $+48$ and attained by an explicit witness.
+\end{enumerate}
+\end{theorem}
+
+\section{Octad of Troilies and Exact Quasi-Quadric Parity-Circuit Closures}\label{sec:octad-quasi}
+
+\subsection{Exact Universal Octad Degree \texorpdfstring{$d(Q^+(7,2)\setminus\{p\}) = 308$}{d(Q+(7,2) minus p) = 308}}
+
+Let $O = \{p_1,\dots,p_8\} \subset W(7,2)\setminus Q^+(7,2)$ be any off-quadric octad of pairwise-anticommuting observables ($q_0(p_i)=1$, $\langle p_i, p_j\rangle = 1$ for $i\ne j$). Each $p_i$ cuts out a quadratic $W_i(5,2) = Q^+(7,2)\cap p_i^\perp$ (\emph{troily}, $63$ points, $315$ lines). Formalized in \nolinkurl{OctadOvoidQuadrics.lean} and \nolinkurl{OctadExact308.lean}:
+
+\begin{theorem}[Universal Octad Degree]\label{thm:octad308}
+For every off-quadric octad $O \subset W(7,2)\setminus Q^+(7,2)$, the sum $p_\star = \sum_{i=1}^8 p_i$ lies on $Q^+(7,2)$, and the union of its eight troilies equals $Q^+(7,2)\setminus\{p_\star\}$ ($134$ observables, $1{,}540$ contexts, multiplicity histogram $\{1{:}840,\; 2{:}420,\; 3{:}280\}$). Moreover, for \textbf{every} point $p \in Q^+(7,2)$ ($135$ copies),
+\[
+  d\!\left(\bigcup_{i=1}^8 W_i(5,2)\right) \;=\; d\!\left(Q^+(7,2)\setminus\{p\}\right) \;=\; 308.
+\]
+\end{theorem}
+
+\noindent\emph{Proof sketch.} A purely algebraic three-stage double-counting proof with $O^+(8,2)$ transvection transitivity gives: (i) $4\,d(W(3,2)) \ge 10 \Rightarrow d(W(3,2)) \ge 3$; (ii) $4\,d(Q^+(5,2)) \ge 28\cdot 3 \Rightarrow d(Q^+(5,2)) \ge 21$; and (iii) combining $1\times \mathrm{Fam}_A$ ($1{,}792$ ordered pairs) and $5\times \mathrm{Fam}_B$ ($64$ pairs through $p_0$) yields uniform flag weight $144$ across all $9{,}240$ flags of $Q^+(7,2)\setminus\{p_0\}$, forcing $144\,d \ge (1{,}792 + 5\cdot 64)\cdot 21 = 44{,}352 = 144\cdot 308$. Equality is attained by an explicit witness violating $308 = 315 - 7$ contexts.
+
+\subsection{Exact Contextuality Degrees of All Four Open Quasi-Quadric Residuals}
+
+In the four-qubit hyperbolic quasi-quadric $S_B$ ($135$ points, $1{,}095$ contexts, degree $75$~\cite{DHOP2000}), the intersection $K_{95} = S_B \cap Q^+(7,2)$ ($95$ points, $635$ contexts) spans a Desargues $(10_3)$ configuration on the $X$-solid whose five outliers $E = \{\mathrm{IXII}, \mathrm{XXII}, \mathrm{XIXI}, \mathrm{XIIX}, \mathrm{XIXX}\}$ form a $5$-frame. Flipping $k$ fibers of $E$ gives $32$ two-character $(135, 71/63)$ fiber-flip sets $S_T$ with exact context count $L(S_T) = 1{,}575 - 256k + 32k^2$ (unique minimum $1{,}063$ at $k=4$, denoted $S_B^{(4)}$); augmenting $S_B$ or $K_{95}$ by the eight real points $\mathrm{red}_8(\mathrm{XIXX})$ gives $S_B^+$ ($143$ points, $1{,}219$ contexts) and $K_{103}$ ($103$ points, $759$ contexts). Earlier pairwise-line-disjoint Mermin--Peres packings left four open integer brackets: $K_{95} \in [53,55]$, $K_{103} \in [87,107]$, $S_B^{(4)} \in [112,123]$, and $S_B^+ \in [121,127]$.
+
+We close all four brackets to exact machine-checked equalities via $\F_2$ \emph{negative-parity-circuit packing duality}: a \emph{negative parity circuit} in $\mathcal{G} = (V, \mathcal{L})$ is a collection $C \subseteq \mathcal{L}$ such that every observable $v \in V$ appears in an even number of lines of $C$ while $\prod_{\ell \in C} s_\ell = -1$. Every $\pm 1$ assignment $f$ must violate at least one line of $C$ (since $\prod_{\ell \in C} f(u_\ell)f(v_\ell)f(w_\ell) = +1 \ne -1$). Hence any nonnegative weighting $\{w_C\}$ over negative parity circuits satisfying $\sum_{C \ni \ell} w_C \le D$ for every line $\ell \in \mathcal{L}$ forces
+\[
+  d(\mathcal{G}) \;\ge\; \left\lceil \frac{\sum_C w_C}{D} \right\rceil.
+\]
+
+\begin{theorem}[Exact Four-Qubit Quasi-Quadric Closures]\label{thm:t29}
+Formalized in \nolinkurl{QuasiQuadricExact.lean} (Target~36) and zero-Mathlib \texttt{QCB-010}, all four four-qubit quasi-quadric residual configurations have exact machine-checked contextuality degrees:
+\[
+  d(K_{95}) = 55,\qquad d(K_{103}) = 107,\qquad d(S_B^{(4)}) = 123,\qquad d(S_B^+) = 127.
+\]
+Specifically, exact pure-integer negative-parity-circuit packings verify:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item $K_{95}$: $150$ circuits, capacity $D = 100$, total weight $5{,}423 > 5{,}400 = 100\cdot 54 \implies d(K_{95}) \ge 55$;
+  \item $K_{103}$: $478$ circuits, capacity $D = 240$, total weight $25{,}441 > 25{,}440 = 240\cdot 106 \implies d(K_{103}) \ge 107$;
+  \item $S_B^{(4)}$: $517$ circuits, capacity $D = 360$, total weight $44{,}010 > 43{,}920 = 360\cdot 122 \implies d(S_B^{(4)}) \ge 123$ (breaking its spectral floor $59$ by $+64$ contexts despite having identical $(135, 71/63)$ two-character hyperplane intersections to floor-saturating $S_B$);
+  \item $S_B^+$: $462$ circuits, capacity $D = 240$, total weight $30{,}254 > 30{,}240 = 240\cdot 126 \implies d(S_B^+) \ge 127$.
+\end{itemize}
+Combined with exact attaining $\pm 1$ witnesses, all four degrees are exact.
+\end{theorem}
+
+\section{Complete \texorpdfstring{$960$}{960}-Ovoid Balanced \texorpdfstring{$2{+}2$}{2+2} Split Classification and \texorpdfstring{$\Cl_9$}{Cl9} Identity}\label{sec:ovoids960}
+
+Partitioning four qubits into two pairs $(12\vert 34, 13\vert 24, 14\vert 23)$ yields $2{,}880 = 960 \times 3$ ovoid--split pairs on $Q^+(7,2)$. Motivated by three $\AG(2,3)$ split plates for the distinguished ovoid $O_4 = \{\mathrm{YYYY}, \mathrm{ZXZI}, \mathrm{XIZZ}, \mathrm{XZXI}, \mathrm{IZZX}, \mathrm{ZIXX}, \mathrm{IXXZ}, \mathrm{ZZIZ}, \mathrm{XXIX}\}$, we classify all $960$ ovoids completely (Lean~4: \nolinkurl{OvoidSplits960.lean} and \texttt{QCB-008}):
+
+\begin{theorem}[Complete $960$-Ovoid Split Classification]\label{thm:ovoids960}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Pole rigidity and $\AG(2,3)$ embedding:} Among the $10$ hyperbolic grids $Q_a^+(3,2)\subset W(3,2)$, only $a=II$ is all-real ($9$ symmetric observables); every $a\ne II$ has $5$ real observables with $6$ commuting pairs. Since $6+6 = 12 > 10 = \binom{5}{2}$, every Peres--Mermin grid-product split uses $a=II$ on both halves, forcing all $72$ such ovoids per split ($216$ splits total) to embed identically into $\AG(2,3)$ ($6$ bold $+$ $6$ thin lines, $1$ negative line each).
+  \item \emph{Exact taxonomy and the Zero-Two Gap:} The $960$ ovoids partition into $13$ $B_4$-orbits (sizes $[24,8,48,192,96,48,64,96,24,96,64,192,8]$). Indexing splits by the count $k \in \{0,1,2,3\}$ of $I_2$-free projections gives the exact $3{:}27{:}9{:}1$ distribution $(216, 1{,}944, 648, 72)$ across all $2{,}880$ splits and the \textbf{Zero-Two Gap}: exactly $[760, 192, 0, 8]$ ovoids admit $(0, 1, 2, 3)$ grid-product splits---no four-qubit ovoid admits exactly two.
+  \item \emph{All eight triple-grid ovoids and complementary spreads:} The $8$ triple-grid ovoids $O_0,\dots,O_7$ (with $O_4$ realizing the three $\AG(2,3)$ plates) share $\mathrm{YYYY}$ as the unique concurrence point of their $4$-line negative pencil across all three splits and partition into two complementary $4$-ovoid spreads ($\{O_0,O_3,O_5,O_6\}$ and $\{O_1,O_2,O_4,O_7\}$), each covering $33$ points of $Q^+(7,2)$ with zero contained lines.
+  \item \emph{Universal complex $\Cl_9$ identity:} For every ovoid $O \subset Q^+(7,2)$ and every sign vector $s \in \{\pm 1\}^9$, the $16\times 16$ Hamiltonian $H_O = \sum_{i=1}^9 s_i P_i$ satisfies $H_O^2 = 9 I_{16}$ (eigenvalues $\pm 3$, multiplicity $8$ each). Note that $\langle H_O\rangle > 2\sqrt{2}$ witnesses simultaneous $2{+}2$ entanglement rather than $1\vert 3$ genuine multipartite entanglement (an explicit $1\vert 3$ product eigenstate on $O_4$ attains $\langle H_{O_4}\rangle = 3$).
+\end{enumerate}
+\end{theorem}
+
+\section{Hyperbolic Nonad \texorpdfstring{$\Lnonad(O)$}{L9Q(O)} and \texorpdfstring{$28\times 28$}{28x28} Kramers--Hermitian \texorpdfstring{$42$}{42}-Orbit Verification}\label{sec:nonad-kramers}
+
+\subsection{Exact Punctured Elliptic Degree \texorpdfstring{$d(E') = 252$}{d(E') = 252} and the \texorpdfstring{$[1{,}260, 1{,}358]$}{[1260, 1358]} Nonad Bracket}
+
+For any $9$-point ovoid $O \subset Q^+(7,2)$, the union $\Lnonad(O) = \bigcup_{i=1}^9 \mathcal{L}(Q_i^+(7,2))$ of its nine ovoid-indexed hyperbolic quadrics spans all $255$ observables of $W(7,2)$ and $4{,}725 = 5{,}355 - 630$ contexts, automatically containing the tenth quadric $Q_0^+(7,2)$. Using the explicit $S_{10}$ Decad realization identifying $W(7,2) = D(45) \sqcup U(210)$ with non-empty even subsets of $\{0,\dots,9\}$ modulo complementation (Lean~4: \nolinkurl{NonadElliptic252.lean} and \texttt{QCB-009}):
+
+\begin{theorem}[Punctured Elliptic Bridge and \texttt{css\_sign} Barrier]\label{thm:nonad252}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item Each of the $120$ elliptic quadrics $E_T \cong Q^-(7,2)$ ($|T| = 3$, $T \subset \{0,\dots,9\}$) meets $\Lnonad(O)$ in a punctured elliptic quadric $E'_T$ ($119$ points, $945 = 315 + 630$ lines, $126$ deleted $E_M$ lines) covering every nonad line uniformly $24$ times, giving $d(E'_T) \ge M \implies d(\Lnonad(O)) \ge 5M$.
+  \item Inside $E'_{1,2}$, $420$ Peres--Mermin grids cover each line $8$ times ($v(E'_{1,2}) \ge 53$), and $10$ intact $W(5,2)$ sections ($3$ Type~A, $7$ Type~B) force any assignment with $v(E'_T) \le 251$ to contain an intact $W(5,2)$ section with $\le 89$ violations. Independently, the missing $126$-line subgeometry $E_M$ has exact $\F_2$-rank $12$ ($4{,}096$ states) and satisfies $27 \le v(E_M, f) \le 99$ for every $f$.
+  \item Dual zero-float exact-integer SDP verification (C11 ASan/UBSan and Python arbitrary-precision \texttt{int}) refutes $v(E'_T) \le 251$ across all $18{,}240$ induced $56\times 56$ completion matrices over the $19$ $W(5,2)$ orbits with $n \le 89$ (minimum Gershgorin diagonal-dominance margin $> 4\times 10^{12}$). Paired with the Lean-checked attaining witness ($252$ on $E'_{0,3,4}$, $1{,}358$ on $\Lnonad(O^*)$), this certifies exact $d(E'_T) = 252$ and lifts the certified nonad bracket by $+137$ contexts above the pure-Lean bipartite SOS floor $1{,}123$ to
+  \[
+    1{,}260 \;\le\; d\!\left(\Lnonad(O)\right) \;\le\; 1{,}358 \qquad (\text{open gap } 98).
+  \]
+  \item Across all $136\times 960 = 130{,}560$ quadric--ovoid nonads (partitioned into $9$ $\mathrm{GL}(4,2)\rtimes C_2$-orbits), the canonical optimal $W(7,2)$ CSS witness (\texttt{css\_sign}, $1{,}575$ violations on $W(7,2)$) takes only values in $\{1{,}365, 1{,}379, 1{,}391, 1{,}415\}$ with universal minimum $1{,}365$, explaining the July~2024 Qontextium $1{,}365$ plateau and its $7$-context separation from $1{,}358$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Universal \texorpdfstring{$28\times 28$}{28x28} Kramers--Hermitian Reduction and \texorpdfstring{$42$}{42}-Orbit Kernel Certification of \texorpdfstring{$Q^-(7,2)$}{Q-(7,2)}}
+
+In~\cite{J1}, the exact triple $(d(Q^-(7,2)), d(W(7,2)), d(Q^+(9,2))) = (315, 1{,}575, 6{,}975)$ is established by pigeonhole reduction to a $W(5,2)$ section $S = Q^-(7,2) \cap X_0^\perp$ with $n \le 92$ violated lines ($42$ $\Sp(6,2)$ orbits), followed by $56\times 56$ QUBO lower bounds $n_k + F(\sigma_k) \ge 315$ on the $56$ outside observables $O = Q^-(7,2)\setminus S$. We discover a universal algebraic block symmetry cutting the problem dimension in half for \emph{all} $2^{63}$ section sign assignments simultaneously and internalizing all $42/42$ orbit completion lower bounds directly inside Lean~4's kernel (\nolinkurl{Q7MinusKernelCerts.lean} and \nolinkurl{VerifyQ7Minus42.lean}):
+
+\begin{theorem}[Universal $28\times 28$ Kramers--Hermitian Reduction and $42$-Orbit Kernel Verification]\label{thm:t30}
+Split the $56$ outside points of $Q^-(7,2) \setminus X_0^\perp$ into $28$ Kramers-paired observables $O = O_0 \sqcup O_1$ with $O_1 = O_0 \oplus X_0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Universal Kramers symmetry (all $2^{63}$ masks):} For \textbf{every} $63$-bit section sign assignment $\sigma$ on $S \cong W(5,2)$, the $56\times 56$ outside-violation matrix $\Lambda_\sigma$ (satisfying $4\,V_{\mathrm{out}}(\sigma, y) = 1{,}512 - y^{\mathsf T}\Lambda_\sigma y$) obeys the exact block form
+  \[
+    \Lambda_\sigma \;=\; \begin{pmatrix} B_{00}(\sigma) & B_{01}(\sigma) \\ -B_{01}(\sigma) & B_{00}(\sigma) \end{pmatrix},
+  \]
+  where $B_{00}(\sigma)^{\mathsf T} = B_{00}(\sigma)$ and $B_{01}(\sigma)^{\mathsf T} = -B_{01}(\sigma)$ (zero diagonal), reducing every $56\times 56$ real completion problem to a $28\times 28$ Hermitian matrix $H_\sigma = B_{00}(\sigma) + i B_{01}(\sigma)$.
+  \item \emph{Kronecker Gaussian-integer Cholesky and frustrated-triangle soundness:} Any integer certificate $(Q, \mu, K, d_{28}, \mathcal{T}, A, B)$ with $A, B \in \Z^{28\times 28}$ packed in base $2^{44}$ Kronecker words and symmetrized frustrated-triangle cuts $c + J(c)$ ($\mathcal{T}$) passing strict real Gershgorin diagonal dominance on $K^2 M_H - (A+iB)(A+iB)^*$ proves unconditionally in Lean~4 that every $\pm 1$ extension of $\sigma$ to $Q^-(7,2)$ violates at least $n(\sigma) + \mathrm{targetF}$ contexts.
+  \item \emph{Complete $42/42$ orbit kernel verification:} Every one of the $42$ $\Sp(6,2)$ $W(5,2)$ ($n \le 92$) orbit representatives---including both sharp equality orbits, Orbit~$41$ (Hoggar $n=63$, $F \ge 252$, spectral) and Orbit~$24$ ($n=87$, $F \ge 228$, $420$ symmetrized frustrated-triangle cuts)---is kernel-verified in Lean~4 to satisfy $n_k + F(\sigma_k) \ge 315$ across four parallel shard modules (\texttt{Q7MinusVerify\{A,B,C,D\}.lean}, audited in \texttt{VerifyQ7Minus42.lean}).
+\end{enumerate}
+\end{theorem}
+
+\section{Honest Verification Boundaries and Open Problems}\label{sec:boundaries}
+
+To maintain strict scientific transparency, we separate machine-checked Lean~4 theorems from external exact-integer computations and open problems:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Fully Lean~4 kernel-checked} (standard axioms only, zero \texttt{sorry} or \texttt{native\_decide}): Theorems~\ref{thm:triality}, \ref{thm:octad308}, \ref{thm:t29}, \ref{thm:ovoids960}, the entire $S_{10}$ Decad / $24$-uniform / super-pigeonhole $\le 89$ / $4{,}096$-state $E_M$ / conditional $1{,}260$ lift / $130{,}560$-nonad \texttt{css\_sign} barrier of Theorem~\ref{thm:nonad252}, and all $42/42$ orbit completion lower bounds ($\ge 315$), Kramers symmetry, $120/24$ and $496/112$ ladders, Lemma~L1, and CSS witnesses of Theorem~\ref{thm:t30}.
+  \item \textbf{Externally verified in zero-float C11 (ASan/UBSan) and arbitrary-precision Python (not yet internalized in Lean):} (1) the exhaustive $\Sp(6,2)$ $W(5,2)$ $n \le 92$ orbit census ($42$ orbits, $17{,}652{,}160$ classes; \nolinkurl{w52_census_verify.c} following~\cite{J1}); and (2) the $19$-orbit $n \le 89$ / $18{,}240$-matrix exact-integer SDP refutation certifying $d(E') = 252$ in Theorem~\ref{thm:nonad252}(c) (\nolinkurl{verify_nonad_elliptic_252.c/py}).
+\end{itemize}
+
+\begin{openproblem}[Closing the Nonad Bracket {$[1{,}260, 1{,}358]$}]
+Determine the exact contextuality degree $d(\Lnonad(O))$ of the $4{,}725$-line union of nine ovoid-indexed hyperbolic quadrics in $W(7,2)$, currently bracketed in $[1{,}260, 1{,}358]$ (gap $98$; $320$ million marginalized-$D(O)$ simulated-annealing moves did not break $1{,}358$).
+\end{openproblem}
+
+\begin{openproblem}[Full Kernel Internalization of the $\Sp(6,2)$ Orbit Census]
+Internalize the $42$-orbit $W(5,2)$ ($n \le 92$) and $19$-orbit ($n \le 89$) $\Sp(6,2)$ orbit censuses directly into Lean~4 (or pair with formally verified DRAT/LRAT SAT certificates complementing~\cite{LGG2026}) so that $d(Q^-(7,2)) = 315$, $d(W(7,2)) = 1{,}575$, $d(Q^+(9,2)) = 6{,}975$, and $d(E') = 252$ carry zero external computational hypotheses.
+\end{openproblem}
+
+\begin{openproblem}[Higher-$N$ Balanced Splits and $Q^+(9,2)$ Ovoid/Spread Analogues]
+Extend the balanced $2{+}2$ ovoid-split classification and Zero-Two Gap of Theorem~\ref{thm:ovoids960} to five-qubit $Q^+(9,2)$ (where ovoids do not exist, shifting focus to partial ovoids, spreads, and $2{+}3$ decompositions) and six-qubit $W(11,2)$ polar-disjoint $PG(5,2)$ hexagons.
+\end{openproblem}
+
+\section*{Disclosure, Provenance, and Code Availability}
+
+\textbf{AI assistance disclosure.} AI research and coding assistants (Claude, OpenAI Codex, and Google Gemini / Antigravity) were used substantively for formal proof engineering, certificate generation, independent verification code, and drafting under the direction of A.~S.~Donahue. AI tools are not listed as authors. Machine-checked Lean~4 proofs and exact-integer scripts constitute automated verification, not human peer review.
+
+\textbf{Availability.} All Lean~4 sources, independent C11/Rust/Python verifiers, SHA-256 certificate manifests, RFC~3161 timestamps, and interactive geometric explorers are publicly available under Apache-2.0 (code) and CC-BY-4.0 (documentation) at \url{https://github.com/0thernes/pauli-contextuality-lab} (v3.9.0) and \url{https://github.com/0thernes/pauli-doily-bridge} (v2.3.0).
+
+\begin{thebibliography}{9}
+
+\bibitem{dB2022}
+H.~de Boutray, F.~Holweck, A.~Giorgetti, P.-A.~Masson, and M.~Saniga,
+\emph{Contextuality degree of quadrics in multi-qubit symplectic polar spaces},
+J.~Phys.~A: Math.~Theor.~\textbf{55} (2022), 475301, arXiv:2105.13798.
+
+\bibitem{DHOP2000}
+F.~De Clerck, N.~Hamilton, C.~M.~O'Keefe, and T.~Penttila,
+\emph{Quasi-quadrics and related structures},
+Australas.~J.~Combin.~\textbf{22} (2000), 151--166.
+
+\bibitem{J1}
+B.~W.~Jonah,
+\emph{A section--square law for Pauli quadrics, and an independently regenerated proof that the four-qubit elliptic quadric has contextuality degree $315$},
+preprint, Zenodo (20~Oct 2026), \href{https://doi.org/10.5281/zenodo.23510634}{doi:10.5281/zenodo.23510634}.
+
+\bibitem{J2}
+B.~W.~Jonah,
+\emph{Structure theorems for hyperplane completions in Pauli contextuality},
+preprint v0.3, Zenodo (21~Oct 2026), \href{https://doi.org/10.5281/zenodo.23538829}{doi:10.5281/zenodo.23538829}.
+
+\bibitem{LGG2026}
+Z.~Li, A.~Gupta, and V.~Ganesh,
+\emph{Contextuality degrees of the four-qubit Pauli space and its quadrics},
+arXiv:2610.26465v2 (11~Dec 2026).
+
+\bibitem{M1}
+A.~Muller, M.~Saniga, A.~Giorgetti, H.~de Boutray, and F.~Holweck,
+\emph{New and improved bounds on the contextuality degree of multi-qubit configurations},
+Math.~Struct.~Comput.~Sci.~\textbf{34} (2024), 322--350, arXiv:2305.10225.
+
+\bibitem{M2}
+A.~Muller, M.~Saniga, A.~Giorgetti, F.~Holweck, and C.~Kelleher,
+\emph{A new heuristic approach for contextuality degree estimates and its four- to six-qubit portrayals},
+J.~Phys.~A: Math.~Theor.~\textbf{58} (2025), 215302, arXiv:2407.02928.
+
+\bibitem{S2025}
+M.~Saniga, F.~Holweck, C.~Kelleher, A.~Muller, A.~Giorgetti, and H.~de Boutray,
+\emph{Hexagons govern three-qubit contextuality},
+Quantum~\textbf{9} (2025), 1601, arXiv:2312.07738.
+
+\end{thebibliography}
+
+\end{document}

@@ -25,6 +25,8 @@ import HoggarBound.OctadOvoidQuadrics
 import HoggarBound.OctadExact308
 import HoggarBound.OvoidSplits960
 import HoggarBound.NonadElliptic252
+import HoggarBound.QuasiQuadricExact
+import HoggarBound.Q7MinusKernelCerts
 import HoggarBound.NonVacuity
 import ContextualityTensor
 import ContextualityTensor.ActualModel
@@ -397,5 +399,55 @@ theorem target_nonad_elliptic_252_bridge :
       (HoggarBound.violatedLines HoggarBound.OctadOvoidQuadrics.allPts4 fCss).card = 1575 ∧
       (HoggarBound.OctadOvoidQuadrics.metodOvoid.unionViolatedLines fCss).card = 1365) :=
   HoggarBound.NonadElliptic252.theorem_28_nonad_elliptic_252_bridge
+
+theorem target_quasi_quadric_exact_closures :
+    ((∀ f : HoggarBound.Pt 4 → ℝ,
+        (∀ u ∈ HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.k95Mask, f u = 1 ∨ f u = -1) →
+        55 ≤ (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.k95Mask) f).card) ∧
+      (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+        (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.k95Mask) f).card = 55)) ∧
+    ((∀ f : HoggarBound.Pt 4 → ℝ,
+        (∀ u ∈ HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.k103Mask, f u = 1 ∨ f u = -1) →
+        107 ≤ (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.k103Mask) f).card) ∧
+      (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+        (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.k103Mask) f).card = 107)) ∧
+    ((∀ f : HoggarBound.Pt 4 → ℝ,
+        (∀ u ∈ HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sb4FlipMask, f u = 1 ∨ f u = -1) →
+        123 ≤ (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sb4FlipMask) f).card) ∧
+      (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+        (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sb4FlipMask) f).card = 123)) ∧
+    ((∀ f : HoggarBound.Pt 4 → ℝ,
+        (∀ u ∈ HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sbAugMask, f u = 1 ∨ f u = -1) →
+        127 ≤ (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sbAugMask) f).card) ∧
+      (∃ f : HoggarBound.Pt 4 → ℝ, (∀ u, f u = 1 ∨ f u = -1) ∧
+        (HoggarBound.violatedLines (HoggarBound.cfg 4 HoggarBound.DesarguesQuasiQuadric.sbAugMask) f).card = 127)) :=
+  HoggarBound.QuasiQuadricExact.theorem_29_quasi_quadric_exact_closures
+
+theorem target_kramers28_soundness_and_sharp_orbits :
+    (∀ (ym : ℕ) (i j : Fin 28),
+      HoggarBound.Q7MinusKernelCerts.lambdaEntry ym
+          (HoggarBound.Q7MinusKernelCerts.hiIdx i) (HoggarBound.Q7MinusKernelCerts.hiIdx j) =
+        HoggarBound.Q7MinusKernelCerts.lambdaEntry ym
+          (HoggarBound.Q7MinusKernelCerts.loIdx i) (HoggarBound.Q7MinusKernelCerts.loIdx j) ∧
+      HoggarBound.Q7MinusKernelCerts.lambdaEntry ym
+          (HoggarBound.Q7MinusKernelCerts.hiIdx i) (HoggarBound.Q7MinusKernelCerts.loIdx j) =
+        -HoggarBound.Q7MinusKernelCerts.lambdaEntry ym
+          (HoggarBound.Q7MinusKernelCerts.loIdx i) (HoggarBound.Q7MinusKernelCerts.hiIdx j)) ∧
+    (∀ (c : HoggarBound.Q7MinusCertsData.OrbCert28),
+      HoggarBound.Q7MinusKernelCerts.checkOrbCert28 c = true →
+      ∀ (f : HoggarBound.Pt 4 → ℝ),
+        (∀ u ∈ HoggarBound.ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num)), f u = 1 ∨ f u = -1) →
+        HoggarBound.Q7MinusKernelCerts.MatchesSectionMask c.ym f →
+        c.nSec + c.targetF ≤
+          (HoggarBound.violatedLines (HoggarBound.ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num))) f).card) ∧
+    (∀ (f : HoggarBound.Pt 4 → ℝ),
+      (∀ u ∈ HoggarBound.ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num)), f u = 1 ∨ f u = -1) →
+      HoggarBound.Q7MinusKernelCerts.MatchesSectionMask HoggarBound.Q7MinusCertsData.orbCert41.ym f →
+      315 ≤ (HoggarBound.violatedLines (HoggarBound.ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num))) f).card) ∧
+    (∀ (f : HoggarBound.Pt 4 → ℝ),
+      (∀ u ∈ HoggarBound.ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num)), f u = 1 ∨ f u = -1) →
+      HoggarBound.Q7MinusKernelCerts.MatchesSectionMask HoggarBound.Q7MinusCertsData.orbCert24.ym f →
+      315 ≤ (HoggarBound.violatedLines (HoggarBound.ellipticPoints 4 (HoggarBound.ExactDegreesN4N5.Y0 4 (by norm_num))) f).card) :=
+  HoggarBound.Q7MinusKernelCerts.theorem_30_kramers28_soundness_and_sharp_orbits
 
 end PauliContextualityLab.ComparatorTarget
